@@ -10,20 +10,28 @@ on:
     - cron: "17 * * * *"
   workflow_dispatch:
 
+# The job only calls Supabase; it never needs the repo token.
+permissions: {}
+
 jobs:
   ping:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Bump keepalive row
+        # Secrets go in through env, not ${{ }} inside the script, so they are never
+        # pasted into the shell source.
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           resp=$(curl -sS --max-time 30 -w '\n%{http_code}' \
             -X POST \
-            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
             -H "Content-Type: application/json" \
             -d '{}' \
-            "${{ secrets.SUPABASE_URL }}/rest/v1/rpc/keepalive_ping")
+            "$SUPABASE_URL/rest/v1/rpc/keepalive_ping")
           code=$(printf '%s' "$resp" | tail -n1)
           body=$(printf '%s' "$resp" | sed '$d')
           echo "HTTP $code — $body"
