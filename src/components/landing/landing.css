@@ -1,0 +1,133 @@
+/* Landing page only: everything hangs off `.lp`, so no rule reaches the login pages or the
+   signed-in app. Colours are the app's own theme tokens (paper, ink, amber = clay), so the
+   landing keeps the original palette in both themes; only type and layout are new. */
+.lp {
+  position: relative;
+  min-height: 100vh;
+  background-color: rgb(var(--c-paper));
+  color: rgb(var(--c-ink));
+  overflow-x: clip;
+}
+
+/* Didone display: hairline contrast, optical size follows the rendered size. */
+.lp .lp-display {
+  font-family: var(--font-bodoni), var(--font-bn-light), Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  text-shadow: none;
+  text-wrap: balance;
+}
+.lp .lp-display em {
+  font-style: italic;
+}
+/* Small tracked caption: nav, table heads, figure captions. Latin only (the Bangla
+   lines on the page never use it). */
+.lp .lp-cap {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.lp .lp-bn {
+  font-family: var(--font-bengali-serif), Georgia, serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The primary action: clay enamel, square corners, no glow. */
+.lp .lp-btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0 1.75rem;
+  border-radius: 2px;
+  background-color: rgb(var(--c-accent));
+  color: rgb(var(--c-paper));
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    filter 0.2s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lp .lp-btn:hover {
+  filter: brightness(0.92);
+}
+.lp .lp-btn:active {
+  transform: translateY(1px);
+}
+/* A link with a clay hairline under it that thickens on hover. */
+.lp .lp-link {
+  background: linear-gradient(rgb(var(--c-accent)), rgb(var(--c-accent))) left bottom / 100% 1.5px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lp .lp-link:hover {
+  background-size: 100% 3px;
+}
+/* The seam between two pages (large screens): a hairline with a soft shadow either side. */
+.lp .lp-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 72px;
+  margin-left: -36px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(var(--c-ink) / 0.06) 50%, transparent);
+}
+.lp .lp-seam::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--c-line);
+}
+
+/* Motion: one authored moment on load. The two lines draw across the month, the headline
+   rises. Nothing moves on scroll. */
+@keyframes lp-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes lp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.lp .lp-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: lp-draw 2s cubic-bezier(0.65, 0, 0.35, 1) 0.25s forwards;
+}
+.lp .lp-draw-late {
+  animation-delay: 0.7s;
+}
+.lp .lp-rise {
+  animation: lp-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp .lp-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .lp .lp-rise {
+    animation: none;
+  }
+}
