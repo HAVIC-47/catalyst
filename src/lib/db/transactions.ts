@@ -13,8 +13,10 @@ interface Row {
   occurred_at: string;
   created_at: string;
   wallet_id?: string | null;
+  recurring_id?: string | null;
+  ticket_id?: string | null;
 }
-const toTx = (r: Row): Transaction => ({
+export const toTx = (r: Row): Transaction => ({
   id: r.id,
   kind: r.kind,
   amount: typeof r.amount === "string" ? parseFloat(r.amount) : r.amount,
@@ -26,6 +28,8 @@ const toTx = (r: Row): Transaction => ({
   occurredAt: r.occurred_at ?? r.created_at,
   createdAt: r.created_at,
   walletId: r.wallet_id ?? null,
+  recurringId: r.recurring_id ?? null,
+  ticketId: r.ticket_id ?? null,
 });
 
 export async function listTransactions(): Promise<Transaction[]> {
@@ -41,7 +45,7 @@ export async function listTransactions(): Promise<Transaction[]> {
 
 // wallet_id only goes out when there is one, so entries still save on a database
 // that hasn't had the wallets update yet.
-const toRow = (input: NewTransaction) => ({
+export const toRow = (input: NewTransaction) => ({
   kind: input.kind,
   amount: input.amount,
   category_id: input.categoryId,
@@ -71,5 +75,24 @@ export async function updateTransaction(id: string, input: NewTransaction): Prom
 export async function deleteTransaction(id: string): Promise<void> {
   const supabase = createClient();
   const { error } = await supabase.from("transactions").delete().eq("id", id);
+  if (error) throw error;
+}
+
+/** Logs a to-buy item that was marked as bought. Null when it's already in the
+ *  ledger — the database keeps one expense per item, whoever logs it first. */
+export async function logBought(ticketId: string, entry: NewTransaction): Promise<Transaction | null> {
+  const { data, error } = await createClient()
+    .from("transactions")
+    .insert({ ...toRow(entry), ticket_id: ticketId })
+    .select("*")
+    .single();
+  if (error?.code === "23505") return null;
+  if (error) throw error;
+  return toTx(data as Row);
+}
+
+/** The expense stays, but no longer belongs to the item it was logged for. */
+export async function unlinkTicket(id: string): Promise<void> {
+  const { error } = await createClient().from("transactions").update({ ticket_id: null }).eq("id", id);
   if (error) throw error;
 }

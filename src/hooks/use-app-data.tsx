@@ -21,6 +21,7 @@ import type {
   BoardKind,
   Budget,
   Category,
+  Challenge,
   Debt,
   DebtPayment,
   Goal,
@@ -30,15 +31,18 @@ import type {
   NewBill,
   NewBudget,
   NewCategory,
+  NewChallenge,
   NewDebt,
   NewDebtPayment,
   NewGoal,
   NewJournalEntry,
   NewMoodLog,
+  NewRecurringRule,
   NewTicket,
   NewTransaction,
   NewTransfer,
   NewWallet,
+  RecurringRule,
   Ticket,
   Transaction,
   Transfer,
@@ -52,7 +56,7 @@ import {
   seedDefaultCategories,
   updateCategory,
 } from "@/lib/db/categories";
-import { addTransaction, deleteTransaction, listTransactions, updateTransaction } from "@/lib/db/transactions";
+import { addTransaction, deleteTransaction, listTransactions, logBought as insertBought, unlinkTicket, updateTransaction } from "@/lib/db/transactions";
 import { addMood, listMoods } from "@/lib/db/moods";
 import { addBudget, deleteBudget, listBudgets, updateBudget } from "@/lib/db/budgets";
 import { addGoal, deleteGoal, listGoals, updateGoal } from "@/lib/db/goals";
@@ -102,21 +106,27 @@ import {
   updateDebt,
 } from "@/lib/db/debts";
 import { loadPrefs, savePrefs } from "@/lib/db/prefs";
-import { parseHiddenSections, type DashboardSectionId } from "@/lib/dashboard-sections";
-import { SORT_STEP, sortBetween } from "@/lib/boards";
+import { addRecurring, advanceRecurring, deleteRecurring, listRecurring, logRecurring, updateRecurring } from "@/lib/db/recurring";
+import { addChallenge, deleteChallenge, listChallenges } from "@/lib/db/challenges";
+import { dueDates, firstNextOn, nextAfterLogged, sameSchedule, zonedIso, zonedNow, type Schedule } from "@/lib/recurring";
+import { challengeProgress, challengeTitle, loggedDays, moodSpendAlert, streakMilestone, streakOf } from "@/lib/habits";
+import { orderSections, parseHiddenSections, type DashboardSectionId } from "@/lib/dashboard-sections";
+import { SORT_STEP, boughtColumn, sortBetween } from "@/lib/boards";
 import { setCurrency } from "@/lib/currency";
 import { DEFAULT_REMINDERS, parseReminders, type ReminderPrefs } from "@/lib/reminders";
-import { billCategory, budgetUse, debtRemaining, defaultWallet, nextDue } from "@/lib/money";
+import { billCategory, boughtCategory, budgetUse, debtRemaining, defaultWallet, nextDue, ruleCategory } from "@/lib/money";
 import { formatCurrency, nowTime, toDateKey, combineDateTime } from "@/lib/utils";
-import { asLang, rememberLang, setLang, storedLang, type Lang } from "@/lib/i18n";
+import { asLang, rememberLang, setLang, storedLang, tr, type Lang } from "@/lib/i18n";
 
-export type EntryTab = "money" | "mood" | "saving";
+export type EntryTab = "money" | "mood" | "saving" | "dhar" | "day";
 
 /** Ticket fields the editor can change (column moves go through placeTicket). */
 export type TicketFields = Pick<Ticket, "title" | "description" | "priority" | "dueOn" | "amount">;
 
-// Key for the hidden dashboard sections, both in localStorage and user metadata.
+// Keys for the hidden dashboard sections and their order, both in localStorage
+// and user metadata (shared with the Android app).
 const DASHBOARD_HIDDEN = "dashboardHidden";
+const DASHBOARD_ORDER = "dashboardOrder";
 
 export type { ReminderPrefs } from "@/lib/reminders";
 
@@ -127,6 +137,45 @@ export interface Toast {
   tone?: "info" | "warn";
   action?: { label: string; run: () => void | Promise<void> };
 }
+
+/** What to do with a bought item's expense when the item moves back off Bought. */
+export type UnbuyChoice = "remove" | "keep" | "cancel";
+
+/** A bought item on its way back, waiting for that answer (components/boards/bought-dialogs). */
+export interface UnbuyAsk {
+  ticket: Ticket;
+  expense: Transaction;
+  columnName: string;
+  answer: (choice: UnbuyChoice) => void;
+}
+
+/** A new recurring entry: where it's got to (nextOn), its timezone and pause come later. */
+export type RecurringInput = Omit<NewRecurringRule, "nextOn" | "tz" | "paused">;
+
+/** This browser's timezone (recurring times are kept in it). */
+const deviceTz = () => {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Dhaka";
+  } catch {
+    return "Asia/Dhaka";
+  }
+};
+
+const readJson = <T,>(key: string, fallback: T): T => {
+  try {
+    const v = localStorage.getItem(key);
+    return v ? (JSON.parse(v) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+};
+const writeJson = (key: string, value: unknown) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* ignore */
+  }
+};
 
 /** What paying a bill changed, so Undo can put it back. */
 export interface BillPayment {
@@ -155,6 +204,11 @@ interface AppDataValue {
   debtPayments: DebtPayment[];
   /** False until the database has the wallets update (db/supabase.sql). */
   walletsReady: boolean;
+  /** Incomes and expenses that log themselves, and challenges. */
+  recurring: RecurringRule[];
+  challenges: Challenge[];
+  /** False until the database has the 1.5 update (db/supabase.sql: recurring, challenges). */
+  recurringReady: boolean;
 
   // entry modal
   entryOpen: boolean;
@@ -187,6 +241,9 @@ interface AppDataValue {
   // only changes what the dashboard renders — the data behind it is untouched.
   dashboardHidden: DashboardSectionId[] | null;
   setDashboardHidden: (ids: DashboardSectionId[]) => void;
+  /** Every section, in the order the dashboard shows them (Settings → Dashboard). */
+  dashboardOrder: DashboardSectionId[];
+  setDashboardOrder: (ids: DashboardSectionId[]) => void;
 
   // The interface language (English or Bangla — shared with the Android app).
   lang: Lang;
@@ -216,6 +273,8 @@ interface AppDataValue {
   createCategory: (c: NewCategory) => Promise<Category>;
   editCategory: (id: string, p: Partial<NewCategory>) => Promise<void>;
   removeCategory: (id: string) => Promise<void>;
+  /** A kind's categories in a new order (Settings → Categories, dragged). */
+  reorderCategories: (ids: string[]) => Promise<void>;
 
   // budgets
   createBudget: (b: NewBudget) => Promise<void>;
@@ -254,6 +313,19 @@ interface AppDataValue {
   recordDebtPayment: (p: NewDebtPayment) => Promise<void>;
   removeDebtPayment: (id: string) => Promise<void>;
 
+  // recurring income and expenses: each due date is logged by itself
+  createRecurring: (r: RecurringInput) => Promise<RecurringRule>;
+  /** Saves changes; a new schedule starts again from today. */
+  editRecurring: (id: string, r: RecurringInput) => Promise<void>;
+  /** Paused rules log nothing; resuming carries on from today (missed dates stay missed). */
+  pauseRecurring: (id: string, paused: boolean) => Promise<void>;
+  /** The rule goes; entries it logged stay in the ledger. */
+  removeRecurring: (id: string) => Promise<void>;
+
+  // challenges
+  createChallenge: (c: NewChallenge) => Promise<Challenge>;
+  removeChallenge: (id: string) => Promise<void>;
+
   // journal
   createJournal: (j: NewJournalEntry) => Promise<void>;
   removeJournal: (id: string) => Promise<void>;
@@ -274,8 +346,17 @@ interface AppDataValue {
   removeColumn: (id: string) => Promise<void>;
   createTicket: (columnId: string, fields: Partial<TicketFields> & { title: string }) => Promise<Ticket>;
   editTicket: (id: string, patch: Partial<TicketFields>) => Promise<void>;
-  /** Put a ticket in `columnId` where it sits in `order` (that column's ids, top to bottom). */
+  /** Put a ticket in `columnId` where it sits in `order` (that column's ids, top to bottom).
+   *  On a to-buy list, into Bought logs today's expense; back out of it asks about that
+   *  expense first (unbuyAsk), and "cancel" leaves the item where it was. */
   placeTicket: (id: string, columnId: string, order: string[]) => Promise<void>;
+  unbuyAsk: UnbuyAsk | null;
+  /** The dialog listing the expenses that still need a price. */
+  pricesOpen: boolean;
+  openPrices: () => void;
+  closePrices: () => void;
+  /** Prices for expenses logged without one; each bought item's price follows. */
+  setPrices: (prices: { id: string; amount: number }[]) => Promise<void>;
   removeTicket: (id: string) => Promise<void>;
   /** Several tickets at once (a scanned list), each to the bottom of its column, numbered in order. */
   addTickets: (boardId: string, items: { columnId: string; fields: Partial<TicketFields> & { title: string } }[]) => Promise<Ticket[]>;
@@ -283,6 +364,12 @@ interface AppDataValue {
 }
 
 const Ctx = createContext<AppDataValue | null>(null);
+
+/** Categories in the database's order: by kind, then sort, then name — a new
+ *  category gets the lowest sort of its kind, so it comes first. */
+function orderCategories(list: Category[]): Category[] {
+  return [...list].sort((a, b) => a.kind.localeCompare(b.kind) || a.sort - b.sort || a.name.localeCompare(b.name));
+}
 
 export function AppDataProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
@@ -303,6 +390,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const [debts, setDebts] = useState<Debt[]>([]);
   const [debtPayments, setDebtPayments] = useState<DebtPayment[]>([]);
   const [walletsReady, setWalletsReady] = useState(false);
+  const [recurring, setRecurring] = useState<RecurringRule[]>([]);
+  const [challenges, setChallenges] = useState<Challenge[]>([]);
+  const [recurringReady, setRecurringReady] = useState(false);
 
   // ---- notices
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -429,7 +519,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const [dashboardHidden, setDashboardHiddenState] = useState<DashboardSectionId[] | null>(null);
+  const [dashboardOrder, setDashboardOrderState] = useState<DashboardSectionId[]>(() => orderSections(null));
   const dashboardTouched = useRef(false);
+  const orderTouched = useRef(false);
   const dashboardSave = useRef<Promise<void>>(Promise.resolve());
   useEffect(() => {
     // Local copy first so the dashboard renders right away, then the account copy
@@ -442,8 +534,22 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       /* ignore */
     }
     setDashboardHiddenState(local);
+    try {
+      setDashboardOrderState(orderSections(JSON.parse(localStorage.getItem(DASHBOARD_ORDER) ?? "[]")));
+    } catch {
+      /* ignore */
+    }
     loadPrefs()
       .then((meta) => {
+        if (!orderTouched.current && Array.isArray(meta[DASHBOARD_ORDER])) {
+          const order = orderSections(meta[DASHBOARD_ORDER] as string[]);
+          setDashboardOrderState(order);
+          try {
+            localStorage.setItem(DASHBOARD_ORDER, JSON.stringify(order));
+          } catch {
+            /* ignore */
+          }
+        }
         if (dashboardTouched.current) return;
         const remote = parseHiddenSections(meta[DASHBOARD_HIDDEN]) ?? [];
         setDashboardHiddenState(remote);
@@ -454,6 +560,19 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         }
       })
       .catch((err) => console.warn("[catalyst] could not load preferences", err));
+  }, []);
+  const setDashboardOrder = useCallback((ids: DashboardSectionId[]) => {
+    orderTouched.current = true;
+    const order = orderSections(ids);
+    setDashboardOrderState(order);
+    try {
+      localStorage.setItem(DASHBOARD_ORDER, JSON.stringify(order));
+    } catch {
+      /* ignore */
+    }
+    dashboardSave.current = dashboardSave.current
+      .then(() => savePrefs({ [DASHBOARD_ORDER]: order }))
+      .catch((err) => console.warn("[catalyst] could not save preferences", err));
   }, []);
   const setDashboardHidden = useCallback((ids: DashboardSectionId[]) => {
     dashboardTouched.current = true;
@@ -495,7 +614,14 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
           console.warn("[catalyst] wallets unavailable — run db/supabase.sql?", err);
           return { ready: false, list: [] as Wallet[] };
         });
-      const [cats, txs, mds, bgs, gls, bls, jnl, acts, alogs, brds, bcols, tks, wl, trs, dbs, dps] = await Promise.all([
+      // Recurring entries and challenges need the 1.5 database update; until then they're off.
+      const newer = Promise.all([listRecurring(), listChallenges()])
+        .then(([rules, list]) => ({ ready: true, rules, list }))
+        .catch((err) => {
+          console.warn("[catalyst] recurring entries and challenges unavailable — run db/supabase.sql?", err);
+          return { ready: false, rules: [] as RecurringRule[], list: [] as Challenge[] };
+        });
+      const [cats, txs, mds, bgs, gls, bls, jnl, acts, alogs, brds, bcols, tks, wl, trs, dbs, dps, nw] = await Promise.all([
         safe(listCategories, [] as Category[], "categories"),
         safe(listTransactions, [] as Transaction[], "transactions"),
         safe(listMoods, [] as MoodLog[], "moods"),
@@ -512,6 +638,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         safe(listTransfers, [] as Transfer[], "transfers"),
         safe(listDebts, [] as Debt[], "debts"),
         safe(listDebtPayments, [] as DebtPayment[], "debtPayments"),
+        newer,
       ]);
       let finalCats = cats;
       if (cats.length === 0) {
@@ -559,6 +686,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       setTransfers(trs);
       setDebts(dbs);
       setDebtPayments(dps);
+      setRecurring(nw.rules);
+      setChallenges(nw.list);
+      setRecurringReady(nw.ready);
       setLoading(false);
     })();
   }, []);
@@ -585,10 +715,35 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   // each level once per budget per month.
   const txRef = useRef(transactions);
   txRef.current = transactions;
+  const ticketsRef = useRef(tickets);
+  ticketsRef.current = tickets;
   const budgetsRef = useRef(budgets);
   budgetsRef.current = budgets;
   const remindersRef = useRef(reminders);
   remindersRef.current = reminders;
+  const moodsRef = useRef(moods);
+  moodsRef.current = moods;
+
+  // Mood-spend alert: a lot spent on a low day — once a day.
+  const checkMoodSpend = useCallback(
+    (txs: Transaction[], mds: MoodLog[]) => {
+      if (!remindersRef.current.moodSpend) return;
+      const today = toDateKey(new Date());
+      const key = `mood-spend:${today}`;
+      if (readJson(key, false)) return;
+      const alert = moodSpendAlert(txs, mds, today);
+      if (!alert) return;
+      writeJson(key, true);
+      pushToast({
+        tone: "warn",
+        message: tr("You've spent {amount} today on a low day — about {ratio}× your usual.", {
+          amount: formatCurrency(alert.spent),
+          ratio: alert.ratio,
+        }),
+      });
+    },
+    [pushToast],
+  );
   const checkBudgets = useCallback(
     (before: Transaction[], after: Transaction[]) => {
       if (!remindersRef.current.budgets) return;
@@ -630,10 +785,13 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       const after = [c, ...before].sort((a, b) => b.occurredOn.localeCompare(a.occurredOn));
       txRef.current = after;
       setTransactions(after);
-      if (c.kind === "expense") checkBudgets(before, after);
+      if (c.kind === "expense") {
+        checkBudgets(before, after);
+        checkMoodSpend(after, moodsRef.current);
+      }
       return c;
     },
-    [checkBudgets],
+    [checkBudgets, checkMoodSpend],
   );
   const editMoney = useCallback(
     async (id: string, t: NewTransaction) => {
@@ -646,17 +804,37 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       txRef.current = after;
       setTransactions(after);
       if (c.kind === "expense") checkBudgets(before, after);
+      // A bought item's price follows its expense.
+      const ticket = c.ticketId && c.kind === "expense" ? ticketsRef.current.find((x) => x.id === c.ticketId) : undefined;
+      if (ticket && (ticket.amount ?? 0) !== c.amount) {
+        const amount = c.amount > 0 ? c.amount : null;
+        try {
+          await updateTicket(ticket.id, { amount });
+          const list = ticketsRef.current.map((x) => (x.id === ticket.id ? { ...x, amount } : x));
+          ticketsRef.current = list;
+          setTickets(list);
+        } catch (err) {
+          console.warn("[catalyst] could not update the bought item's price", err);
+        }
+      }
     },
     [checkBudgets],
   );
   const removeMoney = useCallback(async (id: string) => {
     await deleteTransaction(id);
+    txRef.current = txRef.current.filter((t) => t.id !== id);
     setTransactions((p) => p.filter((t) => t.id !== id));
   }, []);
-  const saveMood = useCallback(async (m: NewMoodLog) => {
-    const s = await addMood(m);
-    setMoods((p) => [s, ...p].sort((a, b) => b.loggedAt.localeCompare(a.loggedAt)));
-  }, []);
+  const saveMood = useCallback(
+    async (m: NewMoodLog) => {
+      const s = await addMood(m);
+      const after = [s, ...moodsRef.current].sort((a, b) => b.loggedAt.localeCompare(a.loggedAt));
+      moodsRef.current = after;
+      setMoods(after);
+      if (s.mood <= 2) checkMoodSpend(txRef.current, after);
+    },
+    [checkMoodSpend],
+  );
   const moodsForDate = useCallback(
     (k: string) => moods.filter((m) => m.loggedOn === k).sort((a, b) => a.loggedAt.localeCompare(b.loggedAt)),
     [moods],
@@ -672,7 +850,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
 
   const createCategory = useCallback(async (c: NewCategory) => {
     const x = await addCategory(c);
-    setCategories((p) => [...p, x]);
+    setCategories((p) => orderCategories([...p, x]));
     return x;
   }, []);
   const editCategory = useCallback(async (id: string, patch: Partial<NewCategory>) => {
@@ -682,6 +860,21 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const removeCategory = useCallback(async (id: string) => {
     await deleteCategory(id);
     setCategories((p) => p.filter((c) => c.id !== id));
+  }, []);
+  const categoriesNow = useRef(categories);
+  categoriesNow.current = categories;
+  const reorderCategories = useCallback(async (ids: string[]) => {
+    const before = categoriesNow.current;
+    const sortOf = new Map(ids.map((id, i) => [id, i]));
+    const changed = before.filter((c) => sortOf.has(c.id) && c.sort !== sortOf.get(c.id));
+    // Shown in the new order at once; put back if the database refuses.
+    setCategories(orderCategories(before.map((c) => (sortOf.has(c.id) ? { ...c, sort: sortOf.get(c.id)! } : c))));
+    try {
+      await Promise.all(changed.map((c) => updateCategory(c.id, { sort: sortOf.get(c.id)! })));
+    } catch (err) {
+      setCategories(before);
+      throw err;
+    }
   }, []);
 
   const createBudget = useCallback(async (b: NewBudget) => {
@@ -873,6 +1066,213 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // ---- recurring income and expenses
+  const recurringRef = useRef(recurring);
+  recurringRef.current = recurring;
+  const categoriesRef = useRef(categories);
+  categoriesRef.current = categories;
+  const walletsRef = useRef(wallets);
+  walletsRef.current = wallets;
+  const running = useRef(false);
+
+  /** Log every date that's come due (whoever logs a date first, it's in the
+   *  ledger once), move each rule on, and say what was added. */
+  const runRecurring = useCallback(async () => {
+    if (running.current) return;
+    running.current = true;
+    try {
+      const added: Transaction[] = [];
+      let elsewhere = false;
+      for (const rule of recurringRef.current) {
+        const { day, time } = zonedNow(rule.tz);
+        let last: string | null = null;
+        for (const date of dueDates(rule, day, time)) {
+          const cat = ruleCategory(rule, categoriesRef.current);
+          try {
+            const t = await logRecurring(rule.id, date, {
+              kind: rule.kind,
+              amount: rule.amount,
+              categoryId: cat?.id ?? null,
+              categoryName: cat?.name ?? "Other",
+              place: "",
+              note: rule.name,
+              occurredOn: date,
+              occurredAt: zonedIso(date, rule.time, rule.tz),
+              walletId: rule.walletId ?? defaultWallet(walletsRef.current)?.id ?? null,
+            });
+            if (t) added.push(t);
+            else elsewhere = true; // the app or the reminders job got there first
+            last = date;
+          } catch (err) {
+            console.warn("[catalyst] could not log a recurring entry", err);
+            break;
+          }
+        }
+        if (!last) continue;
+        const next = nextAfterLogged(rule, last);
+        try {
+          await advanceRecurring(rule.id, next);
+        } catch (err) {
+          console.warn("[catalyst] could not move a recurring entry on", err);
+        }
+        setRecurring((p) => p.map((r) => (r.id === rule.id && next > r.nextOn ? { ...r, nextOn: next } : r)));
+      }
+      if (added.length) {
+        const before = txRef.current;
+        const after = [...added, ...before].sort((a, b) => b.occurredOn.localeCompare(a.occurredOn) || b.createdAt.localeCompare(a.createdAt));
+        txRef.current = after;
+        setTransactions(after);
+        if (added.some((t) => t.kind === "expense")) checkBudgets(before, after);
+        if (remindersRef.current.recurring) {
+          const signed = (t: Transaction) => formatCurrency(t.kind === "income" ? t.amount : -t.amount, { sign: true });
+          pushToast({
+            message:
+              added.length === 1
+                ? tr("Added automatically: {name} {amount}", { name: added[0].note, amount: signed(added[0]) })
+                : tr("{n} recurring entries added: {names}", { n: added.length, names: [...new Set(added.map((t) => t.note))].join(", ") }),
+          });
+        }
+      }
+      if (elsewhere) {
+        // Pick up what another device logged meanwhile.
+        const fresh = await listTransactions().catch(() => null);
+        if (fresh) {
+          txRef.current = fresh;
+          setTransactions(fresh);
+        }
+      }
+    } finally {
+      running.current = false;
+    }
+  }, [checkBudgets, pushToast]);
+
+  // Run once everything has loaded, then every minute and whenever the tab comes back.
+  useEffect(() => {
+    if (loading || !recurringReady) return;
+    void runRecurring();
+    const tick = setInterval(() => void runRecurring(), 60_000);
+    const back = () => document.visibilityState === "visible" && void runRecurring();
+    document.addEventListener("visibilitychange", back);
+    return () => {
+      clearInterval(tick);
+      document.removeEventListener("visibilitychange", back);
+    };
+  }, [loading, recurringReady, runRecurring]);
+
+  const scheduleOf = (r: RecurringInput): Schedule => ({
+    frequency: r.frequency,
+    every: r.every,
+    day1: r.day1,
+    day2: r.day2,
+    time: r.time,
+    startOn: r.startOn,
+    endOn: r.endOn,
+  });
+  const createRecurring = useCallback(
+    async (input: RecurringInput) => {
+      // From its start date — a start in the past logs the dates since then too.
+      const x = await addRecurring({ ...input, nextOn: firstNextOn(scheduleOf(input), input.startOn), tz: deviceTz(), paused: false });
+      const list = [...recurringRef.current, x];
+      recurringRef.current = list;
+      setRecurring(list);
+      void runRecurring();
+      return x;
+    },
+    [runRecurring],
+  );
+  const editRecurring = useCallback(
+    async (id: string, input: RecurringInput) => {
+      const was = recurringRef.current.find((r) => r.id === id);
+      if (!was) return;
+      const patch: Partial<NewRecurringRule> = { ...input };
+      if (!sameSchedule(scheduleOf(input), was)) {
+        // A new schedule carries on from today, in this device's timezone.
+        const tz = deviceTz();
+        const today = zonedNow(tz).day;
+        Object.assign(patch, { tz, nextOn: firstNextOn(scheduleOf(input), today > input.startOn ? today : input.startOn) });
+      }
+      await updateRecurring(id, patch);
+      const list = recurringRef.current.map((r) => (r.id === id ? { ...r, ...patch } : r));
+      recurringRef.current = list;
+      setRecurring(list);
+      void runRecurring();
+    },
+    [runRecurring],
+  );
+  const pauseRecurring = useCallback(
+    async (id: string, paused: boolean) => {
+      const was = recurringRef.current.find((r) => r.id === id);
+      if (!was) return;
+      const patch: Partial<NewRecurringRule> = { paused };
+      if (!paused) {
+        const today = zonedNow(was.tz).day;
+        patch.nextOn = firstNextOn(was, today > was.startOn ? today : was.startOn);
+      }
+      await updateRecurring(id, patch);
+      const list = recurringRef.current.map((r) => (r.id === id ? { ...r, ...patch } : r));
+      recurringRef.current = list;
+      setRecurring(list);
+      if (!paused) void runRecurring();
+    },
+    [runRecurring],
+  );
+  const removeRecurring = useCallback(async (id: string) => {
+    await deleteRecurring(id); // its entries stay; the database forgets which rule logged them
+    setRecurring((p) => p.filter((r) => r.id !== id));
+    setTransactions((p) => p.map((t) => (t.recurringId === id ? { ...t, recurringId: null } : t)));
+  }, []);
+
+  // ---- challenges
+  const createChallenge = useCallback(async (c: NewChallenge) => {
+    const x = await addChallenge(c);
+    setChallenges((p) => [x, ...p]);
+    return x;
+  }, []);
+  const removeChallenge = useCallback(async (id: string) => {
+    await deleteChallenge(id);
+    setChallenges((p) => p.filter((c) => c.id !== id));
+  }, []);
+
+  // Streak milestones, and challenges won, lost or on their last day — each said
+  // once on this browser (Settings → Notifications can turn them off).
+  useEffect(() => {
+    if (loading) return;
+    const today = toDateKey(new Date());
+    if (reminders.streaks) {
+      const s = streakOf(loggedDays(transactions, moods), today);
+      const m = streakMilestone(s.current);
+      const seen = readJson<{ since: string | null; milestone: number }>("streak-celebrated", { since: null, milestone: 0 });
+      const before = seen.since === s.since ? seen.milestone : 0;
+      if (m > before) {
+        writeJson("streak-celebrated", { since: s.since, milestone: m });
+        // Only while it's fresh (reached today or yesterday) — not for an old streak on first look.
+        if (s.current - m <= 1) pushToast({ message: tr("{n}-day streak! You've logged something every day for {n} days.", { n: m }) });
+      }
+    }
+    if (reminders.challenges && challenges.length) {
+      const told = readJson<Record<string, string>>("challenge-notified", {});
+      let changed = false;
+      for (const c of challenges) {
+        const p = challengeProgress(c, transactions, moods, today);
+        const title = challengeTitle(c, tr, formatCurrency);
+        const say = p.status === "won" ? "won" : p.status === "lost" ? "lost" : p.status === "active" && p.daysLeft === 1 ? "last" : "";
+        if (!say || told[c.id] === say || (say === "last" && told[c.id])) continue;
+        told[c.id] = say;
+        changed = true;
+        pushToast({
+          tone: say === "lost" ? "warn" : "info",
+          message:
+            say === "won"
+              ? tr("Challenge done: {title}. Well done!", { title })
+              : say === "lost"
+                ? tr("Challenge missed: {title}. Try again?", { title })
+                : tr("Last day of your challenge: {title}.", { title }),
+        });
+      }
+      if (changed) writeJson("challenge-notified", told);
+    }
+  }, [loading, transactions, moods, challenges, reminders.streaks, reminders.challenges, pushToast]);
+
   const createJournal = useCallback(async (j: NewJournalEntry) => {
     const x = await addJournal(j);
     setJournal((p) => [x, ...p].sort((a, b) => b.entryOn.localeCompare(a.entryOn)));
@@ -993,6 +1393,80 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     setTickets((p) => p.filter((t) => t.columnId !== id));
   }, []);
 
+  // ---- to-buy items and their expenses
+  const [unbuyAsk, setUnbuyAsk] = useState<UnbuyAsk | null>(null);
+  const [pricesOpen, setPricesOpen] = useState(false);
+  const openPrices = useCallback(() => setPricesOpen(true), []);
+  const closePrices = useCallback(() => setPricesOpen(false), []);
+
+  /** A to-buy item went to Bought: it joins today's expenses — at its price, or with
+   *  none yet and a nudge to add it. Once per item, whichever device gets there first. */
+  const logBought = useCallback(
+    async (ticket: Ticket) => {
+      if (txRef.current.some((t) => t.ticketId === ticket.id)) return;
+      const list = boards.find((b) => b.id === ticket.boardId);
+      const cat = boughtCategory(list?.name ?? "", categoriesRef.current);
+      const today = toDateKey(new Date());
+      const price = ticket.amount ?? 0;
+      let entry: Transaction | null;
+      try {
+        entry = await insertBought(ticket.id, {
+          kind: "expense",
+          amount: price,
+          categoryId: cat?.id ?? null,
+          categoryName: cat?.name ?? "Other",
+          place: "",
+          note: ticket.title,
+          occurredOn: today,
+          occurredAt: combineDateTime(today, nowTime()),
+          walletId: defaultWallet(walletsRef.current)?.id ?? null,
+        });
+      } catch (err) {
+        console.warn("[catalyst] could not log the bought item", err);
+        // Before the database update (db/supabase.sql) Bought is still just a column.
+        const message = typeof err === "object" && err && "message" in err ? String((err as { message: unknown }).message) : "";
+        if (!/ticket_id/.test(message)) {
+          pushToast({ tone: "warn", message: tr("{name} is marked as bought, but couldn't be added to your expenses.", { name: ticket.title }) });
+        }
+        return;
+      }
+      if (!entry) {
+        // Another device logged it first: pick that up.
+        const fresh = await listTransactions().catch(() => null);
+        if (fresh) {
+          txRef.current = fresh;
+          setTransactions(fresh);
+        }
+        return;
+      }
+      const before = txRef.current;
+      const after = [entry, ...before].sort((a, b) => b.occurredOn.localeCompare(a.occurredOn) || b.createdAt.localeCompare(a.createdAt));
+      txRef.current = after;
+      setTransactions(after);
+      checkBudgets(before, after);
+      checkMoodSpend(after, moodsRef.current);
+      pushToast(
+        price > 0
+          ? { message: tr("{name} added to today's expenses — {amount}.", { name: ticket.title, amount: formatCurrency(price) }) }
+          : {
+              tone: "warn",
+              message: tr("{name} added to today's expenses with no price yet.", { name: ticket.title }),
+              action: { label: tr("Add price"), run: openPrices },
+            },
+      );
+    },
+    [boards, checkBudgets, checkMoodSpend, openPrices, pushToast],
+  );
+  const setPrices = useCallback(
+    async (prices: { id: string; amount: number }[]) => {
+      for (const { id, amount } of prices) {
+        const t = txRef.current.find((x) => x.id === id);
+        if (t) await editMoney(id, { ...t, amount });
+      }
+    },
+    [editMoney],
+  );
+
   const createTicket = useCallback(
     async (columnId: string, fields: Partial<TicketFields> & { title: string }) => {
       const col = boardColumns.find((c) => c.id === columnId);
@@ -1010,19 +1484,48 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         amount: fields.amount ?? null,
         sort: lastSort + SORT_STEP, // new tickets join the bottom of the column
       });
-      setTickets((p) => [...p, t]);
+      const list = [...ticketsRef.current, t];
+      ticketsRef.current = list;
+      setTickets(list);
+      // Added straight to Bought: it's bought.
+      if (columnId === boughtColumn(boards.find((b) => b.id === col.boardId), boardColumns)) await logBought(t);
       return t;
     },
-    [boardColumns, tickets],
+    [boardColumns, boards, logBought, tickets],
   );
-  const editTicket = useCallback(async (id: string, patch: Partial<TicketFields>) => {
-    await updateTicket(id, patch);
-    setTickets((p) => p.map((t) => (t.id === id ? { ...t, ...patch } : t)));
-  }, []);
+  const editTicket = useCallback(
+    async (id: string, patch: Partial<TicketFields>) => {
+      await updateTicket(id, patch);
+      const was = ticketsRef.current.find((t) => t.id === id);
+      const list = ticketsRef.current.map((t) => (t.id === id ? { ...t, ...patch } : t));
+      ticketsRef.current = list; // read straight away when the editor also moves it to Bought
+      setTickets(list);
+      // Its expense follows: a new price, and a new title while the note still says the old one.
+      const expense = txRef.current.find((t) => t.ticketId === id);
+      if (!expense || !was) return;
+      const amount = patch.amount === undefined ? expense.amount : (patch.amount ?? 0);
+      const note = patch.title !== undefined && expense.note === was.title ? patch.title : expense.note;
+      if (amount !== expense.amount || note !== expense.note) await editMoney(expense.id, { ...expense, amount, note });
+    },
+    [editMoney],
+  );
   const placeTicket = useCallback(
     async (id: string, columnId: string, order: string[]) => {
       const i = order.indexOf(id);
       if (i < 0) return;
+      const was = ticketsRef.current.find((t) => t.id === id);
+      const moving = !!was && was.columnId !== columnId;
+      const bought = was ? boughtColumn(boards.find((b) => b.id === was.boardId), boardColumns) : null;
+      // On its way back off Bought with an expense: ask what to do with it first.
+      const expense = moving && columnId !== bought ? txRef.current.find((t) => t.ticketId === id) : undefined;
+      let choice: UnbuyChoice | null = null;
+      if (expense && was) {
+        const columnName = boardColumns.find((c) => c.id === columnId)?.name ?? "";
+        choice = await new Promise<UnbuyChoice>((answer) => setUnbuyAsk({ ticket: was, expense, columnName, answer }));
+        setUnbuyAsk(null);
+        if (choice === "cancel") return;
+      }
+      const tickets = ticketsRef.current;
       const sortOf = new Map(tickets.map((t) => [t.id, t.sort]));
       const between = sortBetween(
         i > 0 ? sortOf.get(order[i - 1]) : undefined,
@@ -1031,12 +1534,12 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       // Usually one row changes; when neighbours are too close, renumber the column.
       const moves = between === null ? order.map((tid, k) => ({ id: tid, sort: (k + 1) * SORT_STEP })) : [{ id, sort: between }];
       // Optimistic: the card stays where it was dropped while the write goes out.
-      setTickets((p) =>
-        p.map((t) => {
-          const m = moves.find((x) => x.id === t.id);
-          return m ? { ...t, sort: m.sort, columnId: t.id === id ? columnId : t.columnId } : t;
-        }),
-      );
+      const placed = tickets.map((t) => {
+        const m = moves.find((x) => x.id === t.id);
+        return m ? { ...t, sort: m.sort, columnId: t.id === id ? columnId : t.columnId } : t;
+      });
+      ticketsRef.current = placed;
+      setTickets(placed);
       try {
         await Promise.all(
           moves.map((m) => updateTicket(m.id, m.id === id ? { sort: m.sort, columnId } : { sort: m.sort })),
@@ -1044,10 +1547,31 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       } catch (err) {
         console.warn("[catalyst] could not move the ticket", err);
         // Put the board back the way the database has it.
-        setTickets(await listTickets().catch(() => tickets));
+        const fresh = await listTickets().catch(() => tickets);
+        ticketsRef.current = fresh;
+        setTickets(fresh);
+        return;
+      }
+      try {
+        if (expense && choice === "remove") {
+          await removeMoney(expense.id);
+          pushToast({ message: tr("{name} is off your expenses.", { name: expense.note || was?.title || "" }) });
+        } else if (expense && choice === "keep") {
+          await unlinkTicket(expense.id);
+          const after = txRef.current.map((t) => (t.id === expense.id ? { ...t, ticketId: null } : t));
+          txRef.current = after;
+          setTransactions(after);
+        }
+      } catch (err) {
+        console.warn("[catalyst] could not change the bought item's expense", err);
+        pushToast({ tone: "warn", message: tr("{name} moved, but its expense couldn't be changed — check it in the ledger.", { name: expense?.note ?? "" }) });
+      }
+      if (moving && columnId === bought) {
+        const now = ticketsRef.current.find((t) => t.id === id);
+        if (now) await logBought(now);
       }
     },
-    [tickets],
+    [boardColumns, boards, logBought, pushToast, removeMoney],
   );
   const removeTicket = useCallback(async (id: string) => {
     await deleteTicket(id);
@@ -1110,6 +1634,15 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       debts,
       debtPayments,
       walletsReady,
+      recurring,
+      challenges,
+      recurringReady,
+      createRecurring,
+      editRecurring,
+      pauseRecurring,
+      removeRecurring,
+      createChallenge,
+      removeChallenge,
       lang,
       setLanguage,
       currency,
@@ -1137,6 +1670,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       setVaultMode,
       dashboardHidden,
       setDashboardHidden,
+      dashboardOrder,
+      setDashboardOrder,
       addMoney,
       editMoney,
       removeMoney,
@@ -1146,6 +1681,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       createCategory,
       editCategory,
       removeCategory,
+      reorderCategories,
       createBudget,
       editBudget,
       removeBudget,
@@ -1184,6 +1720,11 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       createTicket,
       editTicket,
       placeTicket,
+      unbuyAsk,
+      pricesOpen,
+      openPrices,
+      closePrices,
+      setPrices,
       removeTicket,
       addTickets,
       removeTickets,
@@ -1192,15 +1733,16 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       loading, categories, transactions, moods, budgets, goals, bills, journal, activities,
       activityLogs, boards, boardColumns, tickets, entryOpen, entryTab, entryDate, openEntry, closeEntry, memoOpen,
       openMemo, closeMemo, listScan, openListScan, closeListScan, selectedBoards, selectBoard, vaultMode, setVaultMode,
-      dashboardHidden, setDashboardHidden, addMoney, editMoney, removeMoney,
-      saveMood, moodsForDate, avgMoodForDate, createCategory, editCategory, removeCategory, createBudget, editBudget,
+      dashboardHidden, setDashboardHidden, dashboardOrder, setDashboardOrder, addMoney, editMoney, removeMoney,
+      saveMood, moodsForDate, avgMoodForDate, createCategory, editCategory, removeCategory, reorderCategories, createBudget, editBudget,
       removeBudget, createGoal, editGoal, removeGoal, createBill, editBill, removeBill, createJournal,
       removeJournal, createActivity, removeActivity, toggleActivity, createBoard, renameBoard, removeBoard,
       createColumn, renameColumn, moveColumn, placeColumn, removeColumn, createTicket, editTicket, placeTicket, removeTicket,
       addTickets, removeTickets, wallets, transfers, debts, debtPayments, walletsReady, lang, setLanguage, currency, setCurrencyCode,
       reminders, setReminders, toasts, pushToast, dismissToast, payBill, undoBillPayment, unpayBill, createWallet,
       editWallet, removeWallet, createTransfer, removeTransfer, createDebt, editDebt, removeDebt, recordDebtPayment,
-      removeDebtPayment,
+      removeDebtPayment, recurring, challenges, recurringReady, createRecurring, editRecurring, pauseRecurring,
+      removeRecurring, createChallenge, removeChallenge, unbuyAsk, pricesOpen, openPrices, closePrices, setPrices,
     ],
   );
 

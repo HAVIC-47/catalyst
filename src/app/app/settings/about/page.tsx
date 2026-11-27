@@ -9,8 +9,14 @@ import {
   BellRing,
   CalendarCheck,
   CalendarDays,
+  Flame,
+  HandHeart,
+  LineChart,
+  Repeat,
+  ShoppingCart,
   ClipboardPaste,
   Coins,
+  Eraser,
   HandCoins,
   KeyRound,
   Languages,
@@ -24,6 +30,7 @@ import {
   RefreshCw,
   ScanLine,
   ScanText,
+  Shapes,
   ShieldCheck,
   SlidersHorizontal,
   Smile,
@@ -69,7 +76,7 @@ function groups(): Group[] {
         {
           icon: ScanLine,
           title: tr("Memo scanner"),
-          body: tr("Upload a photo of a memo or receipt, or a screenshot of your notes: its lines become entries for you to check. Reads Bengali and English, printed or handwritten."),
+          body: tr("Upload a photo of a memo or receipt, or a screenshot of your notes: its lines become entries for you to check, in the wallet it was paid from (bKash, Nagad, card, cash…). Reads Bengali and English, printed or handwritten."),
         },
         {
           icon: Wallet,
@@ -81,10 +88,21 @@ function groups(): Group[] {
           title: tr("Bills"),
           body: tr("Due dates, repeats and overdue warnings. Tick a bill when you pay it: the expense is logged and the bill moves to its next date."),
         },
+        {
+          icon: Repeat,
+          title: tr("Recurring income and expenses"),
+          body: tr("Salary on the 1st, rent, subscriptions: set the day (once or twice a month, weekly…) and the time, and each one is added by itself — with a notification."),
+        },
         { icon: PiggyBank, title: tr("Budgets"), body: tr("Monthly limits per category that fill up as you spend, with alerts at 80% and 100%.") },
         { icon: Target, title: tr("Goals"), body: tr("Savings targets with progress bars and quick additions.") },
         { icon: HandCoins, title: tr("Dhar / baki"), body: tr("Money you lent or borrowed, per person: part payments, settle in full or write off.") },
         { icon: Vault, title: tr("Vault Mode"), body: tr("Count every income and expense against your savings pool.") },
+        { icon: LineChart, title: tr("Net worth"), body: tr("Wallets plus what you're owed, minus what you owe — month by month on the dashboard.") },
+        {
+          icon: HandHeart,
+          title: tr("Zakat calculator"),
+          body: tr("Wallets and dhar come in by themselves; gold and silver go at today's international prices (or yours) — then the nisab and the 2.5% due."),
+        },
       ],
     },
     {
@@ -98,6 +116,12 @@ function groups(): Group[] {
           body: tr("Week, month and year views. Every day is tinted by its mood and its money; click one to log."),
         },
         { icon: NotebookPen, title: tr("Journal"), body: tr("A daily log with a mood, plus habits to tick off each day.") },
+        {
+          icon: Flame,
+          title: tr("Streaks and challenges"),
+          body: tr("A streak for every day you log something, and challenges like no-spend days or spending under an amount — with notifications."),
+        },
+        { icon: Smile, title: tr("Mood-spend alerts"), body: tr("A heads-up when a low day comes with a lot more spending than usual.") },
         {
           icon: LayoutGrid,
           title: tr("Dashboard"),
@@ -113,6 +137,11 @@ function groups(): Group[] {
           icon: ListTodo,
           title: tr("To-do and To buy"),
           body: tr("Boards with columns and numbered tickets — priority, due dates, notes and prices. Drag with the mouse, by touch or from the keyboard."),
+        },
+        {
+          icon: ShoppingCart,
+          title: tr("Bought goes to expenses"),
+          body: tr("Mark something on a to-buy list as bought and it joins that day's expenses, at its price — or with no price yet and a reminder to add it. Moving it back asks before taking the expense off."),
         },
         {
           icon: ScanText,
@@ -140,7 +169,7 @@ function groups(): Group[] {
         {
           icon: BellRing,
           title: tr("Reminders"),
-          body: tr("The reminders bar shows what's due; turn on browser notifications in Settings for an evening reminder."),
+          body: tr("The reminders bar shows what's due; turn on browser notifications in Settings → Notifications, and turn off any kind you don't want."),
         },
         {
           icon: ClipboardPaste,
@@ -164,7 +193,12 @@ function groups(): Group[] {
         {
           icon: SlidersHorizontal,
           title: tr("Your dashboard"),
-          body: tr("Choose which sections the dashboard shows — the Android app follows the same choice."),
+          body: tr("Choose which sections the dashboard shows, and in what order — the Android app follows the same choice."),
+        },
+        {
+          icon: Shapes,
+          title: tr("Categories your way"),
+          body: tr("An icon and a color for each, in the order you want — the entry screen lists them the same way."),
         },
       ],
     },
@@ -181,10 +215,16 @@ function groups(): Group[] {
           icon: KeyRound,
           title: tr("Sign-in"),
           body: GOOGLE
-            ? tr("Email and password or Google — and Forgot password if you lose it.")
-            : tr("Email and password — and Forgot password if you lose it."),
+            ? tr("Email and password or Google, with Remember me — and Forgot password if you lose it.")
+            : tr("Email and password, with Remember me — and Forgot password if you lose it."),
         },
         { icon: ShieldCheck, title: tr("Private"), body: tr("Your entries are locked to your account — no one else can read them.") },
+        {
+          icon: MonitorSmartphone,
+          title: tr("Signed-in devices"),
+          body: tr("See everywhere your account is signed in, in Settings → Account. Remove any one device, or sign out of all of them."),
+        },
+        { icon: Eraser, title: tr("Erase my data"), body: tr("Deletes every entry but keeps the account — to start fresh.") },
         { icon: UserX, title: tr("Delete account"), body: tr("Removes the account and everything in it, from Settings.") },
       ],
     },

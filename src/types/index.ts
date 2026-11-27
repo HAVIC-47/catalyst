@@ -1,5 +1,9 @@
 // Catalyst v2 domain types — money (transactions) and mood are separate logs.
 import { tr } from "@/lib/i18n";
+import type { RecurringFrequency } from "@/lib/recurring";
+import type { ChallengeKind } from "@/lib/habits";
+
+export type { RecurringFrequency, ChallengeKind };
 
 export type Kind = "expense" | "income" | "saving";
 
@@ -12,6 +16,7 @@ export interface Category {
   kind: Kind;
   color: string;
   sort: number;
+  icon?: string | null; // a Lucide icon name (lib/category-icons); none = picked from the name
 }
 
 export type NewCategory = Omit<Category, "id">;
@@ -28,6 +33,8 @@ export interface Transaction {
   occurredAt: string; // ISO timestamp (intraday)
   createdAt: string;
   walletId: string | null; // null = the default wallet
+  recurringId?: string | null; // logged automatically by this recurring rule
+  ticketId?: string | null; // logged when this to-buy item was marked as bought
 }
 
 export type NewTransaction = Omit<Transaction, "id" | "createdAt" | "walletId"> & { walletId?: string | null };
@@ -64,18 +71,19 @@ export type NewMoodLog = Omit<MoodLog, "id" | "createdAt">;
 export interface MoodPreset {
   value: number;
   label: string;
-  color: string;
+  color: string; // a CSS color that follows the theme
+  rgb: string; // its channels, for rgb(… / alpha)
 }
 
-// Mood scale: earthy brick (low) -> forest green (high). Muted, printed-ink tones
-// that read on both white paper and black.
-export const MOOD_PRESETS: MoodPreset[] = [
-  { value: 1, label: "Awful", color: "#A8322A" }, // brick red
-  { value: 2, label: "Low", color: "#C06A33" }, // burnt orange
-  { value: 3, label: "Okay", color: "#B59A3C" }, // ochre
-  { value: 4, label: "Good", color: "#6E8C46" }, // olive
-  { value: 5, label: "Great", color: "#2E8159" }, // forest
-];
+// Mood scale, low -> high. The colors are CSS variables (globals.css): vivid rose,
+// orange, amber, lime and emerald on light paper; earthy brick, burnt orange,
+// ochre, olive and forest on black.
+export const MOOD_PRESETS: MoodPreset[] = [1, 2, 3, 4, 5].map((value) => ({
+  value,
+  label: ["Awful", "Low", "Okay", "Good", "Great"][value - 1],
+  color: `rgb(var(--mood-${value}))`,
+  rgb: `var(--mood-${value})`,
+}));
 
 /** A mood's name in the app's language (stored and sent in English). */
 export function moodName(m: MoodPreset): string {
@@ -120,6 +128,43 @@ export interface Bill {
 }
 export type NewBill = Omit<Bill, "id" | "categoryId" | "walletId" | "lastPaidTxn"> &
   Partial<Pick<Bill, "categoryId" | "walletId" | "lastPaidTxn">>;
+
+/** An income or expense that logs itself — a salary on the 1st, rent, a subscription.
+ *  Each due date becomes a transaction (see lib/recurring.ts for the dates). */
+export interface RecurringRule {
+  id: string;
+  name: string;
+  kind: "expense" | "income";
+  amount: number;
+  categoryId: string | null; // null = Other
+  walletId: string | null; // null = the default wallet
+  frequency: RecurringFrequency;
+  every: number; // weeks or months between
+  day1: number; // weekly: 1 (Mon) … 7 (Sun); otherwise the day of the month
+  day2: number | null; // twice a month: the other day
+  time: string; // HH:mm, in tz
+  startOn: string;
+  endOn: string | null;
+  nextOn: string; // the next date not logged yet
+  paused: boolean;
+  tz: string; // the timezone its time is in (where it was saved)
+  createdAt: string;
+}
+export type NewRecurringRule = Omit<RecurringRule, "id" | "createdAt">;
+
+/** A few days' challenge — no-spend days, spending under an amount, skipping a
+ *  category, saving an amount, logging every day. Progress comes from the entries. */
+export interface Challenge {
+  id: string;
+  kind: ChallengeKind;
+  target: number;
+  categoryId: string | null;
+  categoryName: string;
+  startOn: string;
+  days: number;
+  createdAt: string;
+}
+export type NewChallenge = Omit<Challenge, "id" | "createdAt">;
 
 /** Where money sits. A balance is the opening balance plus the entries, transfers and dhar in it. */
 export type WalletKind = "cash" | "mobile" | "bank" | "card" | "other";

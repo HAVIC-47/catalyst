@@ -1,7 +1,8 @@
 // Money rules shared by the pages: wallet balances, what's left on a debt, when a
 // bill is due next and what paying it is logged as, and budget use.
 import { addDays, addMonths, addYears, format, parseISO } from "date-fns";
-import type { Bill, Budget, Category, Debt, DebtPayment, Transaction, Transfer, Wallet } from "@/types";
+import type { Bill, Budget, Category, Debt, DebtPayment, RecurringRule, Transaction, Transfer, Wallet } from "@/types";
+import { tr } from "@/lib/i18n";
 
 const cents = (n: number) => Math.round(n * 100) / 100;
 
@@ -88,6 +89,34 @@ export function billCategory(bill: Pick<Bill, "categoryId" | "name">, categories
   );
 }
 
+/** The category a recurring entry is logged under: its own, one named like it, or Other. */
+export function ruleCategory(rule: Pick<RecurringRule, "categoryId" | "name" | "kind">, categories: Category[]): Category | null {
+  const mine = categories.filter((c) => c.kind === rule.kind);
+  return (
+    mine.find((c) => c.id === rule.categoryId) ??
+    mine.find((c) => same(c.name, rule.name)) ??
+    mine.find((c) => same(c.name, "Other")) ??
+    mine[0] ??
+    null
+  );
+}
+
+/** The category a bought to-buy item is logged under: one named like its list
+ *  (the "Groceries" list, Groceries), else Shopping, else Other. */
+export function boughtCategory(listName: string, categories: Category[]): Category | null {
+  const expense = categories.filter((c) => c.kind === "expense");
+  return (
+    expense.find((c) => same(c.name, listName) || same(tr(c.name), listName)) ??
+    expense.find((c) => same(c.name, "Shopping")) ??
+    expense.find((c) => same(c.name, "Other")) ??
+    expense[0] ??
+    null
+  );
+}
+
+/** An expense with no amount yet: something marked as bought before its price was known. */
+export const needsPrice = (t: Pick<Transaction, "kind" | "amount">): boolean => t.kind === "expense" && t.amount === 0;
+
 /** How much of a monthly budget this month's expenses have used. */
 export function budgetUse(budget: Budget, transactions: Transaction[], now = new Date()): { spent: number; ratio: number } {
   const month = format(now, "yyyy-MM");
@@ -96,4 +125,36 @@ export function budgetUse(budget: Budget, transactions: Transaction[], now = new
     .filter((t) => (budget.categoryId ? t.categoryId === budget.categoryId || same(t.categoryName, budget.categoryName) : true))
     .reduce((s, t) => s + t.amount, 0);
   return { spent: cents(spent), ratio: budget.amount > 0 ? spent / budget.amount : 0 };
+}
+
+/** One movement of money from dhar: the loan itself or a payment on it. */
+export interface DharMove {
+  id: string;
+  debtId: string;
+  date: string;
+  person: string;
+  walletId: string | null;
+  /** + came into a wallet (borrowed, or a lent amount paid back), − went out. */
+  amount: number;
+  kind: "borrowed" | "lent" | "repaid" | "paidBack";
+}
+
+/**
+ * Dhar as ledger lines: borrowing adds to the wallet, paying it back takes it
+ * off; lending takes it off, getting it back adds it. Not income or spending.
+ */
+export function dharMoves(debts: Debt[], payments: DebtPayment[]): DharMove[] {
+  const out: DharMove[] = [];
+  const byId = new Map(debts.map((d) => [d.id, d]));
+  for (const d of debts) {
+    const lent = d.direction === "lent";
+    out.push({ id: `debt:${d.id}`, debtId: d.id, date: d.occurredOn, person: d.person, walletId: d.walletId, amount: lent ? -d.amount : d.amount, kind: lent ? "lent" : "borrowed" });
+  }
+  for (const p of payments) {
+    const d = byId.get(p.debtId);
+    if (!d) continue;
+    const lent = d.direction === "lent";
+    out.push({ id: `pay:${p.id}`, debtId: d.id, date: p.paidOn, person: d.person, walletId: p.walletId ?? d.walletId, amount: lent ? p.amount : -p.amount, kind: lent ? "paidBack" : "repaid" });
+  }
+  return out;
 }
