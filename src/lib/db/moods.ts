@@ -53,3 +53,17 @@ export async function deleteMood(id: string): Promise<void> {
   const { error } = await supabase.from("mood_logs").delete().eq("id", id);
   if (error) throw error;
 }
+
+/** New values for a logged mood (the Mood log page's edit). */
+export async function updateMood(id: string, patch: Partial<NewMoodLog>): Promise<MoodLog> {
+  const supabase = createClient();
+  const row: Record<string, unknown> = {};
+  if (patch.mood !== undefined) row.mood = patch.mood;
+  if (patch.note !== undefined) row.note = patch.note;
+  if (patch.tags !== undefined) row.tags = patch.tags;
+  if (patch.loggedOn !== undefined) row.logged_on = patch.loggedOn;
+  if (patch.loggedAt !== undefined) row.logged_at = patch.loggedAt;
+  const { data, error } = await supabase.from("mood_logs").update(row).eq("id", id).select("*").single();
+  if (error) throw error;
+  return toMood(data as Row);
+}

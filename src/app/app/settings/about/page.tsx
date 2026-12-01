@@ -96,7 +96,7 @@ function groups(): Group[] {
         { icon: PiggyBank, title: tr("Budgets"), body: tr("Monthly limits per category that fill up as you spend, with alerts at 80% and 100%.") },
         { icon: Target, title: tr("Goals"), body: tr("Savings targets with progress bars and quick additions.") },
         { icon: HandCoins, title: tr("Dhar / baki"), body: tr("Money you lent or borrowed, per person: part payments, settle in full or write off.") },
-        { icon: Vault, title: tr("Vault Mode"), body: tr("Count every income and expense against your savings pool.") },
+        { icon: Vault, title: tr("Vault Mode"), body: tr("Whatever you don't spend counts as savings: income goes in, expenses come out.") },
         { icon: LineChart, title: tr("Net worth"), body: tr("Wallets plus what you're owed, minus what you owe — month by month on the dashboard.") },
         {
           icon: HandHeart,

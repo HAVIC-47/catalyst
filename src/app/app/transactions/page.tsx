@@ -10,7 +10,8 @@ import { cn, currencySymbol, formatCurrency, fmt } from "@/lib/utils";
 import { CategoryIcon } from "@/components/ui/category-icon";
 import { currency } from "@/lib/currency";
 import { defaultWallet, dharMoves, needsPrice, type DharMove } from "@/lib/money";
-import { DharLine, dharLabel } from "@/components/dhar/dhar-line";
+import { DharLine, dharLabel, dharTotals } from "@/components/dhar/dhar-line";
+import { DharEditor, useDharDelete } from "@/components/dhar/dhar-editor";
 import { inRange, rangeWindow, type Range } from "@/lib/range";
 import { AiInsights } from "@/components/ai/ai-insights";
 import { TransactionEditor } from "@/components/entry/transaction-editor";
@@ -58,6 +59,10 @@ export default function TransactionsPage() {
   // The transaction open in the editor (its pen button).
   const [editing, setEditing] = useState<Transaction | null>(null);
   const closeEditor = useCallback(() => setEditing(null), []);
+  // The dhar line open in its editor; deleting asks first.
+  const [editingDhar, setEditingDhar] = useState<DharMove | null>(null);
+  const closeDharEditor = useCallback(() => setEditingDhar(null), []);
+  const deleteDhar = useDharDelete();
 
   // search + filters
   const [query, setQuery] = useState("");
@@ -159,9 +164,12 @@ export default function TransactionsPage() {
   }, [transactions, haystacks, q, kind, category, walletFilter, walletOf, period, from, to, minAmt, maxAmt]);
 
   // Dhar shown next to the day's entries (borrowing +, paying back −; lending −, getting it back +).
-  // Only when no kind, category or amount filter is on: dhar is none of those.
+  // Money in counts as the day's income, money out as its expenses, so the Type
+  // filter and the amount range apply to it too; a category filter hides it.
   const dhar = useMemo(() => {
-    if (kind !== "all" || category || amountOrNull(minAmt) !== null || amountOrNull(maxAmt) !== null) return [] as DharMove[];
+    if (kind === "saving" || category) return [] as DharMove[];
+    const min = amountOrNull(minAmt);
+    const max = amountOrNull(maxAmt);
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     let win: { startKey: string; endKey: string } | null = null;
     if (period === "custom") {
@@ -172,6 +180,10 @@ export default function TransactionsPage() {
     } else if (period !== "all") win = rangeWindow(period, 0);
     const fallback = defaultWallet(wallets)?.id ?? null;
     return dharMoves(debts, debtPayments).filter((m) => {
+      if (kind === "income" && m.amount <= 0) return false;
+      if (kind === "expense" && m.amount >= 0) return false;
+      if (min !== null && Math.abs(m.amount) < min) return false;
+      if (max !== null && Math.abs(m.amount) > max) return false;
       if (walletFilter && (m.walletId ?? fallback) !== walletFilter) return false;
       if (win && !inRange(m.date, win.startKey, win.endKey)) return false;
       if (words.length) {
@@ -197,8 +209,11 @@ export default function TransactionsPage() {
       else if (t.kind === "expense") expense += t.amount;
       else saving += t.amount;
     }
+    const d = dharTotals(dhar);
+    income += d.in;
+    expense += d.out;
     return { income, expense, saving, net: income - expense };
-  }, [filtered]);
+  }, [filtered, dhar]);
 
   const groups = useMemo(() => {
     const m = new Map<string, Transaction[]>();
@@ -213,7 +228,7 @@ export default function TransactionsPage() {
     <div className="px-4 py-6 sm:px-6 lg:px-8">
       <div className="mb-6 flex items-end justify-between gap-4">
         <div>
-          <div className="label mb-2">{tr("Ledger · {n} total", { n: transactions.length })}</div>
+          <div className="label mb-2">{tr("Ledger · {n} total", { n: transactions.length + debts.length + debtPayments.length })}</div>
           <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
             {tr("Trans")}<span className="serif-italic text-amber/90">{tr("actions.")}</span>
           </h1>
@@ -373,7 +388,7 @@ export default function TransactionsPage() {
       {/* What the current search / filters add up to */}
       {filtering && (
         <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs tabular">
-          <span className="text-ink/55">{tr("{n} of {n2}", { n: filtered.length, n2: transactions.length })}</span>
+          <span className="text-ink/55">{tr("{n} of {n2}", { n: filtered.length + dhar.length, n2: transactions.length + dharMoves(debts, debtPayments).length })}</span>
           {totals.income > 0 && <span className="text-income">{tr("In {amount}", { amount: formatCurrency(totals.income) })}</span>}
           {totals.expense > 0 && <span className="text-expense">{tr("Out {amount}", { amount: formatCurrency(totals.expense) })}</span>}
           {totals.saving > 0 && <span className="text-saving">{tr("Saved {amount}", { amount: formatCurrency(totals.saving) })}</span>}
@@ -404,8 +419,9 @@ export default function TransactionsPage() {
 
       <div className="space-y-6">
         {groups.map(([date, items]) => {
-          const dayIncome = items.filter((t) => t.kind === "income").reduce((s, t) => s + t.amount, 0);
-          const dayExpense = items.filter((t) => t.kind === "expense").reduce((s, t) => s + t.amount, 0);
+          const dayDhar = dharTotals(dharByDay.get(date) ?? []);
+          const dayIncome = items.filter((t) => t.kind === "income").reduce((s, t) => s + t.amount, 0) + dayDhar.in;
+          const dayExpense = items.filter((t) => t.kind === "expense").reduce((s, t) => s + t.amount, 0) + dayDhar.out;
           const daySaving = items.filter((t) => t.kind === "saving").reduce((s, t) => s + t.amount, 0);
           const dayNet = dayIncome - dayExpense;
           return (
@@ -488,7 +504,13 @@ export default function TransactionsPage() {
                   );
                 })}
                 {(dharByDay.get(date) ?? []).map((m) => (
-                  <DharLine key={m.id} move={m} wallet={showWallets ? walletNameOf(m.walletId) : undefined} />
+                  <DharLine
+                    key={m.id}
+                    move={m}
+                    wallet={showWallets ? walletNameOf(m.walletId) : undefined}
+                    onEdit={() => setEditingDhar(m)}
+                    onDelete={() => void deleteDhar(m)}
+                  />
                 ))}
               </ul>
             </div>
@@ -497,6 +519,7 @@ export default function TransactionsPage() {
       </div>
 
       <TransactionEditor tx={editing} onClose={closeEditor} />
+      <DharEditor move={editingDhar} onClose={closeDharEditor} />
     </div>
   );
 }

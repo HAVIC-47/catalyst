@@ -127,7 +127,8 @@ export function budgetUse(budget: Budget, transactions: Transaction[], now = new
   return { spent: cents(spent), ratio: budget.amount > 0 ? spent / budget.amount : 0 };
 }
 
-/** One movement of money from dhar: the loan itself or a payment on it. */
+/** One movement of money from dhar: the loan itself or a payment on it. Money in
+ *  counts with the day's income, money out with its expenses. */
 export interface DharMove {
   id: string;
   debtId: string;
@@ -141,7 +142,8 @@ export interface DharMove {
 
 /**
  * Dhar as ledger lines: borrowing adds to the wallet, paying it back takes it
- * off; lending takes it off, getting it back adds it. Not income or spending.
+ * off; lending takes it off, getting it back adds it. The ledger and calendar
+ * count money in with the day's income and money out with its expenses.
  */
 export function dharMoves(debts: Debt[], payments: DebtPayment[]): DharMove[] {
   const out: DharMove[] = [];

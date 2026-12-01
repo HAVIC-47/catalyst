@@ -10,6 +10,7 @@ import {
   Target,
   Bell,
   NotebookPen,
+  Smile,
   ListTodo,
   ShoppingCart,
   Settings,
@@ -33,6 +34,7 @@ import { tr } from "@/lib/i18n";
 /** Sections that aren't in the phone's bottom bar (Calendar, Dashboard, Ledger are). */
 export const MORE_NAV: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/app/journal", label: "Journal", icon: NotebookPen },
+  { href: "/app/moods", label: "Mood log", icon: Smile },
   { href: "/app/todo", label: "To-do", icon: ListTodo },
   { href: "/app/shopping", label: "To buy", icon: ShoppingCart },
   { href: "/app/wallets", label: "Wallets", icon: Wallet },

@@ -114,6 +114,18 @@ export async function addDebtPayment(input: NewDebtPayment): Promise<DebtPayment
   return toPayment(data as PaymentRow);
 }
 
+/** New amount, date or wallet for a payment (edited from the ledger). */
+export async function updateDebtPayment(id: string, patch: Partial<Omit<NewDebtPayment, "debtId">>): Promise<void> {
+  const supabase = createClient();
+  const row: Record<string, unknown> = {};
+  if (patch.amount !== undefined) row.amount = patch.amount;
+  if (patch.walletId !== undefined) row.wallet_id = patch.walletId;
+  if (patch.paidOn !== undefined) row.paid_on = patch.paidOn;
+  if (patch.note !== undefined) row.note = patch.note;
+  const { error } = await supabase.from("debt_payments").update(row).eq("id", id);
+  if (error) throw error;
+}
+
 export async function deleteDebtPayment(id: string): Promise<void> {
   const supabase = createClient();
   const { error } = await supabase.from("debt_payments").delete().eq("id", id);

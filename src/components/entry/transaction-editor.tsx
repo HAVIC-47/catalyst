@@ -13,7 +13,7 @@ import { useAppData } from "@/hooks/use-app-data";
 import type { Category, Kind, NewTransaction, Transaction } from "@/types";
 import { currencySymbol, cn, combineDateTime, fmt } from "@/lib/utils";
 import { LIMITS } from "@/lib/limits";
-import { CategoryTile, TimeField } from "@/components/entry/entry-modal";
+import { AddCategoryTile, CategoryTile, TimeField } from "@/components/entry/entry-modal";
 import { WalletSelect } from "@/components/entry/wallet-select";
 import { defaultWallet } from "@/lib/money";
 import { tr } from "@/lib/i18n";
@@ -234,16 +234,13 @@ function EditForm({ tx, onClose }: { tx: Transaction; onClose: () => void }) {
         ) : (
           <div>
             <div className="label mb-2">{tr("Category")}</div>
-            {list.length === 0 && !kept ? (
-              <div className="rounded-xl border border-dashed border-line p-4 text-center text-xs text-ink/45">{tr("No {name} categories yet — add them in Settings.", { name: tr(kind) })}</div>
-            ) : (
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-                {kept && <CategoryTile cat={keptTile} active={!picked} onClick={() => setPick(null)} />}
-                {list.map((c) => (
-                  <CategoryTile key={c.id} cat={c} active={activeId === c.id} onClick={() => setPick(c.id)} />
-                ))}
-              </div>
-            )}
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+              {kept && <CategoryTile cat={keptTile} active={!picked} onClick={() => setPick(null)} />}
+              {list.map((c) => (
+                <CategoryTile key={c.id} cat={c} active={activeId === c.id} onClick={() => setPick(c.id)} />
+              ))}
+              <AddCategoryTile key={kind} kind={kind} onAdded={setPick} />
+            </div>
           </div>
         )}
 

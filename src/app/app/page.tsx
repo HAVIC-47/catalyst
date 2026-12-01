@@ -22,6 +22,7 @@ import { moodPreset, moodName } from "@/types";
 import { cn, compactCurrency, formatCurrency, toDateKey, fmt } from "@/lib/utils";
 import { MoodIcon } from "@/components/ui/mood-icon";
 import { tr, trn } from "@/lib/i18n";
+import { dharMoves } from "@/lib/money";
 
 type Range = "week" | "month" | "year";
 const RANGES: Range[] = ["week", "month", "year"];
@@ -90,7 +91,7 @@ function yearCellStyle(data: CellData | undefined, maxFlow: number): CSSProperti
 }
 
 export default function CalendarPage() {
-  const { transactions, moods, openEntry, loading } = useAppData();
+  const { transactions, moods, debts, debtPayments, openEntry, loading } = useAppData();
   const [range, setRange] = useState<Range>("month");
   const [cursor, setCursor] = useState(() => new Date());
 
@@ -110,6 +111,13 @@ export default function CalendarPage() {
         e.net -= t.amount;
       }
     }
+    // Dhar counts with the day: money in as income, money out as expense.
+    for (const d of dharMoves(debts, debtPayments)) {
+      const e = get(d.date);
+      if (d.amount > 0) e.income += d.amount;
+      else e.expense -= d.amount;
+      e.net += d.amount;
+    }
     for (const m of moods) {
       const e = get(m.loggedOn);
       e.moodSum += m.mood;
@@ -117,7 +125,7 @@ export default function CalendarPage() {
     }
     for (const e of map.values()) if (e.moodN > 0) e.mood = Math.round(e.moodSum / e.moodN);
     return map;
-  }, [transactions, moods]);
+  }, [transactions, moods, debts, debtPayments]);
 
   const period = useMemo(() => {
     if (range === "week") {

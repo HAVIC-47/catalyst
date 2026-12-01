@@ -57,7 +57,7 @@ import {
   updateCategory,
 } from "@/lib/db/categories";
 import { addTransaction, deleteTransaction, listTransactions, logBought as insertBought, unlinkTicket, updateTransaction } from "@/lib/db/transactions";
-import { addMood, listMoods } from "@/lib/db/moods";
+import { addMood, deleteMood, listMoods, updateMood } from "@/lib/db/moods";
 import { addBudget, deleteBudget, listBudgets, updateBudget } from "@/lib/db/budgets";
 import { addGoal, deleteGoal, listGoals, updateGoal } from "@/lib/db/goals";
 import { addBill, deleteBill, listBills, updateBill } from "@/lib/db/bills";
@@ -104,6 +104,7 @@ import {
   listDebtPayments,
   listDebts,
   updateDebt,
+  updateDebtPayment,
 } from "@/lib/db/debts";
 import { loadPrefs, savePrefs } from "@/lib/db/prefs";
 import { addRecurring, advanceRecurring, deleteRecurring, listRecurring, logRecurring, updateRecurring } from "@/lib/db/recurring";
@@ -119,6 +120,13 @@ import { formatCurrency, nowTime, toDateKey, combineDateTime } from "@/lib/utils
 import { asLang, rememberLang, setLang, storedLang, tr, type Lang } from "@/lib/i18n";
 
 export type EntryTab = "money" | "mood" | "saving" | "dhar" | "day";
+
+/** How the memo scanner opens. */
+export interface MemoStart {
+  date?: string;
+  file?: Blob;
+  camera?: boolean;
+}
 
 /** Ticket fields the editor can change (column moves go through placeTicket). */
 export type TicketFields = Pick<Ticket, "title" | "description" | "priority" | "dueOn" | "amount">;
@@ -221,7 +229,10 @@ interface AppDataValue {
   // memo scanner: photo of a memo (receipt) -> one expense per item, or a
   // screenshot of notes -> its expenses and income
   memoOpen: boolean;
-  openMemo: () => void;
+  /** With a date (a calendar day's window): entries land on that day. With a file:
+   *  read it straight away. With camera: start on the camera. */
+  openMemo: (opts?: MemoStart) => void;
+  memoStart: MemoStart;
   closeMemo: () => void;
 
   // list scanner: screenshot of a list -> tickets on the selected board of a kind
@@ -266,6 +277,9 @@ interface AppDataValue {
   editMoney: (id: string, t: NewTransaction) => Promise<void>;
   removeMoney: (id: string) => Promise<void>;
   saveMood: (m: NewMoodLog) => Promise<void>;
+  /** New values for a logged mood (the Mood log page). */
+  editMood: (id: string, m: Partial<NewMoodLog>) => Promise<void>;
+  removeMood: (id: string) => Promise<void>;
   moodsForDate: (k: string) => MoodLog[];
   avgMoodForDate: (k: string) => number | null;
 
@@ -311,6 +325,8 @@ interface AppDataValue {
   removeDebt: (id: string) => Promise<void>;
   /** A part (or full) payment; a debt that's paid off closes itself. */
   recordDebtPayment: (p: NewDebtPayment) => Promise<void>;
+  /** New amount, date or wallet for a payment; the debt closes or reopens to match. */
+  editDebtPayment: (id: string, p: Partial<Omit<NewDebtPayment, "debtId">>) => Promise<void>;
   removeDebtPayment: (id: string) => Promise<void>;
 
   // recurring income and expenses: each due date is logged by itself
@@ -483,6 +499,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const [entryTab, setEntryTab] = useState<EntryTab>("money");
   const [entryDate, setEntryDate] = useState<string>(toDateKey(new Date()));
   const [memoOpen, setMemoOpen] = useState(false);
+  const [memoStart, setMemoStart] = useState<MemoStart>({});
   const [listScan, setListScan] = useState<BoardKind | null>(null);
   const [selectedBoards, setSelectedBoards] = useState<Record<BoardKind, string | null>>({ todo: null, shopping: null });
   useEffect(() => {
@@ -699,8 +716,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     setEntryOpen(true);
   }, []);
   const closeEntry = useCallback(() => setEntryOpen(false), []);
-  const openMemo = useCallback(() => {
+  const openMemo = useCallback((opts?: MemoStart) => {
     setEntryOpen(false);
+    setMemoStart(opts ?? {});
     setMemoOpen(true);
   }, []);
   const closeMemo = useCallback(() => setMemoOpen(false), []);
@@ -835,6 +853,18 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     },
     [checkMoodSpend],
   );
+  const editMood = useCallback(async (id: string, m: Partial<NewMoodLog>) => {
+    const s = await updateMood(id, m);
+    const after = moodsRef.current.map((x) => (x.id === id ? s : x)).sort((a, b) => b.loggedAt.localeCompare(a.loggedAt));
+    moodsRef.current = after;
+    setMoods(after);
+  }, []);
+  const removeMood = useCallback(async (id: string) => {
+    await deleteMood(id);
+    const after = moodsRef.current.filter((x) => x.id !== id);
+    moodsRef.current = after;
+    setMoods(after);
+  }, []);
   const moodsForDate = useCallback(
     (k: string) => moods.filter((m) => m.loggedOn === k).sort((a, b) => a.loggedAt.localeCompare(b.loggedAt)),
     [moods],
@@ -1050,6 +1080,26 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     if (debt && !debt.closed && debtRemaining(debt, payments) <= 0) {
       await updateDebt(debt.id, { closed: true });
       setDebts((p) => p.map((d) => (d.id === debt.id ? { ...d, closed: true } : d)));
+    }
+  }, []);
+  const editDebtPayment = useCallback(async (id: string, patch: Partial<Omit<NewDebtPayment, "debtId">>) => {
+    const before = paymentsRef.current;
+    const pay = before.find((x) => x.id === id);
+    await updateDebtPayment(id, patch);
+    const payments = before.map((x) => (x.id === id ? { ...x, ...patch } : x));
+    paymentsRef.current = payments;
+    setDebtPayments(payments);
+    // A bigger payment can pay a debt off; a smaller one can open it again.
+    const debt = pay && debtsRef.current.find((d) => d.id === pay.debtId);
+    if (!debt) return;
+    const left = debtRemaining(debt, payments);
+    if (!debt.closed && left <= 0) {
+      await updateDebt(debt.id, { closed: true });
+      setDebts((p) => p.map((d) => (d.id === debt.id ? { ...d, closed: true } : d)));
+    } else if (debt.closed && left > 0 && debtRemaining(debt, before) <= 0) {
+      // It was closed by being paid off (not written off): owing again reopens it.
+      await updateDebt(debt.id, { closed: false });
+      setDebts((p) => p.map((d) => (d.id === debt.id ? { ...d, closed: false } : d)));
     }
   }, []);
   const removeDebtPayment = useCallback(async (id: string) => {
@@ -1660,6 +1710,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       setEntryTab,
       memoOpen,
       openMemo,
+      memoStart,
       closeMemo,
       listScan,
       openListScan,
@@ -1676,6 +1727,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       editMoney,
       removeMoney,
       saveMood,
+      editMood,
+      removeMood,
       moodsForDate,
       avgMoodForDate,
       createCategory,
@@ -1703,6 +1756,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       editDebt,
       removeDebt,
       recordDebtPayment,
+      editDebtPayment,
       removeDebtPayment,
       createJournal,
       removeJournal,
@@ -1734,7 +1788,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       activityLogs, boards, boardColumns, tickets, entryOpen, entryTab, entryDate, openEntry, closeEntry, memoOpen,
       openMemo, closeMemo, listScan, openListScan, closeListScan, selectedBoards, selectBoard, vaultMode, setVaultMode,
       dashboardHidden, setDashboardHidden, dashboardOrder, setDashboardOrder, addMoney, editMoney, removeMoney,
-      saveMood, moodsForDate, avgMoodForDate, createCategory, editCategory, removeCategory, reorderCategories, createBudget, editBudget,
+      saveMood, editMood, removeMood, memoStart, editDebtPayment, moodsForDate, avgMoodForDate, createCategory, editCategory, removeCategory, reorderCategories, createBudget, editBudget,
       removeBudget, createGoal, editGoal, removeGoal, createBill, editBill, removeBill, createJournal,
       removeJournal, createActivity, removeActivity, toggleActivity, createBoard, renameBoard, removeBoard,
       createColumn, renameColumn, moveColumn, placeColumn, removeColumn, createTicket, editTicket, placeTicket, removeTicket,

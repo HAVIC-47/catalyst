@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { parseISO } from "date-fns";
-import { X, ArrowUpRight, ArrowDownLeft, MapPin } from "lucide-react";
+import { X, ArrowUpRight, ArrowDownLeft, MapPin, Camera, ImageUp, Plus, Check } from "lucide-react";
 import { useAppData, type EntryTab } from "@/hooks/use-app-data";
 import { MOOD_PRESETS, MOOD_TAGS, type Category, type Kind, moodName } from "@/types";
-import { currencySymbol, cn, combineDateTime, formatCurrency, nowTime, tintText, fmt, withAlpha } from "@/lib/utils";
+import { currencySymbol, cn, combineDateTime, formatCurrency, nowTime, tintText, fmt, vivid, withAlpha } from "@/lib/utils";
 import { CategoryIcon } from "@/components/ui/category-icon";
 import { MoodIcon } from "@/components/ui/mood-icon";
 import { LIMITS } from "@/lib/limits";
@@ -209,6 +210,8 @@ function MoneyForm({ dateKey }: { dateKey: string }) {
 
   return (
     <div className="space-y-6">
+      <MemoShortcut dateKey={dateKey} />
+
       {/* expense / income — each keeps its own values */}
       <div className="grid grid-cols-2 gap-2 rounded-xl border border-line bg-ink/[0.02] p-1">
         {([
@@ -261,25 +264,17 @@ function MoneyForm({ dateKey }: { dateKey: string }) {
       {/* category */}
       <div>
         <div className="label mb-2">{tr("Category")}</div>
-        {list.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-line p-4 text-center text-xs text-ink/45">
-            {tr("No {kind} categories yet.", { kind: tr(kind) })}{" "}
-            <a href="/settings" className="text-amber underline-offset-2 hover:underline">
-              {tr("Add them in Settings →")}
-            </a>
-          </div>
-        ) : (
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-            {list.map((c) => (
-              <CategoryTile
-                key={c.id}
-                cat={c}
-                active={selected?.id === c.id}
-                onClick={() => set({ categoryId: c.id })}
-              />
-            ))}
-          </div>
-        )}
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+          {list.map((c) => (
+            <CategoryTile
+              key={c.id}
+              cat={c}
+              active={selected?.id === c.id}
+              onClick={() => set({ categoryId: c.id })}
+            />
+          ))}
+          <AddCategoryTile key={kind} kind={kind} onAdded={(id) => set({ categoryId: id })} />
+        </div>
       </div>
 
       {/* wallet */}
@@ -359,6 +354,163 @@ export function CategoryTile({
       <CategoryIcon name={cat.name} icon={cat.icon} color={cat.color} />
       <span className="max-w-full truncate text-xs text-ink/70">{tr(cat.name)}</span>
     </button>
+  );
+}
+
+/* A calendar day's shortcut into the memo scanner: what it reads lands on this day. */
+function MemoShortcut({ dateKey }: { dateKey: string }) {
+  const { openMemo } = useAppData();
+  const cameraInput = useRef<HTMLInputElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+
+  // Phones open their own camera app; computers use the webcam in the scanner.
+  const scan = () => {
+    if (window.matchMedia("(pointer: coarse)").matches) cameraInput.current?.click();
+    else openMemo({ date: dateKey, camera: true });
+  };
+  const onFile = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (file) openMemo({ date: dateKey, file });
+  };
+  const btn =
+    "hairline inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-sm font-medium text-ink/75 transition-colors hover:bg-ink/[0.04] hover:text-ink";
+
+  return (
+    <div>
+      <div className="label mb-2">{tr("From a memo or receipt")}</div>
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" onClick={scan} className={btn}>
+          <Camera className="h-4 w-4 text-amber" aria-hidden />
+          {tr("Scan memo")}
+        </button>
+        <button type="button" onClick={() => fileInput.current?.click()} className={btn}>
+          <ImageUp className="h-4 w-4 text-amber" aria-hidden />
+          {tr("Upload photo")}
+        </button>
+      </div>
+      <input ref={cameraInput} type="file" accept="image/*" capture="environment" hidden onChange={onFile} />
+      <input ref={fileInput} type="file" accept="image/*" hidden onChange={onFile} />
+    </div>
+  );
+}
+
+// Colors a category made from the entry window can take (the first Settings swatches).
+const NEW_CATEGORY_COLORS = ["#C06A33", "#2E8159", "#3D80BC", "#7A4E86", "#B59A3C", "#CB453B"];
+
+/* The last tile of a category grid: make a new category without leaving the entry. */
+export function AddCategoryTile({ kind, onAdded }: { kind: "expense" | "income"; onAdded: (id: string) => void }) {
+  const { categories, createCategory } = useAppData();
+  const mine = categories.filter((c) => c.kind === kind);
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [color, setColor] = useState(() => NEW_CATEGORY_COLORS[mine.length % NEW_CATEGORY_COLORS.length]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const close = () => {
+    setOpen(false);
+    setName("");
+    setError("");
+  };
+
+  const add = async () => {
+    const n = name.trim();
+    if (!n || busy) return;
+    // Already have it: just pick it.
+    const same = (c: Category) => c.name.toLowerCase() === n.toLowerCase() || tr(c.name).toLowerCase() === n.toLowerCase();
+    const existing = mine.find(same);
+    if (existing) {
+      onAdded(existing.id);
+      close();
+      return;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      // Last in its list, where this tile was.
+      const sort = mine.length ? Math.max(...mine.map((c) => c.sort)) + 1 : 0;
+      const c = await createCategory({ name: n, kind, color, sort });
+      onAdded(c.id);
+      close();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : tr("Couldn't save that — try again."));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line p-3 text-ink/50 transition-colors duration-200 hover:border-amber/50 hover:bg-ink/[0.03] hover:text-amber"
+      >
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink/[0.04]">
+          <Plus className="h-4 w-4" aria-hidden strokeWidth={2.5} />
+        </span>
+        <span className="max-w-full truncate text-xs">{tr("Add category")}</span>
+      </button>
+    );
+  }
+
+  return (
+    <div className="col-span-full rounded-xl border border-dashed border-amber/40 bg-ink/[0.02] p-3">
+      <div className="flex items-center gap-2">
+        <CategoryIcon name={name || "—"} icon={null} color={color} />
+        <input
+          autoFocus
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") void add();
+          }}
+          placeholder={tr("New {kind} category", { kind: tr(kind) })}
+          maxLength={LIMITS.name}
+          aria-label={tr("New {kind} category name", { kind: tr(kind) })}
+          className="min-h-[40px] w-0 min-w-0 flex-1 rounded-lg border border-line bg-card px-3 text-sm text-ink outline-hidden focus:border-amber/50"
+        />
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {NEW_CATEGORY_COLORS.map((c) => (
+          <button
+            key={c}
+            type="button"
+            onClick={() => setColor(c)}
+            aria-label={tr("Pick color {s}", { s: c })}
+            aria-pressed={color === c}
+            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-110"
+            style={{ backgroundColor: vivid(c) }}
+          >
+            {color === c && <Check className="h-3.5 w-3.5 text-white" aria-hidden strokeWidth={3} />}
+          </button>
+        ))}
+        <div className="ml-auto flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={close}
+            className="min-h-[36px] cursor-pointer rounded-lg px-3 text-xs text-ink/60 hover:bg-ink/[0.04]"
+          >
+            {tr("Cancel")}
+          </button>
+          <button
+            type="button"
+            onClick={() => void add()}
+            disabled={!name.trim() || busy}
+            className="entry-btn inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-paper disabled:opacity-40"
+          >
+            <Plus className="h-3.5 w-3.5" aria-hidden strokeWidth={2.5} />
+            {tr("Add")}
+          </button>
+        </div>
+      </div>
+      {error && (
+        <p className="mt-2 text-xs text-expense" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -495,7 +647,10 @@ function MoodForm({ dateKey }: { dateKey: string }) {
             ))}
           </div>
           <p className="mt-1.5 text-[11px] text-ink/35">
-            {tr("Multiple moods per day are kept — the day shows their average.")}
+            {tr("Multiple moods per day are kept — the day shows their average.")}{" "}
+            <Link href="/app/moods" onClick={closeEntry} className="text-amber underline-offset-2 hover:underline">
+              {tr("Edit or delete them in Mood log →")}
+            </Link>
           </p>
         </div>
       )}

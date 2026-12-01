@@ -24,7 +24,7 @@ export function Topbar() {
       <div className="ml-auto hidden items-center gap-3 lg:flex">
         <VaultModeToggle />
         <button
-          onClick={openMemo}
+          onClick={() => openMemo()}
           title={tr("Scan a memo, a receipt or a screenshot of your notes")}
           className="hairline inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl px-4 text-sm font-semibold text-ink/80 transition-colors hover:bg-ink/[0.04] hover:text-ink"
         >

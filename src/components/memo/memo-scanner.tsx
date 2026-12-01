@@ -7,10 +7,11 @@
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { parseISO } from "date-fns";
 import { Camera, CircleCheck, ClipboardPaste, ImageUp, LoaderCircle, RotateCcw, X } from "lucide-react";
 import { useAppData } from "@/hooks/use-app-data";
 import { BREAK_SAVING, type Category } from "@/types";
-import { currencySymbol, cn, combineDateTime, formatCurrency, nowTime, toDateKey } from "@/lib/utils";
+import { currencySymbol, cn, combineDateTime, fmt, formatCurrency, nowTime, toDateKey } from "@/lib/utils";
 import { LIMITS } from "@/lib/limits";
 import { pastedImage, toBase64, toJpeg } from "@/lib/image";
 import { discountShares, walletForPayment, type ScannedMemo, type ScannedNotes } from "@/lib/memo";
@@ -45,7 +46,7 @@ interface Entry {
 const NEW_COLORS = ["#C06A33", "#2E8159", "#3D80BC", "#7A4E86", "#B59A3C", "#CB453B", "#4C5B82", "#8E5B6E", "#2F6F6B"];
 
 export function MemoScanner() {
-  const { memoOpen, closeMemo } = useAppData();
+  const { memoOpen, closeMemo, memoStart } = useAppData();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -81,7 +82,10 @@ export function MemoScanner() {
           >
             <div className="flex items-start justify-between border-b border-line p-6 pb-5">
               <div>
-                <div className="label">{tr("Memo · notes")}</div>
+                <div className="label">
+                  {tr("Memo · notes")}
+                  {memoStart.date && ` · ${fmt(parseISO(memoStart.date), "EEE, MMM d")}`}
+                </div>
                 <h2 className="mt-1 font-display text-3xl font-semibold text-ink">{tr("Scan a memo")}</h2>
               </div>
               <button
@@ -102,17 +106,19 @@ export function MemoScanner() {
 }
 
 function MemoFlow({ onClose }: { onClose: () => void }) {
-  const { categories, addMoney, createCategory, openEntry, wallets } = useAppData();
+  const { categories, addMoney, createCategory, openEntry, wallets, memoStart } = useAppData();
+  // Opened from a calendar day's window: what's read lands on that day.
+  const day = memoStart.date ?? null;
   const expenseCats = categories.filter((c) => c.kind === "expense" && c.name !== BREAK_SAVING);
   const incomeCats = categories.filter((c) => c.kind === "income");
 
-  const [step, setStep] = useState<Step>("pick");
+  const [step, setStep] = useState<Step>(() => (memoStart.camera && !memoStart.file ? "camera" : "pick"));
   const [photo, setPhoto] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [memo, setMemo] = useState<ScannedMemo | null>(null);
   const [lines, setLines] = useState<Line[]>([]);
   const [place, setPlace] = useState("");
-  const [dateKey, setDateKey] = useState(() => toDateKey(new Date()));
+  const [dateKey, setDateKey] = useState(() => day ?? toDateKey(new Date()));
   const [time, setTime] = useState(nowTime);
   const [saving, setSaving] = useState(false);
   const [added, setAdded] = useState({ count: 0, sum: 0 });
@@ -155,7 +161,7 @@ function MemoFlow({ onClose }: { onClose: () => void }) {
     categories.find((c) => c.kind === type && c.name.toLowerCase() === name.trim().toLowerCase());
 
   const reviewNotes = (n: ScannedNotes) => {
-    const fallback = n.date || toDateKey(new Date());
+    const fallback = day || n.date || toDateKey(new Date());
     setEntries(
       n.entries.map((e, key) => ({
         key,
@@ -284,8 +290,9 @@ function MemoFlow({ onClose }: { onClose: () => void }) {
     const today = toDateKey(new Date());
     const monthAgo = toDateKey(new Date(Date.now() - 31 * 86_400_000));
     const recent = !!m.date && m.date <= today && m.date >= monthAgo;
-    setDateKey(recent ? m.date : today);
-    setOddDate(m.date && !recent ? m.date : "");
+    // A day picked on the calendar wins over the printed date.
+    setDateKey(day ?? (recent ? m.date : today));
+    setOddDate(!day && m.date && !recent ? m.date : "");
     setTime(m.time || nowTime());
     setStep("review");
   };
@@ -351,6 +358,11 @@ function MemoFlow({ onClose }: { onClose: () => void }) {
   // Paste a screenshot (Ctrl+V) while choosing.
   const readRef = useRef(read);
   readRef.current = read;
+  // A photo already chosen in the day window: read it at once.
+  const startFile = useRef(memoStart.file);
+  useEffect(() => {
+    if (startFile.current) void readRef.current(startFile.current);
+  }, []);
   useEffect(() => {
     if (step !== "pick") return;
     const onPaste = (e: ClipboardEvent) => {
