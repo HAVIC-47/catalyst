@@ -13,8 +13,17 @@ import {
 } from "date-fns";
 import { toDateKey, fmt } from "@/lib/utils";
 
-export type Range = "day" | "week" | "month" | "year";
-export const RANGES: Range[] = ["day", "week", "month", "year"];
+export type Range = "day" | "week" | "month" | "30d" | "year";
+export const RANGES: Range[] = ["day", "week", "month", "30d", "year"];
+
+/** Button text for each range (through tr()). */
+export const RANGE_LABELS: Record<Range, string> = {
+  day: "Day",
+  week: "Week",
+  month: "Month",
+  "30d": "Last 30 days",
+  year: "Year",
+};
 
 export function rangeWindow(
   range: Range,
@@ -32,6 +41,16 @@ export function rangeWindow(
       startKey: toDateKey(startOfWeek(a)),
       endKey: toDateKey(endOfWeek(a)),
       label: `${fmt(startOfWeek(a), "MMM d")} – ${fmt(endOfWeek(a), "MMM d")}`,
+    };
+  }
+  if (range === "30d") {
+    // The 30 days up to today; each step back is the 30 days before.
+    const end = addDays(now, offset * 30);
+    const start = addDays(end, -29);
+    return {
+      startKey: toDateKey(start),
+      endKey: toDateKey(end),
+      label: `${fmt(start, "MMM d")} – ${fmt(end, "MMM d, yyyy")}`,
     };
   }
   if (range === "month") {

@@ -44,7 +44,8 @@ export interface InsightWindow {
   prevLabel: string;
 }
 
-/** The period starting at `start` — a Sunday, the 1st or Jan 1 — or null if it isn't one. */
+/** The period starting at `start` — a Sunday, the 1st, Jan 1, or any day for the
+ *  last 30 days — or null if it isn't one. */
 export function insightWindow(period: InsightPeriod, start: string): InsightWindow | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) return null;
   const d = dayOf(start);
@@ -65,6 +66,20 @@ export function insightWindow(period: InsightPeriod, start: string): InsightWind
       prevEnd,
       label: `the week of ${shortDate(start)} – ${longDate(end)}`,
       prevLabel: `the week before (${shortDate(prevStart)} – ${shortDate(prevEnd)})`,
+    };
+  }
+  if (period === "30d") {
+    const end = addDays(start, 29);
+    const prevStart = addDays(start, -30);
+    const prevEnd = addDays(start, -1);
+    return {
+      period,
+      start,
+      end,
+      prevStart,
+      prevEnd,
+      label: `the 30 days ${shortDate(start)} – ${longDate(end)}`,
+      prevLabel: `the 30 days before (${shortDate(prevStart)} – ${shortDate(prevEnd)})`,
     };
   }
   if (period === "month") {
@@ -330,7 +345,7 @@ async function ledger(db: SupabaseClient, w: InsightWindow, today: string): Prom
         spent: tk(spends.filter((t) => t.occurred_on === k).reduce((s, t) => s + num(t.amount), 0)),
       })),
     };
-  } else if (w.period === "month") {
+  } else if (w.period === "month" || w.period === "30d") {
     shape = {
       spendingByWeekday: groupSum(spends, (t) => WEEKDAYS[dayOf(t.occurred_on).getUTCDay()], (t) => num(t.amount)).map((g) => ({
         weekday: g.key,
@@ -606,7 +621,7 @@ async function journal(db: SupabaseClient, w: InsightWindow, today: string): Pro
     entries.length > MAX_ENTRIES
       ? Array.from({ length: MAX_ENTRIES }, (_, i) => entries[Math.floor((i * entries.length) / MAX_ENTRIES)])
       : entries;
-  const perEntry = w.period === "year" ? 280 : w.period === "month" ? 500 : 900;
+  const perEntry = w.period === "year" ? 280 : w.period === "month" || w.period === "30d" ? 500 : 900;
   let budget = 14_000;
   const list = picked.map((e) => {
     const text = clip(e.body, Math.min(perEntry, Math.max(0, budget)));

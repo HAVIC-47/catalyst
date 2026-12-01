@@ -1152,4 +1152,6 @@ export const bn: Record<string, string> = {
   "You paid {person} back. At most {amount} is owed on this loan.": "আপনি {person}-কে টাকা ফেরত দিয়েছেন। এই ধারে সর্বোচ্চ {amount} দেনা।",
   "Only {amount} is owed — that's what will be saved.": "শুধু {amount} বাকি — সেটুকুই সেভ হবে।",
   "Dhar money in is counted with the day's income, money out with its expenses.": "ধারে যে টাকা আসে তা দিনের আয়ে, আর যে টাকা যায় তা খরচে গোনা হয়।",
+  "Last 30 days": "গত ৩০ দিন",
+  "the last 30 days": "গত ৩০ দিন",
 };

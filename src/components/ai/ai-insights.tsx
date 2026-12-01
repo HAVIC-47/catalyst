@@ -15,7 +15,7 @@ import { RangeControls } from "@/components/charts/range-controls";
 import { tr, lang, digits, isBangla } from "@/lib/i18n";
 
 import { bn as bnDates } from "date-fns/locale";
-const PERIODS: readonly InsightPeriod[] = ["week", "month", "year"];
+const PERIODS: readonly InsightPeriod[] = ["week", "month", "30d", "year"];
 
 const PITCH: Record<InsightTopic, string> = {
   ledger: "A quick read on where your money came from and went — and what to change.",
@@ -172,7 +172,16 @@ export function AiInsights({
   const error = genError?.key === key ? genError.message : "";
   const data = load.key === key ? load.data : undefined;
   const insight = data?.insight ?? null;
-  const periodName = offset === 0 ? (period === "week" ? tr("this week") : period === "month" ? tr("this month") : tr("this year")) : win.label;
+  const periodName =
+    offset === 0
+      ? period === "week"
+        ? tr("this week")
+        : period === "month"
+          ? tr("this month")
+          : period === "30d"
+            ? tr("the last 30 days")
+            : tr("this year")
+      : win.label;
 
   return (
     <section className={cn("card mb-6 overflow-hidden", className)} aria-label={tr("AI summary")}>

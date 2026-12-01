@@ -32,6 +32,7 @@ const PERIOD_OPTIONS: { value: PeriodFilter; label: string }[] = [
   { value: "day", label: "Today" },
   { value: "week", label: "This week" },
   { value: "month", label: "This month" },
+  { value: "30d", label: "Last 30 days" },
   { value: "year", label: "This year" },
   { value: "custom", label: "Custom" },
 ];

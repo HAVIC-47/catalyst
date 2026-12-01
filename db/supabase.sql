@@ -311,7 +311,7 @@ create table if not exists public.ai_insights (
   id         uuid primary key default gen_random_uuid(),
   user_id    uuid not null default auth.uid() references auth.users(id) on delete cascade,
   topic      text not null check (topic in ('journal','ledger','goals','savings','bills','mood','todo','shopping','recap')),
-  period     text not null check (period in ('week','month','year')),
+  period     text not null check (period in ('week','month','30d','year')),
   start_on   date not null,
   data_hash  text not null default '',
   content    jsonb not null,
@@ -322,6 +322,10 @@ create table if not exists public.ai_insights (
 alter table public.ai_insights drop constraint if exists ai_insights_topic_check;
 alter table public.ai_insights add constraint ai_insights_topic_check
   check (topic in ('journal','ledger','goals','savings','bills','mood','todo','shopping','recap'));
+-- Summaries of the last 30 days (added after the table was first created).
+alter table public.ai_insights drop constraint if exists ai_insights_period_check;
+alter table public.ai_insights add constraint ai_insights_period_check
+  check (period in ('week','month','30d','year'));
 
 -- AI REQUESTS (one row per summary written with the server's Gemini key) -------
 -- Like memo_scans: holds no content, only caps summaries per account per day.

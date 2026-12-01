@@ -1,13 +1,14 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { RANGES, type Range } from "@/lib/range";
+import { RANGE_LABELS, RANGES, type Range } from "@/lib/range";
 import { cn } from "@/lib/utils";
 import { tr } from "@/lib/i18n";
 
-// The dashboard's single period selector: Day / Week / Month / Year + prev / Now / next.
+// The dashboard's single period selector: Day / Week / Month / Last 30 days / Year +
+// prev / Now / next.
 // Compact on phones so both groups share one row. `ranges` narrows the choice
-// (the AI summaries offer Week / Month / Year).
+// (the AI summaries offer Week / Month / Last 30 days / Year).
 export function RangeControls({
   range,
   setRange,
@@ -34,11 +35,11 @@ export function RangeControls({
               setOffset(0);
             }}
             className={cn(
-              "cursor-pointer rounded-lg px-2 py-1 text-[11px] font-medium capitalize transition-colors duration-200 sm:px-3 sm:py-1.5 sm:text-xs",
+              "cursor-pointer whitespace-nowrap rounded-lg px-2 py-1 text-[11px] font-medium transition-colors duration-200 sm:px-3 sm:py-1.5 sm:text-xs",
               range === r ? "seg-on text-amber" : "text-ink/45 hover:text-ink/75",
             )}
           >
-            {tr(r[0].toUpperCase() + r.slice(1))}
+            {tr(RANGE_LABELS[r])}
           </button>
         ))}
       </div>

@@ -243,7 +243,7 @@ function buildPoints(
     return { points, periodLabel: fmt(anchor, "yyyy") };
   }
 
-  // week / month -> daily buckets
+  // week / month / last 30 days -> daily buckets
   let start: Date;
   let end: Date;
   let periodLabel: string;
@@ -252,6 +252,10 @@ function buildPoints(
     start = startOfWeek(anchor);
     end = endOfWeek(anchor);
     periodLabel = `${fmt(start, "MMM d")} – ${fmt(end, "MMM d")}`;
+  } else if (range === "30d") {
+    end = addDays(now, offset * 30);
+    start = addDays(end, -29);
+    periodLabel = `${fmt(start, "MMM d")} – ${fmt(end, "MMM d, yyyy")}`;
   } else {
     const anchor = addMonths(now, offset);
     start = startOfMonth(anchor);

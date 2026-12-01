@@ -1,11 +1,11 @@
-// AI summaries (/api/ai-insights): one short read on a topic for a week, month or
-// year, plus suggestions. Shared by the API route and the web card; the Android
+// AI summaries (/api/ai-insights): one short read on a topic for a week, month, the
+// last 30 days or a year, plus suggestions. Shared by the API route and the web card; the Android
 // app mirrors these shapes in lib/data/insights.dart.
 
 export const INSIGHT_TOPICS = ["journal", "ledger", "goals", "savings", "bills", "mood", "todo", "shopping", "recap"] as const;
 export type InsightTopic = (typeof INSIGHT_TOPICS)[number];
 
-export const INSIGHT_PERIODS = ["week", "month", "year"] as const;
+export const INSIGHT_PERIODS = ["week", "month", "30d", "year"] as const;
 export type InsightPeriod = (typeof INSIGHT_PERIODS)[number];
 
 /** Tab label for each topic. */
