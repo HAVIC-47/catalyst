@@ -26,7 +26,8 @@ export function RangeControls({
     "hairline flex h-8 cursor-pointer items-center justify-center rounded-lg text-ink/60 transition-colors hover:bg-ink/5 hover:text-ink disabled:opacity-40 sm:h-9";
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <div className="flex gap-0.5 rounded-xl border border-line bg-ink/[0.02] p-0.5 sm:gap-1 sm:p-1">
+      {/* Scrolls sideways if the tabs are wider than a small phone. */}
+      <div className="flex max-w-full gap-0.5 overflow-x-auto rounded-xl border border-line bg-ink/[0.02] p-0.5 sm:gap-1 sm:p-1">
         {ranges.map((r) => (
           <button
             key={r}
