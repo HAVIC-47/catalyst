@@ -34,9 +34,23 @@ export function TimeField({ value, onChange }: { value: string; onChange: (v: st
   );
 }
 
+/** True on a phone-width screen (below Tailwind's `sm`), where the window is a bottom sheet. */
+function useIsPhone() {
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const sync = () => setPhone(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  return phone;
+}
+
 export function EntryModal() {
   const { entryOpen, entryTab, entryDate, closeEntry, setEntryTab } = useAppData();
   const [mounted, setMounted] = useState(false);
+  const isPhone = useIsPhone();
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
@@ -52,7 +66,9 @@ export function EntryModal() {
     <AnimatePresence>
       {entryOpen && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:pt-[8vh]"
+          // Phone: a sheet that rises from the bottom edge, like the More menu and the app.
+          // From `sm` up: a centred window.
+          className="fixed inset-0 z-50 flex items-end justify-center sm:items-start sm:overflow-y-auto sm:p-4 sm:pt-[8vh]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -63,14 +79,25 @@ export function EntryModal() {
             role="dialog"
             aria-modal="true"
             aria-label={tr("New entry")}
-            initial={{ opacity: 0, y: -10, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.99 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="card relative my-auto w-full max-w-xl overflow-hidden"
+            initial={isPhone ? { y: "100%" } : { opacity: 0, y: -10, scale: 0.99 }}
+            animate={isPhone ? { y: 0 } : { opacity: 1, y: 0, scale: 1 }}
+            exit={isPhone ? { y: "100%" } : { opacity: 0, y: -8, scale: 0.99 }}
+            transition={isPhone ? { duration: 0.26, ease: [0.22, 1, 0.36, 1] } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            // The Money tab gets a wide two-column window on a computer (Category on the right);
+            // the other tabs stay narrow. max-width eases between the two when the tab changes.
+            className={cn(
+              "card relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-b-none rounded-t-2xl",
+              "sm:my-auto sm:max-h-[84vh] sm:max-w-xl sm:rounded-lg sm:transition-[max-width] sm:duration-300",
+              entryTab === "money" && "lg:max-w-4xl",
+            )}
           >
+            {/* Sheet handle (phone only) */}
+            <div className="flex shrink-0 justify-center pt-2.5 sm:hidden" aria-hidden>
+              <span className="h-1 w-10 rounded-full bg-ink/20" />
+            </div>
+
             {/* Header */}
-            <div className="flex items-start justify-between border-b border-line p-6 pb-5">
+            <div className="flex shrink-0 items-start justify-between border-b border-line p-5 pb-4 sm:p-6 sm:pb-5">
               <div>
                 <div className="label">{fmt(parseISO(entryDate), "EEEE")}</div>
                 <h2 className="mt-1 font-display text-3xl font-semibold text-ink">
@@ -88,7 +115,7 @@ export function EntryModal() {
             </div>
 
             {/* Tabs */}
-            <div className="flex border-b border-line px-1 pt-4 sm:px-6" role="tablist">
+            <div className="flex shrink-0 border-b border-line px-1 pt-4 sm:px-6" role="tablist">
               {(["money", "mood", "saving", "dhar", "day"] as EntryTab[]).map((t) => (
                 <button
                   key={t}
@@ -108,7 +135,10 @@ export function EntryModal() {
               ))}
             </div>
 
-            <div className="max-h-[60vh] overflow-y-auto p-6">
+            <div
+              className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-6"
+              style={isPhone ? { paddingBottom: "calc(env(safe-area-inset-bottom) + 1.25rem)" } : undefined}
+            >
               {entryTab === "money" && <MoneyForm dateKey={entryDate} />}
               {entryTab === "mood" && <MoodForm dateKey={entryDate} />}
               {entryTab === "saving" && <SavingForm dateKey={entryDate} />}
@@ -208,8 +238,11 @@ function MoneyForm({ dateKey }: { dateKey: string }) {
     }
   };
 
+  // One column on a phone. From `lg` (the wide window) the left column holds everything
+  // but Category, which sits on the right and spans the left column's six rows (the other
+  // blocks flow down column 1 around it).
   return (
-    <div className="space-y-6">
+    <div className="grid gap-6 lg:grid-cols-2 lg:gap-x-8">
       <MemoShortcut dateKey={dateKey} />
 
       {/* expense / income — each keeps its own values */}
@@ -261,10 +294,10 @@ function MoneyForm({ dateKey }: { dateKey: string }) {
         </div>
       </div>
 
-      {/* category */}
-      <div>
+      {/* category — right column on the wide window */}
+      <div className="lg:col-start-2 lg:row-span-6 lg:row-start-1 lg:self-start">
         <div className="label mb-2">{tr("Category")}</div>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-3">
           {list.map((c) => (
             <CategoryTile
               key={c.id}
@@ -284,22 +317,24 @@ function MoneyForm({ dateKey }: { dateKey: string }) {
         label={kind === "expense" ? tr("Paid from") : tr("Received in")}
       />
 
-      {/* time */}
-      <TimeField value={f.time} onChange={(v) => set({ time: v })} />
+      {/* time + place (side by side on the wide window) */}
+      <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-3">
+        <TimeField value={f.time} onChange={(v) => set({ time: v })} />
 
-      {/* place */}
-      <div>
-        <div className="label mb-2">{tr("Place")}</div>
-        <div className="relative">
-          <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/35" aria-hidden />
-          <input
-            value={f.place}
-            onChange={(e) => set({ place: e.target.value })}
-            placeholder={tr("Star Kabab, Aarong, Pathao…")}
-            maxLength={LIMITS.place}
-            aria-label={tr("Place")}
-            className="min-h-[44px] w-full rounded-xl border border-line bg-ink/[0.02] pl-10 pr-3 text-sm text-ink outline-hidden focus:border-amber/50"
-          />
+        {/* place */}
+        <div>
+          <div className="label mb-2">{tr("Place")}</div>
+          <div className="relative">
+            <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/35" aria-hidden />
+            <input
+              value={f.place}
+              onChange={(e) => set({ place: e.target.value })}
+              placeholder={tr("Star Kabab, Aarong, Pathao…")}
+              maxLength={LIMITS.place}
+              aria-label={tr("Place")}
+              className="min-h-[44px] w-full rounded-xl border border-line bg-ink/[0.02] pl-10 pr-3 text-sm text-ink outline-hidden focus:border-amber/50"
+            />
+          </div>
         </div>
       </div>
 
@@ -317,7 +352,7 @@ function MoneyForm({ dateKey }: { dateKey: string }) {
       </div>
 
       {error && (
-        <p className="rounded-xl border border-expense/30 bg-expense/10 px-3 py-2 text-xs text-expense">
+        <p className="rounded-xl border border-expense/30 bg-expense/10 px-3 py-2 text-xs text-expense lg:col-span-2">
           {error}
         </p>
       )}
@@ -325,7 +360,7 @@ function MoneyForm({ dateKey }: { dateKey: string }) {
       <button
         onClick={submit}
         disabled={!valid || saving}
-        className="entry-btn min-h-[48px] w-full cursor-pointer rounded-xl text-sm font-semibold text-paper shadow-entry transition-transform duration-200 hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+        className="entry-btn min-h-[48px] w-full cursor-pointer rounded-xl text-sm font-semibold text-paper shadow-entry transition-transform duration-200 hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none lg:col-span-2"
       >
         {pending.length === 2 ? tr("Save expense + income") : pending.length === 1 ? tr("Save entry") : tr("Save")}
       </button>
