@@ -13,15 +13,15 @@ import { useStoredLang } from "@/components/features/lang-toggle";
 import { Logo } from "@/components/ui/logo";
 
 const input =
-  "min-h-[44px] w-full rounded-xl border border-ink/10 bg-ink/[0.03] pl-10 pr-3 text-sm text-ink outline-hidden focus:border-neon-cyan/50";
+  "min-h-[44px] w-full rounded-xl border border-ink/10 bg-ink/[0.03] pl-10 pr-3 text-sm text-ink outline-hidden focus:border-amber/50";
 
 function Card({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
   return (
-    <div className="glass w-full max-w-sm rounded-2xl p-7">
+    <div className="card w-full max-w-md p-7 sm:p-9">
       <Link
         href="/"
         aria-label={tr("Back to Catalyst home")}
-        className="mb-6 inline-flex cursor-pointer items-center gap-2 text-xs font-medium uppercase tracking-[0.3em] text-amber/80 transition-colors hover:text-amber"
+        className="mb-6 inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-amber/80 transition-colors hover:text-amber"
       >
         <Logo size={22} />
         {tr("Catalyst")}

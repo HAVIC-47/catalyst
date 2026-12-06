@@ -199,7 +199,7 @@ export function AiInsights({
               ? tr("AI recap")
               : tr("AI {topic} summary", { topic: tr(INSIGHT_LABELS[topic]).toLowerCase() })}
         </span>
-        <span className="min-w-0 truncate font-mono text-[11px] text-ink/40">
+        <span className="min-w-0 truncate font-mono text-xs text-ink/40">
           · {topics.length > 1 ? `${tr(INSIGHT_LABELS[topic])} · ` : ""}
           {win.label}
         </span>
@@ -219,8 +219,8 @@ export function AiInsights({
                     aria-selected={topic === t}
                     onClick={() => setTopic(t)}
                     className={cn(
-                      "cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors duration-200 sm:px-3 sm:py-1.5 sm:text-xs",
-                      topic === t ? "seg-on text-amber" : "text-ink/45 hover:text-ink/75",
+                      "cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition-colors duration-200 sm:px-3 sm:py-1.5 sm:text-xs",
+                      topic === t ? "seg-on text-ink" : "text-ink/45 hover:text-ink/75",
                     )}
                   >
                     {tr(INSIGHT_LABELS[t])}
@@ -254,7 +254,7 @@ export function AiInsights({
                 <button
                   type="button"
                   onClick={() => setRetry((r) => r + 1)}
-                  className="mt-2 cursor-pointer font-mono text-[11px] uppercase tracking-widest text-amber/80 hover:text-amber"
+                  className="mt-2 cursor-pointer font-mono text-xs text-amber/80 hover:text-amber"
                 >
                   {tr("Try again")}
                 </button>
@@ -289,7 +289,7 @@ export function AiInsights({
                     </ul>
                   </div>
                 )}
-                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-3 text-[11px] text-ink/45">
+                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-3 text-xs text-ink/45">
                   {data?.stale && !isGenerating && (
                     <span className="rounded-full bg-amber/10 px-2 py-0.5 font-medium text-amber">{tr("New entries since")}</span>
                   )}
@@ -304,7 +304,7 @@ export function AiInsights({
                     type="button"
                     onClick={() => void generate()}
                     disabled={isGenerating}
-                    className="ml-auto inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 font-mono uppercase tracking-widest text-amber/80 transition-colors hover:text-amber disabled:cursor-default disabled:opacity-60"
+                    className="ml-auto inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 font-mono text-amber/80 transition-colors hover:text-amber disabled:cursor-default disabled:opacity-60"
                   >
                     {isGenerating ? (
                       <LoaderCircle className="h-3.5 w-3.5 animate-spin" aria-hidden />
@@ -324,7 +324,7 @@ export function AiInsights({
                   type="button"
                   onClick={() => void generate()}
                   disabled={isGenerating}
-                  className="entry-btn inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 rounded-xl px-4 text-sm font-semibold text-paper shadow-entry disabled:cursor-default disabled:opacity-60"
+                  className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl bg-ink/[0.06] px-4 text-sm font-semibold text-ink transition-colors hover:bg-ink/10 disabled:cursor-default disabled:opacity-60"
                 >
                   {isGenerating ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden /> : <Sparkles className="h-4 w-4" aria-hidden />}
                   {isGenerating ? tr("Writing…") : tr("Summarize {periodName}", { periodName })}

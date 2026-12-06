@@ -32,7 +32,7 @@ export function LanguageSection() {
   return (
     <section id="language" className="card scroll-mt-20 p-5 sm:p-6">
       <h2 className="font-display text-xl font-semibold text-ink">
-        {tr("Language")} <span className="serif-italic text-amber/90">{tr("& words")}</span>
+        {tr("Language")} <span className="font-normal text-ink/55">{tr("& words")}</span>
       </h2>
       <p className="mb-4 mt-1 max-w-lg text-sm text-ink/45">{tr("The app, the web and your AI summaries follow this.")}</p>
       <div className="inline-flex gap-1 rounded-xl border border-line bg-ink/[0.02] p-1" role="radiogroup" aria-label={tr("Language")}>
@@ -46,7 +46,7 @@ export function LanguageSection() {
             onClick={() => setLanguage(l)}
             className={cn(
               "min-h-[40px] cursor-pointer rounded-lg px-4 text-sm font-medium transition-colors duration-200",
-              lang === l ? "bg-ink/[0.06] text-ink" : "text-ink/50 hover:text-ink/80",
+              lang === l ? "seg-on text-ink" : "text-ink/60 hover:text-ink",
             )}
           >
             {l === "bn" ? "বাংলা" : "English"}
@@ -63,7 +63,7 @@ export function CurrencySection() {
   return (
     <section id="currency" className="card scroll-mt-20 p-5 sm:p-6">
       <h2 className="font-display text-xl font-semibold text-ink">
-        {tr("Currency")}{" "}<span className="serif-italic text-amber/90">{tr("& money")}</span>
+        {tr("Currency")}{" "}<span className="font-normal text-ink/55">{tr("& money")}</span>
       </h2>
       <p className="mb-4 mt-1 max-w-lg text-sm text-ink/45">
         {tr("How amounts are written everywhere — here and in the Android app. It doesn't convert anything: your entries keep their numbers.")}
@@ -97,7 +97,7 @@ function Toggle({ on, onChange, label, hint }: { on: boolean; onChange: (v: bool
     >
       <span className="min-w-0 flex-1">
         <span className="block text-sm text-ink/85">{label}</span>
-        <span className="block text-[11px] text-ink/40">{hint}</span>
+        <span className="block text-xs text-ink/40">{hint}</span>
       </span>
       <span aria-hidden className={cn("relative h-5 w-9 shrink-0 rounded-full transition-colors", on ? "bg-amber/70" : "bg-ink/20")}>
         <span className={cn("absolute top-0.5 h-4 w-4 rounded-full bg-card shadow-xs transition-all", on ? "left-[18px]" : "left-0.5")} />
@@ -142,7 +142,7 @@ export function NotificationsSection() {
   return (
     <section id="notifications" className="card scroll-mt-20 p-5 sm:p-6">
       <h2 className="font-display text-xl font-semibold text-ink">
-        {tr("Reminders")}{" "}<span className="serif-italic text-amber/90">{tr("that help")}</span>
+        {tr("Reminders")}{" "}<span className="font-normal text-ink/55">{tr("that help")}</span>
       </h2>
       <p className="mb-4 mt-1 max-w-lg text-sm text-ink/45">
         {tr("Turn off anything you don't want. Shown in the app here, as notifications on your phone (Android app) and — if you turn them on below — in this browser.")}
@@ -164,7 +164,7 @@ export function NotificationsSection() {
         <Toggle on={reminders.budgets} onChange={(v) => set({ budgets: v })} label={tr("Budgets")} hint={tr("When a category reaches 80% and 100%")} />
         <Toggle on={reminders.dhar} onChange={(v) => set({ dhar: v })} label={tr("Dhar")} hint={tr("The day before money lent or borrowed is due back")} />
       </div>
-      <h3 className="mb-2 mt-5 font-mono text-[11px] uppercase tracking-widest text-ink/40">{tr("Alerts")}</h3>
+      <h3 className="mb-2 mt-5 font-mono text-xs text-ink/40">{tr("Alerts")}</h3>
       <div className="grid gap-2 sm:grid-cols-2">
         <Toggle on={reminders.recurring} onChange={(v) => set({ recurring: v })} label={tr("Recurring entries")} hint={tr("When a salary, rent or subscription is added by itself")} />
         <Toggle on={reminders.moodSpend} onChange={(v) => set({ moodSpend: v })} label={tr("Mood & money")} hint={tr("When a low day comes with a lot of spending")} />
@@ -175,7 +175,7 @@ export function NotificationsSection() {
       <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4">
         <span className="min-w-0 flex-1 text-sm text-ink/70">
           {tr("Notifications in this browser")}
-          <span className="block text-[11px] text-ink/40">
+          <span className="block text-xs text-ink/40">
             {push === "unsupported"
               ? tr("Not available here (or not set up on the server yet).")
               : push === "on"
@@ -282,7 +282,7 @@ function PasswordChange() {
       <div className="flex flex-wrap items-center gap-3">
         <span className="min-w-0 flex-1 text-sm text-ink/75">
           {tr("Password")}
-          <span className="block text-[11px] text-ink/45">
+          <span className="block text-xs text-ink/45">
             {!hasPassword
               ? tr("You sign in with Google, so there's no password to change. To add one, sign out and use “Forgot password?” on the login page.")
               : done
@@ -377,7 +377,7 @@ export function AccountSection() {
   return (
     <section id="account" className="card scroll-mt-20 p-5 sm:p-6">
       <h2 className="font-display text-xl font-semibold text-ink">
-        {tr("Your")}{" "}<span className="serif-italic text-amber/90">{tr("account")}</span>
+        {tr("Your")}{" "}<span className="font-normal text-ink/55">{tr("account")}</span>
       </h2>
       <p className="mt-1 text-sm text-ink/45">{tr("Signed in as {email}.", { email: email ?? "…" })}</p>
       <PasswordChange />
@@ -387,7 +387,7 @@ export function AccountSection() {
         <div className="flex flex-wrap items-center gap-3">
           <span className="min-w-0 flex-1 text-sm text-ink/75">
             {tr("Delete account")}
-            <span className="block text-[11px] text-ink/45">
+            <span className="block text-xs text-ink/45">
               {tr("Permanently removes your account and everything in it — entries, moods, boards, wallets, dhar. This can't be undone.")}
             </span>
           </span>
@@ -491,7 +491,7 @@ function EraseData() {
       <div className="flex flex-wrap items-center gap-3">
         <span className="min-w-0 flex-1 text-sm text-ink/75">
           {tr("Erase my data")}
-          <span className="block text-[11px] text-ink/45">
+          <span className="block text-xs text-ink/45">
             {done
               ? tr("Done — everything you recorded is gone. Your account and settings are still here.")
               : tr("Deletes every entry, mood, wallet, bill, goal, board and journal note, but keeps your account, password and settings — for starting fresh. This can't be undone.")}
@@ -561,13 +561,13 @@ export function DashboardSections() {
     <section id="dashboard" className="card scroll-mt-20 p-5 sm:p-6">
       <div className="mb-1 flex items-center justify-between gap-3">
         <h2 className="font-display text-xl font-semibold text-ink">
-          {tr("Dashboard")}{" "}<span className="serif-italic text-amber/90">{tr("sections")}</span>
+          {tr("Dashboard")}{" "}<span className="font-normal text-ink/55">{tr("sections")}</span>
         </h2>
         <div className="flex items-center gap-3">
           {!isDefaultOrder && (
             <button
               onClick={() => setDashboardOrder(DASHBOARD_SECTIONS.map((s) => s.id))}
-              className="cursor-pointer font-mono text-[11px] uppercase tracking-widest text-amber/80 transition-colors hover:text-amber"
+              className="cursor-pointer font-mono text-xs text-amber/80 transition-colors hover:text-amber"
             >
               {tr("Default order")}
             </button>
@@ -575,7 +575,7 @@ export function DashboardSections() {
           {hidden.length > 0 && (
             <button
               onClick={() => setDashboardHidden([])}
-              className="cursor-pointer font-mono text-[11px] uppercase tracking-widest text-amber/80 transition-colors hover:text-amber"
+              className="cursor-pointer font-mono text-xs text-amber/80 transition-colors hover:text-amber"
             >
               {tr("Show all")}
             </button>
@@ -612,7 +612,7 @@ export function DashboardSections() {
               >
                 <span className="min-w-0 flex-1">
                   <span className={cn("block text-sm", on ? "text-ink/85" : "text-ink/45")}>{tr(s.label)}</span>
-                  <span className="block truncate text-[11px] text-ink/35">{tr(s.hint)}</span>
+                  <span className="block truncate text-xs text-ink/35">{tr(s.hint)}</span>
                 </span>
                 <span
                   aria-hidden
@@ -698,7 +698,7 @@ export function CategorySection({ kind }: { kind: Kind }) {
           <button
             onClick={restoreDefaults}
             disabled={adding}
-            className="cursor-pointer font-mono text-[11px] uppercase tracking-widest text-amber/80 transition-colors hover:text-amber disabled:opacity-40"
+            className="cursor-pointer font-mono text-xs text-amber/80 transition-colors hover:text-amber disabled:opacity-40"
           >
             {tr("Restore defaults")}
           </button>
@@ -755,7 +755,7 @@ export function CategorySection({ kind }: { kind: Kind }) {
         </div>
       </div>
 
-      <p className="mb-2 text-[11px] text-ink/45">{tr("Drag to put them in the order you want — the entry screen lists them the same way.")}</p>
+      <p className="mb-2 text-xs text-ink/45">{tr("Drag to put them in the order you want — the entry screen lists them the same way.")}</p>
       <SortableList
         items={list}
         onReorder={(ids) => reorderCategories(ids).catch(failed)}
@@ -849,7 +849,7 @@ function IconPicker({ name, value, color, onPick }: { name: string; value: strin
         onClick={() => onPick(null)}
         title={tr("Auto — from the name")}
         aria-label={tr("Auto — from the name")}
-        className={cn("flex h-10 cursor-pointer flex-col items-center justify-center rounded-lg border text-[9px] font-semibold uppercase tracking-wide", !value ? "border-amber/60 bg-amber/10 text-ink" : "border-line text-ink/50 hover:bg-ink/[0.04]")}
+        className={cn("flex h-10 cursor-pointer flex-col items-center justify-center rounded-lg border text-[9px] font-semibold", !value ? "border-amber/60 bg-amber/10 text-ink" : "border-line text-ink/50 hover:bg-ink/[0.04]")}
       >
         {tr("Auto")}
       </button>

@@ -1,8 +1,9 @@
 "use client";
 
+import { PageMark } from "@/components/layout/page-mark";
 import { useState } from "react";
 import { parseISO } from "date-fns";
-import { Plus, Trash2, Check, X } from "lucide-react";
+import { Plus, Trash2, Check, X, NotebookPen } from "lucide-react";
 import { useAppData } from "@/hooks/use-app-data";
 import { MOOD_PRESETS, moodPreset, moodName } from "@/types";
 import { cn, toDateKey, fmt, vivid, withAlpha } from "@/lib/utils";
@@ -55,12 +56,10 @@ export default function JournalPage() {
   };
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mb-6">
-        <div className="label mb-2">{tr("Journal")} · {fmt(new Date(), "EEEE, MMM d")}</div>
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-          {tr("Daily")}{" "}<span className="serif-italic text-amber/90">{tr("log.")}</span>
-        </h1>
+        <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={NotebookPen} />{tr("Journal")}</h1>
+        <p className="mt-1 text-sm text-ink/60">{fmt(new Date(), "EEEE, MMM d")}</p>
       </div>
 
       <AiInsights topics={["journal", "mood"]} />
@@ -146,7 +145,7 @@ export default function JournalPage() {
                       </h3>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-[11px] text-ink/35">
+                      <span className="font-mono text-xs text-ink/35">
                         {fmt(parseISO(j.entryOn), "MMM d, yyyy")}
                       </span>
                       <button
@@ -181,7 +180,7 @@ export default function JournalPage() {
                     onClick={() => toggleActivity(a.id, today)}
                     className={cn(
                       "flex min-h-[40px] flex-1 cursor-pointer items-center gap-2.5 rounded-xl border px-3 text-sm transition-colors",
-                      on ? "border-ink/25 bg-ink/[0.06] text-ink" : "border-line text-ink/55 hover:bg-ink/[0.03]",
+                      on ? "border-amber bg-amber/15 text-ink" : "border-line text-ink/65 hover:bg-ink/[0.03]",
                     )}
                   >
                     <span

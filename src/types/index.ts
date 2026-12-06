@@ -75,13 +75,12 @@ export interface MoodPreset {
   rgb: string; // its channels, for rgb(… / alpha)
 }
 
-// Mood scale, low -> high. The colors are CSS variables (globals.css): vivid rose,
-// orange, amber, lime and emerald on light paper; earthy brick, burnt orange,
-// ochre, olive and forest on black.
+// Mood scale, low -> high (globals.css): rose, orange, yellow, sky and green. `rgb`
+// fills the day tiles; `color` is the deeper -ink shade for faces and mood text.
 export const MOOD_PRESETS: MoodPreset[] = [1, 2, 3, 4, 5].map((value) => ({
   value,
   label: ["Awful", "Low", "Okay", "Good", "Great"][value - 1],
-  color: `rgb(var(--mood-${value}))`,
+  color: `rgb(var(--mood-${value}-ink))`,
   rgb: `var(--mood-${value})`,
 }));
 

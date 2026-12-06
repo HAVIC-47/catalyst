@@ -50,7 +50,7 @@ export function DharLine({
       </span>
       <div className="min-w-0 flex-1">
         <div className="truncate text-sm text-ink/85">{dharLabel(move)}</div>
-        <div className="text-[11px] text-ink/40">
+        <div className="text-xs text-ink/40">
           <Link href="/app/dhar" className="hover:text-amber">
             {tr("Dhar")}
           </Link>

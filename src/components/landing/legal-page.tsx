@@ -20,7 +20,7 @@ export function LegalPage({ title, updated, children }: { title: string; updated
           <span className="font-display text-xl font-semibold tracking-tight text-ink">Catalyst</span>
         </Link>
         <h1 className="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{title}</h1>
-        <p className="mt-2 font-mono text-xs uppercase tracking-widest text-ink/40">Last updated {updated}</p>
+        <p className="mt-2 text-sm text-ink/60">Last updated {updated}</p>
         <div className="mt-8 space-y-8 text-[15px] leading-relaxed text-ink/75">{children}</div>
         <footer className="mt-14 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-6 text-sm text-ink/50">
           <Link href="/privacy" className="transition-colors hover:text-ink">Privacy Policy</Link>

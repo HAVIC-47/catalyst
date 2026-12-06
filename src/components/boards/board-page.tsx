@@ -2,6 +2,7 @@
 
 // One page for both board kinds: To-do (tasks) and To buy (shopping lists). Same
 // Jira-style UI — boards, status columns, tickets you drag across.
+import { PageMark } from "@/components/layout/page-mark";
 import { useState, type FormEvent } from "react";
 import { ListTodo, Pencil, Plus, ScanText, ShoppingCart, Trash2, type LucideIcon } from "lucide-react";
 import { useAppData } from "@/hooks/use-app-data";
@@ -92,15 +93,13 @@ export function BoardPage({ kind }: { kind: BoardKind }) {
   const showNew = creating || (!loading && mine.length === 0);
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mb-5">
-        <div className="label mb-2">
-          {copy.kicker} · {digits(String(mine.length))} {copy.board}
+        <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={copy.icon} />{copy.kicker}</h1>
+        <p className="mt-1 text-sm text-ink/60">
+          {digits(String(mine.length))} {copy.board}
           {mine.length === 1 ? "" : "s"}
-        </div>
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-          {copy.title} <span className="serif-italic text-amber/90">{copy.accent}</span>
-        </h1>
+        </p>
       </div>
 
       <AiInsights topics={[kind]} defaultOpen={false} className="mb-4" />

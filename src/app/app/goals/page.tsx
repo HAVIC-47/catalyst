@@ -1,13 +1,14 @@
 "use client";
 
+import { PageMark } from "@/components/layout/page-mark";
 import { useState } from "react";
 import { parseISO } from "date-fns";
-import { Plus, Trash2, Coins } from "lucide-react";
+import { Plus, Trash2, Coins, Target } from "lucide-react";
 import { useAppData } from "@/hooks/use-app-data";
 import { currencySymbol, formatCurrency, fmt } from "@/lib/utils";
 import { LIMITS } from "@/lib/limits";
 import { AiInsights } from "@/components/ai/ai-insights";
-import { tr } from "@/lib/i18n";
+import { tr, trn } from "@/lib/i18n";
 
 export default function GoalsPage() {
   const { goals, createGoal, editGoal, removeGoal, loading } = useAppData();
@@ -25,12 +26,10 @@ export default function GoalsPage() {
   };
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mb-6">
-        <div className="label mb-2">{tr("Goals · {n}", { n: goals.length })}</div>
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-          {tr("Saving")}{" "}<span className="serif-italic text-amber/90">{tr("targets.")}</span>
-        </h1>
+        <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={Target} />{tr("Goals")}</h1>
+        <p className="mt-1 text-sm text-ink/60">{trn(goals.length, "{n} goal", "{n} goals")}</p>
       </div>
 
       <AiInsights topics={["goals", "savings"]} />
@@ -94,7 +93,7 @@ export default function GoalsPage() {
                 </button>
               </div>
               {g.dueOn && (
-                <p className="mb-3 font-mono text-[11px] text-ink/35">
+                <p className="mb-3 font-mono text-xs text-ink/35">
                   {tr("due")}{" "}{fmt(parseISO(g.dueOn), "MMM d, yyyy")}
                 </p>
               )}
@@ -112,7 +111,7 @@ export default function GoalsPage() {
 
               <div className="mt-3 flex items-center gap-2">
                 <AddSaving onAdd={(amt) => editGoal(g.id, { savedAmount: Math.max(0, g.savedAmount + amt) })} />
-                {done && <span className="font-mono text-[11px] text-income">{tr("Reached 🎉")}</span>}
+                {done && <span className="font-mono text-xs text-income">{tr("Reached 🎉")}</span>}
               </div>
             </div>
           );

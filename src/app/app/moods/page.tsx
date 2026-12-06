@@ -2,6 +2,7 @@
 
 // Mood log: every mood logged, day by day, newest first — change one (mood, what it
 // was about, date, time, note) or delete it. The calendar, dashboard and AI follow.
+import { PageMark } from "@/components/layout/page-mark";
 import { useMemo, useState } from "react";
 import { parseISO } from "date-fns";
 import { Pencil, Plus, Smile, Trash2 } from "lucide-react";
@@ -45,14 +46,12 @@ export default function MoodLogPage() {
   }, [moods]);
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mb-6 flex items-end justify-between gap-4">
         <div>
-          <div className="label mb-2">{trn(moods.length, "Mood log · {n} entry", "Mood log · {n} entries")}</div>
-          <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-            {tr("Mood")}{" "}<span className="serif-italic text-amber/90">{tr("log.")}</span>
-          </h1>
-          <p className="mt-2 max-w-lg text-sm text-ink/45">{tr("Every mood you've logged. Tap the pencil to change one, or the bin to delete it.")}</p>
+          <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={Smile} />{tr("Mood log")}</h1>
+          <p className="mt-1 text-sm text-ink/60">{trn(moods.length, "{n} entry", "{n} entries")}</p>
+          <p className="mt-2 max-w-lg text-sm text-ink/60">{tr("Every mood you've logged. Tap the pencil to change one, or the bin to delete it.")}</p>
         </div>
         <button
           onClick={() => openEntry({ tab: "mood", date: toDateKey(new Date()) })}
@@ -76,7 +75,7 @@ export default function MoodLogPage() {
           return (
             <section key={day} className="card overflow-hidden" aria-label={fmt(parseISO(day), "EEEE, MMM d, yyyy")}>
               <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
-                <span className="font-mono text-xs uppercase tracking-widest text-ink/45">{fmt(parseISO(day), "EEE · MMM d, yyyy")}</span>
+                <span className="font-mono text-xs text-ink/45">{fmt(parseISO(day), "EEE · MMM d, yyyy")}</span>
                 {list.length > 1 && (
                   <span className="inline-flex items-center gap-1.5 text-xs" style={{ color: tintText(p.color) }}>
                     <MoodIcon mood={p.value} className="h-3.5 w-3.5" />
@@ -139,12 +138,12 @@ function MoodRow({ mood: m }: { mood: MoodLog }) {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-x-2">
             <span className="text-sm font-medium" style={{ color: tintText(p.color) }}>{moodName(p)}</span>
-            <span className="font-mono text-[11px] text-ink/40">{fmt(new Date(m.loggedAt), "h:mm a")}</span>
+            <span className="font-mono text-xs text-ink/40">{fmt(new Date(m.loggedAt), "h:mm a")}</span>
           </div>
           {m.tags.length > 0 && (
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {m.tags.map((t) => (
-                <span key={t} className="rounded-full border border-line px-2 py-0.5 text-[11px] text-ink/60">
+                <span key={t} className="rounded-full border border-line px-2 py-0.5 text-xs text-ink/60">
                   {tr(`${t}|tag`)}
                 </span>
               ))}
@@ -234,7 +233,7 @@ function MoodEditor({ mood: m, onDone }: { mood: MoodLog; onDone: () => void }) 
               }
             >
               <MoodIcon mood={x.value} muted={!on} className="h-6 w-6" strokeWidth={1.75} />
-              <span className="text-[10px] font-medium">{moodName(x)}</span>
+              <span className="text-xs font-medium">{moodName(x)}</span>
             </button>
           );
         })}

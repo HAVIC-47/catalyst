@@ -35,6 +35,9 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  // A second local server (e.g. a design preview against sample data) needs its own
+  // build folder; everything else uses the default.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   reactStrictMode: true,
   poweredByHeader: false,
   async headers() {

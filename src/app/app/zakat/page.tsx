@@ -4,6 +4,7 @@
 // to you, investments) less what you owe now, against the nisab — 2.5% when it's
 // at or above it. The figures are kept in the account's preferences, so the
 // Android app shows the same ones; the maths is lib/zakat.ts (shared with it).
+import { PageMark } from "@/components/layout/page-mark";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, HandHeart, Info } from "lucide-react";
 import { useAppData } from "@/hooks/use-app-data";
@@ -112,12 +113,9 @@ export default function ZakatPage() {
   };
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mb-6">
-        <div className="label mb-2">{tr("Zakat")}</div>
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-          {tr("Zakat,")}{" "}<span className="serif-italic text-amber/90">{tr("worked out.")}</span>
-        </h1>
+        <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={HandHeart} />{tr("Zakat")}</h1>
         <p className="mt-2 max-w-xl text-sm text-ink/45">
           {tr("2.5% of what you've held for a lunar year, once it's at least the nisab. Your wallets and Dhar come in by themselves; add gold, silver and anything else.")}
         </p>
@@ -127,7 +125,7 @@ export default function ZakatPage() {
         <div className="space-y-4">
           <section className="card space-y-4 p-5" aria-label={tr("What you have")}>
             <h2 className="font-display text-xl font-semibold text-ink">
-              {tr("What you")} <span className="serif-italic text-amber/90">{tr("have")}</span>
+              {tr("What you")} <span className="font-normal text-ink/55">{tr("have")}</span>
             </h2>
             {walletsReady && (
               <Toggle
@@ -154,7 +152,7 @@ export default function ZakatPage() {
           <section className="card space-y-4 p-5" aria-label={tr("Gold and silver")}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-display text-xl font-semibold text-ink">
-                {tr("Gold")} <span className="serif-italic text-amber/90">{tr("& silver")}</span>
+                {tr("Gold")} <span className="font-normal text-ink/55">{tr("& silver")}</span>
               </h2>
               <Segmented
                 label={tr("Weight in")}
@@ -201,7 +199,7 @@ export default function ZakatPage() {
                     )}
                   </div>
                   <label className="block">
-                    <span className="text-[11px] text-ink/45">{tr("You own ({unit})", { unit })}</span>
+                    <span className="text-xs text-ink/45">{tr("You own ({unit})", { unit })}</span>
                     <NumberInput
                       value={metal === "gold" ? z.gold : z.silver}
                       onChange={(n) => set(metal === "gold" ? { gold: n } : { silver: n })}
@@ -212,15 +210,15 @@ export default function ZakatPage() {
                   </label>
                   {auto ? (
                     <div>
-                      <span className="text-[11px] text-ink/45">{metal === "gold" ? tr("Price per {unit} (24K)", { unit }) : tr("Price per {unit}", { unit })}</span>
+                      <span className="text-xs text-ink/45">{metal === "gold" ? tr("Price per {unit} (24K)", { unit }) : tr("Price per {unit}", { unit })}</span>
                       <div className="mt-1 flex min-h-[44px] items-center gap-2 rounded-xl border border-dashed border-line px-3 font-mono text-sm text-ink/80">
                         {liveState === "ok" ? formatCurrency(metal === "gold" ? prices.gold : prices.silver) : "…"}
-                        <span className="ml-auto rounded-md bg-income/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-income">{tr("Live")}</span>
+                        <span className="ml-auto rounded-md bg-income/10 px-1.5 py-0.5 text-xs font-semibold text-income">{tr("Live")}</span>
                       </div>
                     </div>
                   ) : (
                     <label className="block">
-                      <span className="text-[11px] text-ink/45">{metal === "gold" ? tr("Price per {unit} (24K)", { unit }) : tr("Price per {unit}", { unit })}</span>
+                      <span className="text-xs text-ink/45">{metal === "gold" ? tr("Price per {unit} (24K)", { unit }) : tr("Price per {unit}", { unit })}</span>
                       <div className="mt-1 flex items-center gap-2 rounded-xl border border-line bg-ink/[0.02] px-3 focus-within:border-amber/50">
                         <span className="font-mono text-ink/40">{currencySymbol()}</span>
                         <NumberInput
@@ -235,7 +233,7 @@ export default function ZakatPage() {
                 </div>
               ))}
             </div>
-            <p className="flex items-start gap-1.5 text-[11px] text-ink/40">
+            <p className="flex items-start gap-1.5 text-xs text-ink/40">
               <Info className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
               {tr("International spot prices, without making charges or VAT. Jewellery counts only for its gold: a 22K piece is 22/24 gold. 1 bhori = 11.664 g.")}
             </p>
@@ -263,7 +261,7 @@ export default function ZakatPage() {
               {result.nisab > 0 ? ` = ${formatCurrency(result.nisab)}` : ""}
             </p>
             {result.nisab === 0 && (
-              <p className="mt-1 text-[11px] text-amber/90">
+              <p className="mt-1 text-xs text-amber/90">
                 {auto
                   ? tr("Fetching today's prices…")
                   : z.basis === "silver"
@@ -271,7 +269,7 @@ export default function ZakatPage() {
                     : tr("Add today's gold price to see it.")}
               </p>
             )}
-            <p className="mt-2 text-[11px] text-ink/40">{tr("Silver gives the lower nisab, so more people pay; many scholars advise it.")}</p>
+            <p className="mt-2 text-xs text-ink/40">{tr("Silver gives the lower nisab, so more people pay; many scholars advise it.")}</p>
           </section>
 
           <section className="card p-5" aria-label={tr("Zakat due")}>
@@ -281,7 +279,7 @@ export default function ZakatPage() {
               <Row label={tr("Counted for zakat")} value={formatCurrency(result.net)} strong />
             </dl>
             <div className="mt-4 rounded-xl bg-amber/10 p-4 text-center">
-              <div className="label text-[10px]">{tr("Zakat due (2.5%)")}</div>
+              <div className="label text-xs">{tr("Zakat due (2.5%)")}</div>
               <div className="mt-1 font-display text-4xl font-semibold text-ink">{formatCurrency(result.due)}</div>
               <p className="mt-2 text-xs text-ink/55">
                 {result.nisab === 0
@@ -301,7 +299,7 @@ export default function ZakatPage() {
             >
               <HandHeart className="h-4 w-4" aria-hidden /> {tr("Log it as paid")}
             </button>
-            <p className="mt-3 text-[11px] leading-relaxed text-ink/40">{tr("An estimate to help you. For your own situation, ask a scholar.")}</p>
+            <p className="mt-3 text-xs leading-relaxed text-ink/40">{tr("An estimate to help you. For your own situation, ask a scholar.")}</p>
           </section>
         </aside>
       </div>
@@ -318,7 +316,7 @@ function Money({ label, value, onChange, hint }: { label: string; value: number;
   return (
     <label className="block">
       <span className="text-sm text-ink/70">{label}</span>
-      {hint && <span className="block text-[11px] text-ink/40">{hint}</span>}
+      {hint && <span className="block text-xs text-ink/40">{hint}</span>}
       <div className="mt-1 flex items-center gap-2 rounded-xl border border-line bg-ink/[0.02] px-3 focus-within:border-amber/50">
         <span className="font-mono text-ink/40">{currencySymbol()}</span>
         <NumberInput value={value} onChange={onChange} parse={num} label={label} />
@@ -367,7 +365,7 @@ function Toggle({ on, onChange, label, hint }: { on: boolean; onChange: (v: bool
     >
       <span className="min-w-0 flex-1">
         <span className="block text-sm text-ink/80">{label}</span>
-        <span className="block text-[11px] text-ink/45">{hint}</span>
+        <span className="block text-xs text-ink/45">{hint}</span>
       </span>
       <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-md border", on ? "border-income bg-income/20 text-income" : "border-line text-transparent")}>
         <Check className="h-4 w-4" strokeWidth={3} aria-hidden />

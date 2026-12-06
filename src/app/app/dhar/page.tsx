@@ -3,6 +3,7 @@
 // Dhar / baki — money you lent (they owe you) or borrowed (you owe them): friends,
 // family, shop credit. Part payments until it's settled; it moves money in and out
 // of a wallet but never counts as spending or income.
+import { PageMark } from "@/components/layout/page-mark";
 import { useMemo, useState } from "react";
 import { differenceInCalendarDays, parseISO } from "date-fns";
 import { Check, ChevronDown, HandCoins, Pencil, Trash2, Undo2 } from "lucide-react";
@@ -46,12 +47,10 @@ export default function DharPage() {
   }, [open, debtPayments]);
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mb-6">
-        <div className="label mb-2">{tr("Dhar · baki · {n} open", { n: open.length })}</div>
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-          {tr("Who owes")}{" "}<span className="serif-italic text-amber/90">{tr("who.")}</span>
-        </h1>
+        <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={HandCoins} />{tr("Dhar")}</h1>
+        <p className="mt-1 text-sm text-ink/60">{tr("{n} open", { n: open.length })}</p>
         {(owedToYou > 0 || youOwe > 0) && (
           <p className="mt-3 font-mono text-sm">
             <span className="text-income">{tr("Owed to you {amount}", { amount: formatCurrency(owedToYou) })}</span>
@@ -173,9 +172,9 @@ function DebtRow({ debt: d, settled = false }: { debt: Debt; settled?: boolean }
             {settled && <span className="font-medium text-ink/80">{d.person} ·</span>}
             <span className={lent ? "text-income" : "text-expense"}>{lent ? tr("Lent") : tr("Borrowed")}</span>
             <span className="font-mono tabular text-ink/85">{formatCurrency(d.amount)}</span>
-            <span className="font-mono text-[11px] text-ink/40">{fmt(parseISO(d.occurredOn), "MMM d, yyyy")}</span>
+            <span className="font-mono text-xs text-ink/40">{fmt(parseISO(d.occurredOn), "MMM d, yyyy")}</span>
           </div>
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 font-mono text-[11px] text-ink/40">
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 font-mono text-xs text-ink/40">
             {!settled && (
               <span className="text-ink/60">
                 {lent ? tr("{amount} still to get back", { amount: formatCurrency(left) }) : tr("{amount} still to pay", { amount: formatCurrency(left) })}
@@ -300,7 +299,7 @@ function DebtRow({ debt: d, settled = false }: { debt: Debt; settled?: boolean }
             type="button"
             onClick={() => setShowHistory((s) => !s)}
             aria-expanded={showHistory}
-            className="inline-flex cursor-pointer items-center gap-1 font-mono text-[11px] text-ink/40 hover:text-ink/70"
+            className="inline-flex cursor-pointer items-center gap-1 font-mono text-xs text-ink/40 hover:text-ink/70"
           >
             {trn(payments.length, "{n} payment", "{n} payments")}
             <ChevronDown className={cn("h-3 w-3 transition-transform", showHistory && "rotate-180")} aria-hidden />
@@ -308,7 +307,7 @@ function DebtRow({ debt: d, settled = false }: { debt: Debt; settled?: boolean }
           {showHistory && (
             <ul className="mt-2 space-y-1">
               {payments.map((p) => (
-                <li key={p.id} className="group flex items-center gap-3 font-mono text-[11px] text-ink/55">
+                <li key={p.id} className="group flex items-center gap-3 font-mono text-xs text-ink/55">
                   <span className="w-16">{fmt(parseISO(p.paidOn), "MMM d")}</span>
                   <span className="tabular text-ink/75">{formatCurrency(p.amount)}</span>
                   {wallets.length > 0 && <span>· {walletName(p.walletId)}</span>}

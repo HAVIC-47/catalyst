@@ -9,8 +9,8 @@ import { useAppData } from "@/hooks/use-app-data";
 import { MORE_NAV, MoreSheet } from "@/components/layout/more-sheet";
 import { tr } from "@/lib/i18n";
 
-// Mobile bottom bar: Calendar · Dashboard · + · Ledger · More. The center + scans
-// a memo or notes — or, on the To-do / To buy pages, a screenshot of a list that
+// Mobile bottom bar: Calendar, Dashboard, +, Ledger, More. The centre + scans a
+// memo or notes, or, on the To-do / To buy pages, a screenshot of a list that
 // becomes tickets. Journal, boards, the rest of the sections, new entry, theme
 // and Vault Mode live in the More sheet.
 type Tab = { href: string; label: string; icon: LucideIcon };
@@ -28,16 +28,17 @@ export function BottomNav() {
 
   const tabClass = (active: boolean) =>
     cn(
-      "relative flex h-14 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-medium transition-colors duration-200",
-      active ? "text-amber" : "text-ink/45 hover:text-ink/75",
+      "flex h-14 flex-1 flex-col items-center justify-center gap-1 rounded-xl text-xs transition-colors duration-150",
+      active ? "font-semibold text-ink" : "font-medium text-ink/55 hover:text-ink/80",
     );
 
   const tab = ({ href, label, icon: Icon }: Tab) => {
     const active = href === "/app" ? pathname === "/app" : pathname.startsWith(href);
     return (
       <Link href={href} aria-current={active ? "page" : undefined} className={tabClass(active)}>
-        {active && <span className="absolute top-1 h-0.5 w-7 rounded-full bg-amber" aria-hidden />}
-        <Icon className="h-[18px] w-[18px]" aria-hidden />
+        <span className={cn("flex h-7 w-12 items-center justify-center rounded-full transition-colors", active && "bg-amber/25")}>
+          <Icon className="h-5 w-5" strokeWidth={active ? 2.25 : 1.75} aria-hidden />
+        </span>
         <span>{tr(label)}</span>
       </Link>
     );
@@ -47,19 +48,19 @@ export function BottomNav() {
     <>
       <nav
         aria-label={tr("Primary")}
-        className="fixed inset-x-0 bottom-0 z-40 h-[var(--bottomnav-h)] border-t border-line bg-paper/90 backdrop-blur-xl lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 h-[var(--bottomnav-h)] border-t border-line bg-card/95 backdrop-blur-lg lg:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="mx-auto flex h-full max-w-md items-center justify-between px-1">
+        <div className="mx-auto flex h-full max-w-md items-center justify-between px-2">
           {tab(CALENDAR)}
           {tab(DASHBOARD)}
 
-          {/* The center action: scan a memo or notes, or a list on the board pages. */}
+          {/* The centre action: scan a memo or notes, or a list on the board pages. */}
           <div className="flex flex-1 items-center justify-center">
             <button
               onClick={() => (boardKind ? openListScan(boardKind) : openMemo())}
               aria-label={boardKind ? tr("Add from a screenshot of your list") : tr("Scan a memo or notes")}
-              className="entry-btn flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-paper shadow-entry transition-transform duration-200 focus-visible:rounded-full! active:scale-95"
+              className="entry-btn flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-2xl shadow-entry"
             >
               <Plus className="h-6 w-6" aria-hidden strokeWidth={2.5} />
             </button>
@@ -68,8 +69,9 @@ export function BottomNav() {
           {tab(LEDGER)}
 
           <button onClick={() => setMoreOpen(true)} aria-label={tr("More sections")} className={tabClass(moreActive)}>
-            {moreActive && <span className="absolute top-1 h-0.5 w-7 rounded-full bg-amber" aria-hidden />}
-            <MoreHorizontal className="h-[18px] w-[18px]" aria-hidden />
+            <span className={cn("flex h-7 w-12 items-center justify-center rounded-full transition-colors", moreActive && "bg-amber/25")}>
+              <MoreHorizontal className="h-5 w-5" aria-hidden />
+            </span>
             <span>{tr("More")}</span>
           </button>
         </div>

@@ -9,11 +9,13 @@ import { BoughtDialogs } from "@/components/boards/bought-dialogs";
 import { SessionWatch } from "@/components/system/session-watch";
 import { Toasts } from "@/components/layout/toasts";
 import { RemindersBar } from "@/components/layout/reminders-bar";
+import { SectionScope } from "@/components/layout/section-scope";
 
 // Authenticated area. Guarded by src/proxy.ts (no session → back to the landing page).
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <AppDataProvider>
+      <SectionScope>
       <div className="flex min-h-screen min-h-dvh">
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col">
@@ -32,6 +34,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <BoughtDialogs />
       <SessionWatch />
       <Toasts />
+      </SectionScope>
     </AppDataProvider>
   );
 }

@@ -5,6 +5,7 @@
 // under an amount, skipping a category, saving an amount, logging every day — and
 // its progress comes from the entries (lib/habits.ts, shared with the app).
 // Notifications for milestones, wins and last days follow Settings → Notifications.
+import { PageMark } from "@/components/layout/page-mark";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { parseISO } from "date-fns";
@@ -59,12 +60,10 @@ export default function ChallengesPage() {
     );
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mb-6">
-        <div className="label mb-2">{tr("Streaks & challenges")}</div>
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-          {tr("Keep it")}{" "}<span className="serif-italic text-amber/90">{tr("going.")}</span>
-        </h1>
+        <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={Flame} />{tr("Challenges")}</h1>
+        <p className="mt-1 text-sm text-ink/60">{tr("Streaks & challenges")}</p>
       </div>
 
       <div className="mb-6 grid gap-4 lg:grid-cols-2">
@@ -93,7 +92,7 @@ export default function ChallengesPage() {
               />
             ))}
           </div>
-          <div className="mt-3 flex justify-between font-mono text-[11px] text-ink/40">
+          <div className="mt-3 flex justify-between font-mono text-xs text-ink/40">
             <span>{tr("Best: {n} days", { n: streak.best })}</span>
             <span>{tr("{n} challenges won", { n: wins })}</span>
           </div>
@@ -101,17 +100,17 @@ export default function ChallengesPage() {
 
         <section className="card p-5" aria-label={tr("Mood & money")}>
           <h2 className="font-display text-xl font-semibold text-ink">
-            {tr("Mood")} <span className="serif-italic text-amber/90">{tr("& money")}</span>
+            {tr("Mood")} <span className="font-normal text-ink/55">{tr("& money")}</span>
           </h2>
           {pattern ? (
             <>
               <div className="mt-3 grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-line p-3">
-                  <div className="label text-[10px]">{tr("A low day")}</div>
+                  <div className="label text-xs">{tr("A low day")}</div>
                   <div className="mt-1 font-mono text-lg font-semibold text-expense">{formatCurrency(pattern.low)}</div>
                 </div>
                 <div className="rounded-xl border border-line p-3">
-                  <div className="label text-[10px]">{tr("A good day")}</div>
+                  <div className="label text-xs">{tr("A good day")}</div>
                   <div className="mt-1 font-mono text-lg font-semibold text-income">{formatCurrency(pattern.good)}</div>
                 </div>
               </div>
@@ -124,7 +123,7 @@ export default function ChallengesPage() {
           ) : (
             <p className="mt-3 text-sm text-ink/50">{tr("Log your mood for a few more days to see how it and your spending go together.")}</p>
           )}
-          <p className="mt-3 font-mono text-[11px] text-ink/40">
+          <p className="mt-3 font-mono text-xs text-ink/40">
             {reminders.moodSpend ? tr("Mood-spend alerts are on.") : tr("Mood-spend alerts are off.")}{" "}
             <Link href="/app/settings/notifications" className="text-amber hover:underline">
               {tr("Notifications")}
@@ -210,7 +209,7 @@ function ChallengeCard({ c, p, onAgain, onDelete }: { c: Challenge; p: Challenge
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="font-display text-lg font-semibold leading-snug text-ink">{title}</h3>
-          <p className="mt-0.5 font-mono text-[11px] text-ink/40">
+          <p className="mt-0.5 font-mono text-xs text-ink/40">
             {fmt(parseISO(c.startOn), "MMM d")} – {fmt(parseISO(p.endOn), "MMM d")}
           </p>
         </div>

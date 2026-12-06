@@ -64,7 +64,7 @@ export function WalletSelect({
               onClick={() => onChange(w.id)}
               className={cn(
                 "inline-flex min-h-[36px] cursor-pointer items-center gap-2 rounded-full border px-3 text-xs font-medium transition-colors duration-200",
-                on ? "border-ink/30 bg-ink/[0.06] text-ink" : "border-line text-ink/55 hover:bg-ink/[0.03] hover:text-ink/80",
+                on ? "border-amber bg-amber/15 text-ink" : "border-line text-ink/65 hover:bg-ink/[0.03] hover:text-ink",
               )}
             >
               <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: w.color }} aria-hidden />

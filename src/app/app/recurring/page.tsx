@@ -4,6 +4,7 @@
 // one is added to the ledger by itself on its day and time — by this page or the
 // Android app when open, or by the hourly reminders job when neither is. The
 // dates come from lib/recurring.ts (the app and the job use the same rules).
+import { PageMark } from "@/components/layout/page-mark";
 import { useMemo, useState } from "react";
 import { parseISO } from "date-fns";
 import { ArrowDownLeft, ArrowUpRight, Pause, Pencil, Play, Plus, Repeat, Trash2, X } from "lucide-react";
@@ -80,12 +81,10 @@ export default function RecurringPage() {
     );
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mb-6">
-        <div className="label mb-2">{tr("Recurring · {n} on", { n: live.length })}</div>
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-          {tr("Money on")}{" "}<span className="serif-italic text-amber/90">{tr("repeat.")}</span>
-        </h1>
+        <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={Repeat} />{tr("Recurring")}</h1>
+        <p className="mt-1 text-sm text-ink/60">{tr("{n} on", { n: live.length })}</p>
         {live.length > 0 && (
           <p className="mt-3 font-mono text-sm text-ink/45">
             {tr("About {income} in and {expense} out a month", { income: formatCurrency(monthly("income")), expense: formatCurrency(monthly("expense")) })}
@@ -165,7 +164,7 @@ function RuleRow({ rule: r, onEdit, onPause, onDelete }: { rule: RecurringRule; 
         </span>
         <RowButtons r={r} ended={ended} onEdit={onEdit} onPause={onPause} onDelete={onDelete} />
       </div>
-      <div className="mt-1 flex flex-wrap items-center gap-x-1.5 pl-11 font-mono text-[11px] text-ink/40">
+      <div className="mt-1 flex flex-wrap items-center gap-x-1.5 pl-11 font-mono text-xs text-ink/40">
         <span>{scheduleText(r)}</span>
         <span>·</span>
         <span className={cn(!r.paused && !ended && "text-amber/90")}>
@@ -415,7 +414,7 @@ function RecurringForm({ rule, onDone }: { rule?: RecurringRule; onDone?: () => 
       </div>
 
       {preview && valid && (
-        <p className="flex items-center gap-1.5 font-mono text-[11px] text-ink/45">
+        <p className="flex items-center gap-1.5 font-mono text-xs text-ink/45">
           <Repeat className="h-3 w-3" aria-hidden />
           {preview.nextOn === null
             ? tr("No dates left before it ends.")

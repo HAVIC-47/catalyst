@@ -116,12 +116,12 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   };
 
   return (
-    <div className="glass w-full max-w-sm rounded-2xl p-7" lang={lang}>
+    <div className="card w-full max-w-md p-7 sm:p-9" lang={lang}>
       <div className="mb-6 flex items-center justify-between gap-3">
         <Link
           href="/"
           aria-label={tr("Back to Catalyst home")}
-          className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium uppercase tracking-[0.3em] text-amber/80 transition-colors hover:text-amber"
+          className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-amber/80 transition-colors hover:text-amber"
         >
           <Logo size={22} />
           {tr("Catalyst")}
@@ -146,7 +146,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             <GoogleMark />
             {tr("Continue with Google")}
           </button>
-          <div className="mt-5 flex items-center gap-3 text-[11px] uppercase tracking-widest text-ink/30">
+          <div className="mt-5 flex items-center gap-3 text-xs text-ink/30">
             <span className="h-px flex-1 bg-ink/10" />
             {tr("or with email")}
             <span className="h-px flex-1 bg-ink/10" />
@@ -166,7 +166,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@email.com"
-              className="min-h-[44px] w-full rounded-xl border border-ink/10 bg-ink/[0.03] pl-10 pr-3 text-sm text-ink outline-hidden focus:border-neon-cyan/50"
+              className="min-h-[44px] w-full rounded-xl border border-ink/10 bg-ink/[0.03] pl-10 pr-3 text-sm text-ink outline-hidden focus:border-amber/50"
             />
           </div>
         </label>
@@ -181,7 +181,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={isSignup ? tr("Create a password (min 8)") : tr("Password")}
-              className="min-h-[44px] w-full rounded-xl border border-ink/10 bg-ink/[0.03] pl-10 text-sm text-ink outline-hidden focus:border-neon-cyan/50"
+              className="min-h-[44px] w-full rounded-xl border border-ink/10 bg-ink/[0.03] pl-10 text-sm text-ink outline-hidden focus:border-amber/50"
             />
           </div>
         </label>

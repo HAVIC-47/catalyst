@@ -42,7 +42,7 @@ export function Toasts() {
                   dismissToast(t.id);
                   void t.action!.run();
                 }}
-                className="shrink-0 cursor-pointer rounded-lg px-2 py-1 font-mono text-[11px] uppercase tracking-widest text-amber transition-colors hover:bg-amber/10"
+                className="shrink-0 cursor-pointer rounded-lg px-2 py-1 font-mono text-xs text-amber transition-colors hover:bg-amber/10"
               >
                 {t.action.label}
               </button>

@@ -72,7 +72,7 @@ export function VaultModeToggle() {
                 {tr("Whatever you don't spend counts as savings. Income goes in, expenses come out.")}
               </li>
             </ul>
-            <p className="mt-2 rounded-lg bg-ink/[0.04] px-2.5 py-2 font-mono text-[11px] text-ink/70">
+            <p className="mt-2 rounded-lg bg-ink/[0.04] px-2.5 py-2 font-mono text-xs text-ink/70">
               {tr("Earn {a}, spend {b} → savings {c}", {
                 a: formatCurrency(10000),
                 b: formatCurrency(7000),
@@ -92,7 +92,7 @@ export function VaultModeToggle() {
         aria-label={tr("Vault Mode")}
         onClick={() => setVaultMode(!vaultMode)}
         className={cn(
-          "flex cursor-pointer items-center gap-2 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors duration-200",
+          "flex cursor-pointer items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors duration-200",
           vaultMode
             ? "border-amber/50 bg-amber/[0.1] text-amber"
             : "border-line text-ink/50 hover:text-ink/75",

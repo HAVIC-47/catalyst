@@ -33,18 +33,18 @@ export function NetWorthCard({ className }: { className?: string }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="font-display text-lg font-semibold text-ink sm:text-xl">
-            {tr("Net worth")} <span className="serif-italic text-amber/90">{tr("over time")}</span>
+            {tr("Net worth")} <span className="font-normal text-ink/55">{tr("over time")}</span>
           </h2>
           <div className={cn("mt-1 font-mono text-2xl font-semibold tabular sm:text-3xl", now.total < 0 ? "text-expense" : "text-ink")}>
             {formatCurrency(now.total)}
           </div>
           {before && (
-            <div className={cn("font-mono text-[11px]", change >= 0 ? "text-income" : "text-expense")}>
+            <div className={cn("font-mono text-xs", change >= 0 ? "text-income" : "text-expense")}>
               {tr("{amount} since the end of {month}", { amount: formatCurrency(change, { sign: true }), month: fmt(parseISO(before.date), "MMMM") })}
             </div>
           )}
         </div>
-        <Link href="/app/wallets" className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-ink/45 hover:text-amber">
+        <Link href="/app/wallets" className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-ink/45 hover:text-amber">
           <span>{tr("Wallets {amount}", { amount: formatCurrency(now.cash) })}</span>
           {now.owedToYou > 0 && <span>{tr("Owed to you {amount}", { amount: formatCurrency(now.owedToYou) })}</span>}
           {now.youOwe > 0 && <span>{tr("You owe {amount}", { amount: formatCurrency(now.youOwe) })}</span>}

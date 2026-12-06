@@ -1,27 +1,236 @@
+import Link from "next/link";
+import { ArrowRight, Camera, Check } from "lucide-react";
 import "@/components/landing/landing.css";
-import { landingFontVars } from "@/components/landing/landing-fonts";
-import { SpreadNav } from "@/components/landing/spread-nav";
-import { HeroSpread } from "@/components/landing/hero-spread";
-import { PairingSpread } from "@/components/landing/pairing-spread";
-import { EntrySpread } from "@/components/landing/entry-spread";
-import { IndexSpread } from "@/components/landing/index-spread";
-import { CloseSpread, SiteFooter } from "@/components/landing/close-spread";
+import { LandingNav } from "@/components/landing/landing-nav";
+import { HeroBento } from "@/components/landing/hero-bento";
+import { SampleTrend } from "@/components/landing/sample-month";
+import { TaglineReveal } from "@/components/landing/tagline-reveal";
+import { MoodIcon } from "@/components/ui/mood-icon";
+import { Logo } from "@/components/ui/logo";
 
-// Public landing — the proxy allows this for anyone, authenticated or not.
-// Its type and layout are scoped to the `.lp` wrapper, so the login pages and the
-// signed-in app are untouched.
+// Public landing: the proxy allows it for anyone, signed in or not. One hue per idea:
+// deep indigo for the money, coral for the action, pastel tiles for each feature.
+const rise = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
+
 export default function LandingPage() {
   return (
-    <div className={`lp ${landingFontVars}`}>
-      <SpreadNav />
+    <div className="min-h-dvh">
+      <LandingNav />
       <main>
-        <HeroSpread />
-        <PairingSpread />
-        <EntrySpread />
-        <IndexSpread />
-        <CloseSpread />
+        {/* Hero: the promise on the left, the product to try on the right. */}
+        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-12 sm:px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:pb-28 lg:pt-20">
+          <div>
+            <h1
+              className="lp-head lp-rise font-display text-[clamp(3.25rem,7.4vw,5.75rem)] font-semibold leading-[0.96] tracking-[-0.02em] text-ink [font-stretch:90%]"
+              style={rise(0)}
+            >
+              Your money has moods.
+            </h1>
+            <p className="lp-rise mt-6 max-w-sm text-xl text-ink/70" style={rise(80)}>
+              Log every taka with the mood behind it.
+            </p>
+            <div className="lp-rise mt-9 flex flex-wrap items-center gap-3" style={rise(160)}>
+              <Link href="/signup?from=landing" className="entry-btn inline-flex min-h-13 items-center gap-2 rounded-full px-7 text-base font-semibold">
+                Start free
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <Link
+                href="/login?from=landing"
+                className="inline-flex min-h-13 items-center rounded-full px-5 text-base font-medium text-ink/80 transition-colors hover:text-ink"
+              >
+                Log in
+              </Link>
+            </div>
+          </div>
+          <HeroBento />
+        </section>
+
+        {/* How it works: a real sequence, three hues. */}
+        <section id="how" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-20 sm:px-6 lg:pb-28">
+          <h2 className="lp-head max-w-xl font-display text-4xl font-semibold leading-tight tracking-[-0.015em] text-ink sm:text-5xl">
+            Three taps, once a day.
+          </h2>
+          <ol className="mt-10 grid gap-3 md:grid-cols-3">
+            <li className="tile tile-coral lp-lift flex min-h-64 flex-col justify-between rounded-3xl p-6">
+              <div>
+                <div className="font-display text-sm font-semibold opacity-70">1</div>
+                <h3 className="mt-1 font-display text-2xl font-semibold tracking-[-0.015em]">Log the amount</h3>
+                <p className="mt-1 text-base opacity-80">Pick a category and a wallet.</p>
+              </div>
+              <div className="flex items-center justify-between rounded-2xl bg-white/70 px-4 py-3">
+                <span className="text-sm font-medium">Food</span>
+                <span className="font-display text-2xl font-semibold">৳460</span>
+              </div>
+            </li>
+            <li className="tile tile-yellow lp-lift flex min-h-64 flex-col justify-between rounded-3xl p-6">
+              <div>
+                <div className="font-display text-sm font-semibold opacity-70">2</div>
+                <h3 className="mt-1 font-display text-2xl font-semibold tracking-[-0.015em]">Tap how it felt</h3>
+                <p className="mt-1 text-base opacity-80">Five faces, one tap.</p>
+              </div>
+              <div className="flex gap-2">
+                {[1, 2, 3, 4, 5].map((m) => (
+                  <span
+                    key={m}
+                    className="flex h-11 flex-1 items-center justify-center rounded-full"
+                    style={{ backgroundColor: `rgb(var(--mood-${m}))`, boxShadow: m === 4 ? "0 0 0 2px rgb(var(--c-ink))" : undefined }}
+                  >
+                    <MoodIcon mood={m} muted className="h-5 w-5 text-ink" strokeWidth={2.25} />
+                  </span>
+                ))}
+              </div>
+            </li>
+            <li className="tile tile-indigo lp-lift flex min-h-64 flex-col justify-between rounded-3xl p-6">
+              <div>
+                <div className="font-display text-sm font-semibold opacity-70">3</div>
+                <h3 className="mt-1 font-display text-2xl font-semibold tracking-[-0.015em]">See the pattern</h3>
+                <p className="mt-1 text-base opacity-80">Mood over money, day by day.</p>
+              </div>
+              <div>
+                <div className="flex h-16 items-end gap-1.5" aria-hidden>
+                  {[
+                    [3, 28], [2, 64], [1, 90], [4, 40], [5, 22], [3, 52], [2, 76],
+                  ].map(([mood, h], i) => (
+                    <span key={i} className="flex h-full flex-1 items-end rounded-md p-0.5" style={{ backgroundColor: `color-mix(in oklab, rgb(var(--mood-${mood})) 45%, white)` }}>
+                      <span className="w-full rounded-sm bg-expense/70" style={{ height: `${h}%` }} />
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-2 text-sm opacity-80">Colour is the mood, the bar is the spend.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        {/* Features: a bento in six hues. */}
+        <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-20 sm:px-6 lg:pb-28">
+          <h2 className="lp-head max-w-2xl font-display text-4xl font-semibold leading-tight tracking-[-0.015em] text-ink sm:text-5xl">
+            Built for how money moves here.
+          </h2>
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+            <div className="slate lp-lift flex flex-col rounded-3xl p-6 sm:col-span-2 lg:col-span-4 lg:row-span-2 lg:p-8">
+              <h3 className="font-display text-3xl font-semibold leading-tight tracking-[-0.015em] sm:text-4xl">Low days cost more. Now you can see it.</h3>
+              <p className="mt-3 max-w-md text-base text-[rgb(var(--c-on-slate)/0.78)]">Mood laid over money for any week, month or year.</p>
+              <div className="tile mt-8 flex-1 rounded-2xl bg-white p-4 sm:p-5">
+                <SampleTrend />
+              </div>
+            </div>
+
+            <div className="tile tile-teal lp-lift flex flex-col justify-between rounded-3xl p-6 lg:col-span-2">
+              <div>
+                <h3 className="font-display text-2xl font-semibold tracking-[-0.015em]">Dhar and baki</h3>
+                <p className="mt-1 text-base opacity-80">Who owes whom, and a nudge when a payback is late.</p>
+              </div>
+              <div className="mt-6 space-y-2 text-sm">
+                <div className="flex items-center justify-between rounded-xl bg-white/70 px-3 py-2">
+                  <span className="font-medium">You owe Nusrat</span>
+                  <span className="font-display font-semibold text-expense">৳1,500 late</span>
+                </div>
+                <div className="flex items-center justify-between rounded-xl bg-white/70 px-3 py-2">
+                  <span className="font-medium">Rafi owes you</span>
+                  <span className="font-display font-semibold">৳2,000</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="tile tile-yellow lp-lift flex flex-col justify-between rounded-3xl p-6 lg:col-span-2">
+              <div>
+                <h3 className="font-display text-2xl font-semibold tracking-[-0.015em]">Scan a memo</h3>
+                <p className="mt-1 text-base opacity-80">Photograph a receipt or your notes. Check, then save.</p>
+              </div>
+              <div className="mt-6 flex items-center gap-3 rounded-xl bg-white/70 px-3 py-2.5 text-sm">
+                <Camera className="h-5 w-5 shrink-0" aria-hidden />
+                <span className="font-medium">3 entries found</span>
+                <Check className="ml-auto h-4 w-4" strokeWidth={2.5} aria-hidden />
+              </div>
+            </div>
+
+            <div className="tile tile-sky lp-lift flex flex-col justify-between rounded-3xl p-6 lg:col-span-2">
+              <div>
+                <h3 className="font-display text-2xl font-semibold tracking-[-0.015em]">Every wallet</h3>
+                <p className="mt-1 text-base opacity-80">bKash, Nagad, cash and bank, each with its balance.</p>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-2 text-sm font-medium">
+                {[
+                  ["bKash", "#E2136E"],
+                  ["Nagad", "#F26522"],
+                  ["Cash", "#16A34A"],
+                  ["Bank", "#2563EB"],
+                ].map(([n, c]) => (
+                  <span key={n} className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1.5">
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: c }} aria-hidden />
+                    {n}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="tile tile-magenta lp-lift flex flex-col justify-between rounded-3xl p-6 lg:col-span-2">
+              <div>
+                <h3 className="font-display text-2xl font-semibold tracking-[-0.015em]">English and বাংলা</h3>
+                <p className="mt-1 text-base opacity-80">The whole app in either language, with taka by default.</p>
+              </div>
+              <div className="mt-6 font-display text-5xl font-semibold leading-none">৳ বাংলা</div>
+            </div>
+
+            <div className="tile tile-lime lp-lift flex flex-col justify-between rounded-3xl p-6 lg:col-span-2">
+              <div>
+                <h3 className="font-display text-2xl font-semibold tracking-[-0.015em]">Web and Android</h3>
+                <p className="mt-1 text-base opacity-80">One account on both, so an entry on your phone is here too.</p>
+              </div>
+              <div className="mt-6 space-y-2 text-sm">
+                <div className="flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2">
+                  <span className="rounded-md bg-ink px-1.5 py-0.5 text-xs font-semibold text-white">Phone</span>
+                  <span className="font-medium">Lunch ৳260</span>
+                </div>
+                <div className="flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2">
+                  <span className="rounded-md bg-ink px-1.5 py-0.5 text-xs font-semibold text-white">Web</span>
+                  <span className="font-medium">Lunch ৳260</span>
+                  <Check className="ml-auto h-4 w-4" strokeWidth={2.5} aria-hidden />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* The one scroll reveal. */}
+        <section className="border-y border-line">
+          <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:py-28">
+            <TaglineReveal
+              className="font-display text-4xl font-semibold leading-tight tracking-[-0.015em] sm:text-6xl"
+              text="Amount, mood, done. Three taps a day, and the pattern shows up on its own."
+            />
+          </div>
+        </section>
+
+        {/* Close. */}
+        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+          <div className="slate flex flex-col items-start gap-8 rounded-[2rem] p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <h2 className="lp-head font-display text-4xl font-semibold tracking-[-0.015em] sm:text-6xl">Start with today.</h2>
+              <p className="mt-3 text-lg text-[rgb(var(--c-on-slate)/0.78)]">Free to use. Your entries stay in your own account.</p>
+            </div>
+            <Link href="/signup?from=landing" className="entry-btn inline-flex min-h-14 shrink-0 items-center gap-2 rounded-full px-8 text-lg font-semibold">
+              Start free
+              <ArrowRight className="h-5 w-5" aria-hidden />
+            </Link>
+          </div>
+        </section>
       </main>
-      <SiteFooter />
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 sm:px-6">
+          <Link href="/" className="flex items-center gap-2.5">
+            <Logo size={26} />
+            <span className="font-display text-lg font-semibold tracking-[-0.015em] text-ink">Catalyst</span>
+          </Link>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink/65">
+            <Link href="/privacy" className="hover:text-ink">Privacy</Link>
+            <Link href="/terms" className="hover:text-ink">Terms</Link>
+            <Link href="/delete-account" className="hover:text-ink">Delete your account</Link>
+          </nav>
+        </div>
+      </footer>
     </div>
   );
 }

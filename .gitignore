@@ -10,3 +10,6 @@ next-env.d.ts
 .dev.log
 .verify.py
 .diag.py
+
+# design-preview server build folder
+.next-preview/

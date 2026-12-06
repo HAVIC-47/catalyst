@@ -1,371 +1,1131 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T12:00:00.000Z",
-  "title": "Design System: Catalyst Landing (Bazaar Spread)",
+  "generatedAt": "2026-12-06T00:41:52.159Z",
+  "title": "Design System: Catalyst (Prism)",
   "extensions": {
     "colorMeta": {
-      "night-ground": {
-        "role": "neutral",
-        "displayName": "True Black",
-        "canonical": "#000000",
+      "ink-indigo-panel": {
+        "role": "secondary",
+        "displayName": "Ink-Indigo Panel",
+        "canonical": "#15183B",
         "tonalRamp": [
-          "#000000",
-          "#161616",
-          "#2c2c2c",
-          "#444444",
-          "#626262",
-          "#8a8a8a",
-          "#bdbdbd",
-          "#f2f2f2"
+          "#1B1D31",
+          "#21265E",
+          "#2F3684",
+          "#3C45A9",
+          "#565EC3",
+          "#878DD4",
+          "#C0C2E3",
+          "#EBECF4"
         ]
       },
-      "night-ink": {
+      "prism-ground": {
         "role": "neutral",
-        "displayName": "Night Near-white",
-        "canonical": "#FAF9F6",
+        "displayName": "Prism Ground",
+        "canonical": "#F4F5F9",
         "tonalRamp": [
-          "#1b1a18",
-          "#383735",
-          "#575553",
-          "#787674",
-          "#9b9997",
-          "#bebcba",
-          "#dddbd9",
-          "#faf9f6"
+          "#20222D",
+          "#2D3552",
+          "#3F4A73",
+          "#515F94",
+          "#6B78AE",
+          "#959FC5",
+          "#C6CBDC",
+          "#EDEEF2"
         ]
       },
-      "night-clay": {
+      "card-white": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#8C8C8C",
+          "#ADADAD",
+          "#D1D1D1",
+          "#F0F0F0"
+        ]
+      },
+      "prism-ink": {
+        "role": "neutral",
+        "displayName": "Prism Ink",
+        "canonical": "#12141C",
+        "tonalRamp": [
+          "#21232B",
+          "#32374E",
+          "#464E6D",
+          "#5A648C",
+          "#737DA5",
+          "#9CA3BF",
+          "#C9CCD9",
+          "#EEEFF2"
+        ]
+      },
+      "on-slate": {
+        "role": "neutral",
+        "displayName": "On Slate",
+        "canonical": "#ECEEFA",
+        "tonalRamp": [
+          "#191D34",
+          "#1B2565",
+          "#25348D",
+          "#3043B6",
+          "#495CCF",
+          "#7E8BDD",
+          "#BCC2E7",
+          "#EAECF5"
+        ]
+      },
+      "coral": {
         "role": "primary",
-        "displayName": "Clay (night)",
-        "canonical": "#E28670",
+        "displayName": "Coral",
+        "canonical": "#FF5C39",
         "tonalRamp": [
-          "#3a1a12",
-          "#5e2c20",
-          "#85402f",
-          "#ad5642",
-          "#E28670",
-          "#eaa191",
-          "#f2c2b8",
-          "#f9e3de"
+          "#3D170F",
+          "#801700",
+          "#B32000",
+          "#E62900",
+          "#FF421A",
+          "#FF795C",
+          "#F6B9AC",
+          "#F9EAE7"
         ]
       },
-      "night-line": {
-        "role": "neutral",
-        "displayName": "Night Hairline",
-        "canonical": "rgba(255, 255, 255, 0.16)",
-        "tonalRamp": [
-          "rgba(255,255,255,0.04)",
-          "rgba(255,255,255,0.08)",
-          "rgba(255,255,255,0.12)",
-          "rgba(255,255,255,0.16)",
-          "rgba(255,255,255,0.24)",
-          "rgba(255,255,255,0.4)",
-          "rgba(255,255,255,0.65)",
-          "rgba(255,255,255,0.9)"
-        ]
-      },
-      "day-paper": {
-        "role": "neutral",
-        "displayName": "Airy Lavender Paper",
-        "canonical": "#F8F7FC",
-        "tonalRamp": [
-          "#2a2925",
-          "#4d4b46",
-          "#716f69",
-          "#96948d",
-          "#b8b6af",
-          "#d3d1ca",
-          "#e8e6e0",
-          "#F8F7FC"
-        ]
-      },
-      "day-ink": {
-        "role": "neutral",
-        "displayName": "Deep Indigo Ink",
-        "canonical": "#11101F",
-        "tonalRamp": [
-          "#11101F",
-          "#2e2a26",
-          "#46413c",
-          "#605a54",
-          "#7c756e",
-          "#9b948c",
-          "#bcb6ae",
-          "#dcd8d2"
-        ]
-      },
-      "day-coral": {
+      "coral-night": {
         "role": "primary",
-        "displayName": "Vivid Coral (day)",
-        "canonical": "#D4381C",
+        "displayName": "Night Coral",
+        "canonical": "#FF6B47",
         "tonalRamp": [
-          "#3a160d",
-          "#5a2416",
-          "#7d321f",
-          "#D4381C",
-          "#c9674e",
-          "#d98a76",
-          "#e8b4a6",
-          "#f5dcd5"
+          "#3D180F",
+          "#801900",
+          "#B32300",
+          "#E62D00",
+          "#FF461A",
+          "#FF7C5C",
+          "#F6BBAC",
+          "#F9EAE7"
+        ],
+        "theme": "dark"
+      },
+      "daily-indigo": {
+        "role": "secondary",
+        "displayName": "Daily Indigo",
+        "canonical": "#5B54F5",
+        "tonalRamp": [
+          "#14123B",
+          "#0C0778",
+          "#110AA9",
+          "#160DD9",
+          "#2F26F2",
+          "#6B65F6",
+          "#B3B0F2",
+          "#E8E8F8"
         ]
       },
-      "day-line": {
-        "role": "neutral",
-        "displayName": "Day Hairline",
-        "canonical": "rgba(17, 16, 31, 0.1)",
+      "daily-indigo-ink": {
+        "role": "secondary",
+        "displayName": "Daily Indigo Ink",
+        "canonical": "#4338CA",
         "tonalRamp": [
-          "rgba(17,16,31,0.04)",
-          "rgba(17,16,31,0.07)",
-          "rgba(17,16,31,0.1)",
-          "rgba(17,16,31,0.16)",
-          "rgba(17,16,31,0.28)",
-          "rgba(17,16,31,0.5)",
-          "rgba(17,16,31,0.7)",
-          "rgba(17,16,31,0.9)"
+          "#1B1934",
+          "#201B65",
+          "#2D268D",
+          "#3A30B5",
+          "#544ACF",
+          "#857EDD",
+          "#BFBCE6",
+          "#EBEAF5"
+        ]
+      },
+      "money-teal": {
+        "role": "secondary",
+        "displayName": "Money Teal",
+        "canonical": "#0D9488",
+        "tonalRamp": [
+          "#133936",
+          "#0A756C",
+          "#0EA497",
+          "#13D3C2",
+          "#2CECDB",
+          "#69F2E6",
+          "#B2F0EA",
+          "#E8F7F6"
+        ]
+      },
+      "money-teal-ink": {
+        "role": "secondary",
+        "displayName": "Money Teal Ink",
+        "canonical": "#0F766E",
+        "tonalRamp": [
+          "#143835",
+          "#0E7169",
+          "#149E94",
+          "#1ACCBE",
+          "#33E5D7",
+          "#6EEDE3",
+          "#B5EEE9",
+          "#E9F7F6"
+        ]
+      },
+      "plans-magenta": {
+        "role": "secondary",
+        "displayName": "Plans Magenta",
+        "canonical": "#D6409F",
+        "tonalRamp": [
+          "#35172A",
+          "#69174B",
+          "#932069",
+          "#BD2987",
+          "#D642A0",
+          "#E279BB",
+          "#E9B9D7",
+          "#F6EAF1"
+        ]
+      },
+      "plans-magenta-ink": {
+        "role": "secondary",
+        "displayName": "Plans Magenta Ink",
+        "canonical": "#A61E75",
+        "tonalRamp": [
+          "#36162B",
+          "#6C144C",
+          "#971B6B",
+          "#C22389",
+          "#DC3DA2",
+          "#E675BD",
+          "#EBB8D8",
+          "#F6E9F1"
+        ]
+      },
+      "settings-grey": {
+        "role": "secondary",
+        "displayName": "Settings Grey",
+        "canonical": "#5B6178",
+        "tonalRamp": [
+          "#232429",
+          "#373B49",
+          "#4D5266",
+          "#636A83",
+          "#7C839C",
+          "#A2A7B9",
+          "#CCCED6",
+          "#EEEFF1"
+        ]
+      },
+      "settings-grey-ink": {
+        "role": "secondary",
+        "displayName": "Settings Grey Ink",
+        "canonical": "#373B4E",
+        "tonalRamp": [
+          "#22242A",
+          "#35394B",
+          "#4A4F69",
+          "#5F6687",
+          "#787FA0",
+          "#9FA4BC",
+          "#CBCDD7",
+          "#EEEFF1"
+        ]
+      },
+      "income-green": {
+        "role": "data",
+        "displayName": "Income Green",
+        "canonical": "#15803D",
+        "tonalRamp": [
+          "#163722",
+          "#126E34",
+          "#199949",
+          "#20C55E",
+          "#3ADF77",
+          "#73E89F",
+          "#B7EBCA",
+          "#E9F6EE"
+        ]
+      },
+      "expense-red": {
+        "role": "data",
+        "displayName": "Expense Red",
+        "canonical": "#DC2626",
+        "tonalRamp": [
+          "#371616",
+          "#6E1212",
+          "#9A1919",
+          "#C62020",
+          "#DF3939",
+          "#E87272",
+          "#ECB7B7",
+          "#F6E9E9"
+        ]
+      },
+      "saved-blue": {
+        "role": "data",
+        "displayName": "Saved Blue",
+        "canonical": "#2563EB",
+        "tonalRamp": [
+          "#131F39",
+          "#0B2C75",
+          "#0F3EA3",
+          "#134FD2",
+          "#2D69EC",
+          "#6A94F1",
+          "#B3C6F0",
+          "#E8EDF7"
+        ]
+      },
+      "mood-line-violet": {
+        "role": "data",
+        "displayName": "Mood Line Violet",
+        "canonical": "#7C3AED",
+        "tonalRamp": [
+          "#211339",
+          "#320B75",
+          "#460FA4",
+          "#5A13D2",
+          "#732DEC",
+          "#9C69F1",
+          "#C9B3F0",
+          "#EEE8F7"
+        ]
+      },
+      "mood-line-text": {
+        "role": "data",
+        "displayName": "Mood Line Text",
+        "canonical": "#6D28D9",
+        "tonalRamp": [
+          "#231636",
+          "#36136C",
+          "#4B1B98",
+          "#6122C3",
+          "#7B3CDD",
+          "#A174E6",
+          "#CBB7EB",
+          "#EEE9F6"
         ]
       },
       "mood-awful": {
         "role": "tertiary",
-        "displayName": "Brick Red (night)",
-        "canonical": "#A8322A",
+        "displayName": "Rose",
+        "canonical": "#E11D48",
         "tonalRamp": [
-          "#2e0f0c",
-          "#501a16",
-          "#722620",
-          "#A8322A",
-          "#c0574f",
-          "#d4827b",
-          "#e6b0ab",
-          "#f4dcd9"
+          "#38151C",
+          "#710F24",
+          "#9E1433",
+          "#CB1A41",
+          "#E5345B",
+          "#EC6E8A",
+          "#EDB5C1",
+          "#F7E9EC"
         ]
       },
-      "mood-low": {
+      "mood-bad": {
         "role": "tertiary",
-        "displayName": "Burnt Orange (night)",
-        "canonical": "#C06A33",
+        "displayName": "Orange",
+        "canonical": "#F97316",
         "tonalRamp": [
-          "#33190a",
-          "#58290f",
-          "#7f3d1a",
-          "#C06A33",
-          "#d08a5a",
-          "#deac88",
-          "#ebcdb4",
-          "#f6e8db"
+          "#3C2210",
+          "#7C3503",
+          "#AE4A04",
+          "#E05F06",
+          "#F9791F",
+          "#FB9F60",
+          "#F4CBAE",
+          "#F8EEE7"
         ]
       },
       "mood-okay": {
         "role": "tertiary",
-        "displayName": "Ochre (night)",
-        "canonical": "#B59A3C",
+        "displayName": "Yellow",
+        "canonical": "#FACC15",
         "tonalRamp": [
-          "#2f2809",
-          "#514410",
-          "#746119",
-          "#B59A3C",
-          "#c8b363",
-          "#d9c98f",
-          "#e9deb9",
-          "#f6f0dd"
+          "#3C3310",
+          "#7D6403",
+          "#AF8C04",
+          "#E1B505",
+          "#FACE1E",
+          "#FCDC5F",
+          "#F4E6AE",
+          "#F8F5E7"
         ]
       },
       "mood-good": {
         "role": "tertiary",
-        "displayName": "Olive (night)",
-        "canonical": "#6E8C46",
+        "displayName": "Sky",
+        "canonical": "#38BDF8",
         "tonalRamp": [
-          "#1c260f",
-          "#304219",
-          "#4a6130",
-          "#6E8C46",
-          "#8ba86a",
-          "#aac38f",
-          "#c9dab6",
-          "#e6eedd"
+          "#112E3C",
+          "#04577B",
+          "#0679AC",
+          "#089CDE",
+          "#21B5F7",
+          "#61CBF9",
+          "#AFDEF3",
+          "#E7F3F8"
         ]
       },
       "mood-great": {
         "role": "tertiary",
-        "displayName": "Forest (night)",
-        "canonical": "#2E8159",
+        "displayName": "Green",
+        "canonical": "#22C55E",
         "tonalRamp": [
-          "#0b2418",
-          "#133d2a",
-          "#1d5a3e",
-          "#2E8159",
-          "#5aa07f",
-          "#85bda1",
-          "#b3d7c4",
-          "#dcede4"
+          "#163622",
+          "#136D34",
+          "#1A9849",
+          "#22C45D",
+          "#3BDD77",
+          "#74E79E",
+          "#B7EBCA",
+          "#E9F6EE"
         ]
       },
-      "mood-awful-day": {
+      "mood-awful-ink": {
         "role": "tertiary",
-        "displayName": "Rose (day)",
-        "canonical": "#E11D48",
+        "displayName": "Rose Ink",
+        "canonical": "#BE123C",
         "tonalRamp": [
-          "#380712",
-          "#650d20",
-          "#9e1432",
-          "#E11D48",
-          "#e85676",
-          "#f08ea4",
-          "#f7c0cc",
-          "#fbe4e9"
+          "#39131D",
+          "#740B25",
+          "#A30F33",
+          "#D21442",
+          "#EB2D5C",
+          "#F16A8B",
+          "#EFB3C2",
+          "#F7E8EC"
         ]
       },
-      "mood-low-day": {
+      "mood-bad-ink": {
         "role": "tertiary",
-        "displayName": "Orange (day)",
-        "canonical": "#EA580C",
+        "displayName": "Orange Ink",
+        "canonical": "#C2410C",
         "tonalRamp": [
-          "#3a1603",
-          "#692805",
-          "#a43e08",
-          "#EA580C",
-          "#ef8249",
-          "#f4ac86",
-          "#f9d0bb",
-          "#fcebe2"
+          "#3B1E12",
+          "#782807",
+          "#A8380A",
+          "#D8480D",
+          "#F26227",
+          "#F58F65",
+          "#F2C4B1",
+          "#F8ECE8"
         ]
       },
-      "mood-okay-day": {
+      "mood-okay-ink": {
         "role": "tertiary",
-        "displayName": "Amber (day)",
-        "canonical": "#D97706",
+        "displayName": "Yellow Ink",
+        "canonical": "#A16207",
         "tonalRamp": [
-          "#361e02",
-          "#623603",
-          "#985304",
-          "#D97706",
-          "#e29944",
-          "#ecbb82",
-          "#f4d9b9",
-          "#faefe1"
+          "#3B2A11",
+          "#7A4A05",
+          "#AB6807",
+          "#DC860A",
+          "#F59F23",
+          "#F8BB63",
+          "#F3D7AF",
+          "#F8F1E7"
         ]
       },
-      "mood-good-day": {
+      "mood-good-ink": {
         "role": "tertiary",
-        "displayName": "Lime (day)",
-        "canonical": "#65A30D",
+        "displayName": "Sky Ink",
+        "canonical": "#0369A1",
         "tonalRamp": [
-          "#192903",
-          "#2d4906",
-          "#477209",
-          "#65A30D",
-          "#8cba4a",
-          "#b2d186",
-          "#d4e5bb",
-          "#edf4e2"
+          "#102D3C",
+          "#02527D",
+          "#0372AF",
+          "#0493E1",
+          "#1EACFB",
+          "#5FC4FC",
+          "#AEDBF4",
+          "#E7F2F9"
         ]
       },
-      "mood-great-day": {
+      "mood-great-ink": {
         "role": "tertiary",
-        "displayName": "Emerald (day)",
-        "canonical": "#059669",
+        "displayName": "Green Ink",
+        "canonical": "#15803D",
         "tonalRamp": [
-          "#01261a",
-          "#02442f",
-          "#04694a",
-          "#059669",
-          "#44b08e",
-          "#82cab4",
-          "#b9e2d5",
-          "#e1f2ed"
+          "#163722",
+          "#126E34",
+          "#199949",
+          "#20C55E",
+          "#3ADF77",
+          "#73E89F",
+          "#B7EBCA",
+          "#E9F6EE"
         ]
+      },
+      "tile-indigo": {
+        "role": "tertiary",
+        "displayName": "Tile Indigo",
+        "canonical": "#DDDCFF",
+        "tonalRamp": [
+          "#110F3D",
+          "#040080",
+          "#0500B3",
+          "#0700E6",
+          "#201AFF",
+          "#605CFF",
+          "#AEACF6",
+          "#E7E7F9"
+        ]
+      },
+      "tile-teal": {
+        "role": "tertiary",
+        "displayName": "Tile Teal",
+        "canonical": "#BDEFE7",
+        "tonalRamp": [
+          "#183430",
+          "#19675A",
+          "#23907E",
+          "#2DB9A2",
+          "#46D2BC",
+          "#7CDFCF",
+          "#BBE7E0",
+          "#EAF5F4"
+        ]
+      },
+      "tile-magenta": {
+        "role": "tertiary",
+        "displayName": "Tile Magenta",
+        "canonical": "#FAD3E9",
+        "tonalRamp": [
+          "#391429",
+          "#720D46",
+          "#A01262",
+          "#CE177E",
+          "#E83198",
+          "#EE6CB6",
+          "#EEB4D5",
+          "#F7E8F1"
+        ]
+      },
+      "tile-coral": {
+        "role": "tertiary",
+        "displayName": "Tile Coral",
+        "canonical": "#FFD6CB",
+        "tonalRamp": [
+          "#3D190F",
+          "#801B00",
+          "#B32600",
+          "#E63100",
+          "#FF4A1A",
+          "#FF7E5C",
+          "#F6BCAC",
+          "#F9EAE7"
+        ]
+      },
+      "tile-yellow": {
+        "role": "tertiary",
+        "displayName": "Tile Yellow",
+        "canonical": "#FCEB9D",
+        "tonalRamp": [
+          "#3C3411",
+          "#7C6604",
+          "#AD8F05",
+          "#DFB807",
+          "#F8D220",
+          "#FADF61",
+          "#F4E7AF",
+          "#F8F5E7"
+        ]
+      },
+      "tile-sky": {
+        "role": "tertiary",
+        "displayName": "Tile Sky",
+        "canonical": "#CDEBFF",
+        "tonalRamp": [
+          "#0F2B3D",
+          "#004C80",
+          "#006BB3",
+          "#008AE6",
+          "#1AA3FF",
+          "#5CBEFF",
+          "#ACD8F6",
+          "#E7F2F9"
+        ]
+      },
+      "tile-lime": {
+        "role": "tertiary",
+        "displayName": "Tile Lime",
+        "canonical": "#DDF5A6",
+        "tonalRamp": [
+          "#2D3914",
+          "#54730D",
+          "#75A012",
+          "#97CE17",
+          "#B0E831",
+          "#C7EF6C",
+          "#DDEEB4",
+          "#F3F7E8"
+        ]
+      },
+      "tile-income": {
+        "role": "data",
+        "displayName": "Tile Income",
+        "canonical": "#0E642D",
+        "tonalRamp": [
+          "#153821",
+          "#107032",
+          "#169D46",
+          "#1CC95B",
+          "#36E374",
+          "#70EB9C",
+          "#B5EDC9",
+          "#E9F7EE"
+        ]
+      },
+      "tile-expense": {
+        "role": "data",
+        "displayName": "Tile Expense",
+        "canonical": "#B42318",
+        "tonalRamp": [
+          "#381715",
+          "#71160F",
+          "#9E1F15",
+          "#CB271B",
+          "#E44135",
+          "#EC786F",
+          "#EDB9B5",
+          "#F7EAE9"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#0D0F16",
+        "tonalRamp": [
+          "#20232C",
+          "#2F3750",
+          "#424D70",
+          "#556290",
+          "#6F7CAA",
+          "#98A2C2",
+          "#C8CCDB",
+          "#EDEEF2"
+        ],
+        "theme": "dark"
+      },
+      "night-rail": {
+        "role": "neutral",
+        "displayName": "Night Rail",
+        "canonical": "#10121B",
+        "tonalRamp": [
+          "#20232C",
+          "#2F3550",
+          "#424B70",
+          "#556090",
+          "#6F7AAA",
+          "#99A0C2",
+          "#C8CBDA",
+          "#EDEEF2"
+        ],
+        "theme": "dark"
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card",
+        "canonical": "#151824",
+        "tonalRamp": [
+          "#20232C",
+          "#2F3651",
+          "#424B71",
+          "#556191",
+          "#6E7AAA",
+          "#98A1C3",
+          "#C7CBDB",
+          "#EDEEF2"
+        ],
+        "theme": "dark"
+      },
+      "night-panel": {
+        "role": "secondary",
+        "displayName": "Night Panel",
+        "canonical": "#1D2252",
+        "tonalRamp": [
+          "#1B1D31",
+          "#21275E",
+          "#2F3784",
+          "#3C46AA",
+          "#5560C3",
+          "#868ED4",
+          "#C0C3E3",
+          "#EBECF4"
+        ],
+        "theme": "dark"
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#EDEEF5",
+        "tonalRamp": [
+          "#20212D",
+          "#2E3252",
+          "#404673",
+          "#525A94",
+          "#6B74AD",
+          "#969CC5",
+          "#C7C9DC",
+          "#EDEEF2"
+        ],
+        "theme": "dark"
+      },
+      "night-indigo": {
+        "role": "secondary",
+        "displayName": "Night Indigo",
+        "canonical": "#818CF8",
+        "tonalRamp": [
+          "#12163B",
+          "#071179",
+          "#0918A9",
+          "#0C1FD9",
+          "#2639F3",
+          "#6472F6",
+          "#B0B6F2",
+          "#E7E9F8"
+        ],
+        "theme": "dark"
+      },
+      "night-indigo-ink": {
+        "role": "secondary",
+        "displayName": "Night Indigo Ink",
+        "canonical": "#A5B4FC",
+        "tonalRamp": [
+          "#11183C",
+          "#04197B",
+          "#0623AD",
+          "#072CDE",
+          "#2146F8",
+          "#617BFA",
+          "#AFBBF3",
+          "#E7EAF8"
+        ],
+        "theme": "dark"
+      },
+      "night-teal": {
+        "role": "secondary",
+        "displayName": "Night Teal",
+        "canonical": "#2DD4BF",
+        "tonalRamp": [
+          "#173532",
+          "#166A5F",
+          "#1E9485",
+          "#27BEAB",
+          "#41D8C5",
+          "#78E3D6",
+          "#B9E9E3",
+          "#EAF6F4"
+        ],
+        "theme": "dark"
+      },
+      "night-teal-ink": {
+        "role": "secondary",
+        "displayName": "Night Teal Ink",
+        "canonical": "#5EEAD4",
+        "tonalRamp": [
+          "#153832",
+          "#0F7161",
+          "#159E88",
+          "#1ACBAF",
+          "#34E5C9",
+          "#6FECD8",
+          "#B5EDE4",
+          "#E9F7F5"
+        ],
+        "theme": "dark"
+      },
+      "night-magenta": {
+        "role": "secondary",
+        "displayName": "Night Magenta",
+        "canonical": "#F472B6",
+        "tonalRamp": [
+          "#3A1327",
+          "#760942",
+          "#A60D5D",
+          "#D51177",
+          "#EE2A91",
+          "#F368B1",
+          "#F1B2D3",
+          "#F8E8F0"
+        ],
+        "theme": "dark"
+      },
+      "night-magenta-ink": {
+        "role": "secondary",
+        "displayName": "Night Magenta Ink",
+        "canonical": "#F9A8D4",
+        "tonalRamp": [
+          "#3A1228",
+          "#770845",
+          "#A70C60",
+          "#D70F7B",
+          "#F02895",
+          "#F466B4",
+          "#F1B1D4",
+          "#F8E8F0"
+        ],
+        "theme": "dark"
+      },
+      "night-grey": {
+        "role": "secondary",
+        "displayName": "Night Grey",
+        "canonical": "#A7ABBD",
+        "tonalRamp": [
+          "#23242A",
+          "#373A49",
+          "#4C5166",
+          "#626883",
+          "#7C829D",
+          "#A2A6B9",
+          "#CCCED6",
+          "#EEEFF1"
+        ],
+        "theme": "dark"
+      },
+      "night-grey-ink": {
+        "role": "secondary",
+        "displayName": "Night Grey Ink",
+        "canonical": "#CBCEDB",
+        "tonalRamp": [
+          "#22242A",
+          "#34394B",
+          "#494F69",
+          "#5E6688",
+          "#777FA1",
+          "#9FA4BC",
+          "#CACDD8",
+          "#EEEFF1"
+        ],
+        "theme": "dark"
+      },
+      "night-income": {
+        "role": "data",
+        "displayName": "Night Income Green",
+        "canonical": "#4ADE80",
+        "tonalRamp": [
+          "#163622",
+          "#146C34",
+          "#1C9749",
+          "#23C25D",
+          "#3DDC77",
+          "#75E69E",
+          "#B8EACA",
+          "#E9F6EE"
+        ],
+        "theme": "dark"
+      },
+      "night-expense": {
+        "role": "data",
+        "displayName": "Night Expense Red",
+        "canonical": "#F87171",
+        "tonalRamp": [
+          "#3B1111",
+          "#7A0606",
+          "#AA0808",
+          "#DB0B0B",
+          "#F42424",
+          "#F76363",
+          "#F2B0B0",
+          "#F8E7E7"
+        ],
+        "theme": "dark"
+      },
+      "night-saved": {
+        "role": "data",
+        "displayName": "Night Saved Blue",
+        "canonical": "#60A5FA",
+        "tonalRamp": [
+          "#11243C",
+          "#043A7C",
+          "#0551AD",
+          "#0768DF",
+          "#2081F8",
+          "#61A5FA",
+          "#AFCEF4",
+          "#E7EFF8"
+        ],
+        "theme": "dark"
+      },
+      "night-mood-line": {
+        "role": "data",
+        "displayName": "Night Mood Line Violet",
+        "canonical": "#C084FC",
+        "tonalRamp": [
+          "#26103C",
+          "#40037C",
+          "#5904AE",
+          "#7305E0",
+          "#8C1FFA",
+          "#AD60FB",
+          "#D1AEF4",
+          "#F0E7F8"
+        ],
+        "theme": "dark"
+      },
+      "night-mood-line-text": {
+        "role": "data",
+        "displayName": "Night Mood Line Text",
+        "canonical": "#D8B4FE",
+        "tonalRamp": [
+          "#26103D",
+          "#3E027E",
+          "#5702B0",
+          "#7003E2",
+          "#891DFC",
+          "#AB5EFD",
+          "#D0ADF5",
+          "#EFE7F9"
+        ],
+        "theme": "dark"
+      },
+      "night-mood-awful": {
+        "role": "tertiary",
+        "displayName": "Night Rose",
+        "canonical": "#FB7185",
+        "tonalRamp": [
+          "#3C1117",
+          "#7C0315",
+          "#AE051D",
+          "#DF0626",
+          "#F9203F",
+          "#FB6077",
+          "#F4AEB8",
+          "#F8E7EA"
+        ],
+        "theme": "dark"
+      },
+      "night-mood-bad": {
+        "role": "tertiary",
+        "displayName": "Night Orange",
+        "canonical": "#FB923C",
+        "tonalRamp": [
+          "#3C2410",
+          "#7D3A03",
+          "#AF5104",
+          "#E16805",
+          "#FA811E",
+          "#FCA65F",
+          "#F4CEAE",
+          "#F9EFE7"
+        ],
+        "theme": "dark"
+      },
+      "night-mood-great": {
+        "role": "tertiary",
+        "displayName": "Night Green",
+        "canonical": "#4ADE80",
+        "tonalRamp": [
+          "#163622",
+          "#146C34",
+          "#1C9749",
+          "#23C25D",
+          "#3DDC77",
+          "#75E69E",
+          "#B8EACA",
+          "#E9F6EE"
+        ],
+        "theme": "dark"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(18, 20, 28, 0.09)"
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "rgba(237, 238, 245, 0.1)",
+        "theme": "dark"
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Hero Display",
-        "purpose": "The hero headline only; Bodoni Moda with optical sizing, second line italic."
+        "displayName": "Display",
+        "purpose": "Landing hero headline only; clamp(3.25rem, 7.4vw, 5.75rem), width 90%."
       },
-      "display-close": {
-        "displayName": "Closing Quote",
-        "purpose": "The full-width quote that crosses the seam; largest type on the page."
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "The balance panel's month net; 2.5rem on phones, 3.25rem from 640px. One per screen."
       },
       "headline": {
-        "displayName": "Spread Headline",
-        "purpose": "Heading of each later spread with one italic accent phrase."
+        "displayName": "Headline",
+        "purpose": "Page h1 beside its page mark (1.875rem phones, 2.25rem desktop); landing section heads 2.25-3rem."
       },
       "title": {
-        "displayName": "Didone Title",
-        "purpose": "Step and contents names, wordmark, calendar numerals, table figures."
+        "displayName": "Title",
+        "purpose": "Card, section and landing tile headings, 1.125-1.5rem."
       },
-      "title-large": {
-        "displayName": "Contents Name",
-        "purpose": "Contents-page item names, 1.75rem."
-      },
-      "wordmark": {
-        "displayName": "Wordmark",
-        "purpose": "Catalyst name beside the logo, 1.7rem masthead, 1.4rem footer."
-      },
-      "wordmark-footer": {
-        "displayName": "Footer Wordmark",
-        "purpose": "Catalyst name in the footer, 1.4rem."
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Every amount and date in tiles, chips, cells and axes; tabular."
       },
       "body": {
-        "displayName": "Lede",
-        "purpose": "Promise and lede lines, 28rem measure."
-      },
-      "body-small": {
-        "displayName": "List Copy",
-        "purpose": "Step and contents descriptions."
-      },
-      "caption": {
-        "displayName": "Figure Caption",
-        "purpose": "Sample labels and chart text, 13px minimum on screen."
+        "displayName": "Body",
+        "purpose": "Interface copy; 0.875rem in dense UI, 1.25rem for the landing hero line."
       },
       "label": {
-        "displayName": "Tracked Caps",
-        "purpose": "Nav link, weekday heads, table caption, toggle words. Latin only, never an eyebrow."
-      },
-      "button": {
-        "displayName": "Button Label",
-        "purpose": "Primary action label."
-      },
-      "bangla-caption": {
-        "displayName": "Bangla Caption",
-        "purpose": "Noto Serif Bengali caption beside the chart."
+        "displayName": "Label",
+        "purpose": "Field labels, rail groups (area ink, 600), captions; sentence case, untracked, 62% ink."
       }
+    },
+    "themes": {
+      "default": "dark",
+      "switch": "class 'dark' on <html>, set before first paint",
+      "skyStrength": {
+        "light": 0.3,
+        "darkTile": "color-mix(in oklab, mood 52%, rgb(240 241 248)), light-theme ink inside",
+        "chartColumnLight": 0.3,
+        "chartColumnDark": 0.16,
+        "heroMoodTile": "color-mix(in oklab, mood 42%, white)",
+        "todayChipOnPanel": "mood 58% toward white"
+      },
+      "action": {
+        "light": "#FF5C39",
+        "dark": "#FF6B47",
+        "onAction": "#12141C"
+      },
+      "areaAccents": {
+        "mechanism": "data-sec on SectionScope (from route, src/lib/sections.ts) and on each sidebar group; Tailwind amber utilities read it",
+        "daily": {
+          "light": {
+            "fill": "#5B54F5",
+            "ink": "#4338CA",
+            "focus": "#4338CA"
+          },
+          "dark": {
+            "fill": "#818CF8",
+            "ink": "#A5B4FC",
+            "focus": "#A5B4FC"
+          }
+        },
+        "money": {
+          "light": {
+            "fill": "#0D9488",
+            "ink": "#0F766E",
+            "focus": "#0F766E"
+          },
+          "dark": {
+            "fill": "#2DD4BF",
+            "ink": "#5EEAD4",
+            "focus": "#5EEAD4"
+          }
+        },
+        "plans": {
+          "light": {
+            "fill": "#D6409F",
+            "ink": "#A61E75",
+            "focus": "#A61E75"
+          },
+          "dark": {
+            "fill": "#F472B6",
+            "ink": "#F9A8D4",
+            "focus": "#F9A8D4"
+          }
+        },
+        "settings": {
+          "light": {
+            "fill": "#5B6178",
+            "ink": "#373B4E",
+            "focus": "#373B4E"
+          },
+          "dark": {
+            "fill": "#A7ABBD",
+            "ink": "#CBCEDB",
+            "focus": "#CBCEDB"
+          }
+        },
+        "onAreaFill": {
+          "light": "#FFFFFF",
+          "dark": "#12141C"
+        }
+      },
+      "surfaces": {
+        "light": {
+          "ground": "#F4F5F9",
+          "rail": "#FFFFFF",
+          "card": "#FFFFFF",
+          "slate": "#15183B",
+          "ink": "#12141C"
+        },
+        "dark": {
+          "ground": "#0D0F16",
+          "rail": "#10121B",
+          "card": "#151824",
+          "slate": "#1D2252",
+          "ink": "#EDEEF5"
+        }
+      },
+      "browserThemeColor": {
+        "light": "#F4F5F9",
+        "dark": "#0D0F16"
+      },
+      "lineage": "Layout and the mood-as-sky concept descend from the Borsha direction; its colours were replaced by Emerald, then by Prism."
     },
     "shadows": [
       {
-        "name": "seam-wash",
-        "value": "linear-gradient(90deg, transparent, rgb(var(--c-ink) / 0.06) 50%, transparent)",
-        "purpose": "72px soft wash on the centre line of a spread, large screens only; a 1px line sits in its middle."
+        "name": "card",
+        "value": "0 0 0 1px rgb(18 20 28 / 0.05), 0 1px 2px rgb(18 20 28 / 0.05), 0 10px 24px -16px rgb(18 20 28 / 0.28)",
+        "dark": "0 0 0 1px rgb(237 238 245 / 0.07)",
+        "purpose": "Cards, quiet buttons, landing nav pill, reminders, unlogged day tiles."
       },
       {
-        "name": "selection-ring",
-        "value": "0 0 0 3px rgb(var(--c-paper)), 0 0 0 4.5px rgb(var(--c-accent))",
-        "purpose": "Selection mark on the chosen mood in the entry mock. Not elevation."
+        "name": "entry",
+        "value": "0 1px 2px rgb(18 20 28 / 0.14), 0 6px 14px -8px rgb(18 20 28 / 0.32)",
+        "dark": "0 0 0 1px rgb(255 255 255 / 0.1)",
+        "purpose": "Coral action buttons."
+      },
+      {
+        "name": "segment",
+        "value": "0 0 0 1px rgb(18 20 28 / 0.06), 0 1px 3px rgb(18 20 28 / 0.12)",
+        "dark": "none (ink at 12% fill)",
+        "purpose": "Active segment of a segmented control."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 3px rgb(var(--c-accent-2) / 0.28)",
+        "purpose": "Field focus halo in the area accent, with a focus-colour border."
+      },
+      {
+        "name": "storm-ring",
+        "value": "inset 0 0 0 2px var(--c-expense)",
+        "purpose": "A day where mood 1-2 met at least 45% of the period's heaviest spend."
       }
     ],
     "motion": [
       {
-        "name": "lp-draw",
-        "value": "2s cubic-bezier(0.65, 0, 0.35, 1) 0.25s forwards (money line +0.7s)",
-        "purpose": "Chart lines draw across the month on load, mood then money."
+        "name": "ease-out-soft",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Press feedback and app entrances."
       },
       {
-        "name": "lp-rise",
-        "value": "0.9s cubic-bezier(0.16, 1, 0.3, 1) both, translateY(16px) to 0, stagger 0.15s",
-        "purpose": "Hero headline, lede and actions rise on load."
+        "name": "fade-up",
+        "value": "0.32s ease-out-soft, 8px rise",
+        "purpose": "App content entrance."
       },
       {
-        "name": "line-fade",
-        "value": "opacity 0.4s ease",
-        "purpose": "Unselected chart line fades to 14% when the toggle changes."
+        "name": "press",
+        "value": "scale(0.97) on buttons, scale(0.98) on calendar cells, 150-160ms",
+        "purpose": "Tactile press feedback."
       },
       {
-        "name": "button-press",
-        "value": "filter 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "Primary button hover brightness 0.92, active 1px nudge."
+        "name": "hero-rise",
+        "value": "0.7s cubic-bezier(0.22, 1, 0.36, 1), 18px rise, staggered 0-320ms, once on load",
+        "purpose": "The landing hero's one entrance."
+      },
+      {
+        "name": "tile-lift",
+        "value": "translateY(-2px), 0.25s cubic-bezier(0.22, 1, 0.36, 1), hover devices only",
+        "purpose": "Landing tile hover."
+      },
+      {
+        "name": "tagline-reveal",
+        "value": "color 0.6s cubic-bezier(0.22, 1, 0.36, 1), words from 28% ink to full",
+        "purpose": "Landing's one scroll reveal."
       },
       {
         "name": "reduced-motion",
-        "value": "prefers-reduced-motion: reduce",
-        "purpose": "Lines shown fully drawn, rise disabled."
+        "value": "all animation and transition durations 0.01ms; hero rise and tagline reveal off",
+        "purpose": "prefers-reduced-motion."
       }
     ],
     "breakpoints": [
@@ -375,136 +1135,198 @@
       },
       {
         "name": "lg",
-        "value": "1024px"
+        "value": "1024px",
+        "purpose": "Rail and top-bar actions replace the bottom bar."
       },
       {
-        "name": "page-max",
-        "value": "120rem"
+        "name": "xl",
+        "value": "1280px"
       }
-    ]
+    ],
+    "brand": {
+      "logo": "public/brand/mark-*.png kept unchanged by brand commitment; not restyled to the palette."
+    }
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Entry Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Accent enamel (coral by day, clay by night), square corners, no glow; the way in.",
-      "html": "<a class=\"ds-btn-primary\" href=\"#\">Start tracking free</a>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.75rem; border-radius: 2px; background: #D4381C; color: #F8F7FC; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; transition: filter 0.2s ease, transform 0.2s cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary:hover { filter: brightness(0.92); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #11101F; outline-offset: 3px; }"
+      "description": "The one coral action: Entry, Add, the landing and auth calls to action; ink text.",
+      "html": "<button class=\"ds-btn-entry\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>Entry</button>",
+      "css": ".ds-btn-entry{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:14px;background:rgb(var(--c-accent,255 92 57));color:rgb(var(--c-on-accent,18 20 28));font:600 14px/1 'Hind Siliguri',system-ui,sans-serif;box-shadow:0 1px 2px rgb(18 20 28/.14),0 6px 14px -8px rgb(18 20 28/.32);transition:filter .16s ease,transform .16s cubic-bezier(.23,1,.32,1);cursor:pointer}.ds-btn-entry:hover{filter:brightness(1.05)}.ds-btn-entry:active{transform:scale(.97)}.ds-btn-entry:focus-visible{outline:2px solid rgb(var(--c-focus,67 56 202));outline-offset:2px}"
     },
     {
-      "name": "Underlined Link",
-      "kind": "custom",
-      "refersTo": "button-primary",
-      "description": "Secondary action: ink text with a clay hairline that thickens on hover.",
-      "html": "<a class=\"ds-link\" href=\"#\">I have an account</a>",
-      "css": ".ds-link { color: #11101F; font-size: 15px; font-weight: 600; text-decoration: none; padding-bottom: 4px; background: linear-gradient(#D4381C, #D4381C) left bottom / 100% 1.5px no-repeat; transition: background-size 0.25s cubic-bezier(0.22,1,0.36,1); } .ds-link:hover { background-size: 100% 3px; } .ds-link:focus-visible { outline: 2px solid #11101F; outline-offset: 3px; }"
+      "name": "Landing Pill Button",
+      "kind": "button",
+      "refersTo": "button-primary-landing",
+      "description": "The same coral action as a full pill, 52px tall, on the landing.",
+      "html": "<a class=\"ds-btn-pill\">Start free<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn-pill{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 28px;border-radius:9999px;background:rgb(var(--c-accent,255 92 57));color:rgb(var(--c-on-accent,18 20 28));font:600 16px/1 'Hind Siliguri',system-ui,sans-serif;cursor:pointer;transition:filter .16s ease,transform .16s cubic-bezier(.23,1,.32,1)}.ds-btn-pill:hover{filter:brightness(1.05)}.ds-btn-pill:active{transform:scale(.97)}.ds-btn-pill:focus-visible{outline:2px solid rgb(var(--c-focus,67 56 202));outline-offset:3px}"
     },
     {
-      "name": "View Toggle",
-      "kind": "nav",
-      "refersTo": "toggle-word",
-      "description": "Three tracked-caps words; the selected one carries a 2px clay underline.",
-      "html": "<div class=\"ds-toggle\"><button class=\"ds-toggle-on\">Mood</button><button>Money</button><button>Together</button></div>",
-      "css": ".ds-toggle { display: flex; gap: 2rem; } .ds-toggle button { min-height: 44px; padding: 0 2px; background: none; border: 0; border-bottom: 2px solid transparent; color: rgba(17,16,31,0.65); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; transition: color 0.2s; } .ds-toggle button:hover { color: #11101F; } .ds-toggle .ds-toggle-on { color: #11101F; border-bottom-color: #D4381C; } .ds-toggle button:focus-visible { outline: 2px solid #11101F; outline-offset: 2px; }"
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "White, card-shadowed secondary action (Scan memo, Customize).",
+      "html": "<button class=\"ds-btn-quiet\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/></svg>Scan memo</button>",
+      "css": ".ds-btn-quiet{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:14px;background:#fff;color:#12141C;font:500 14px/1 'Hind Siliguri',system-ui,sans-serif;box-shadow:0 0 0 1px rgb(18 20 28/.05),0 1px 2px rgb(18 20 28/.05),0 10px 24px -16px rgb(18 20 28/.28);transition:background .15s;cursor:pointer}.ds-btn-quiet:hover{background:#F7F8FB}.ds-btn-quiet:focus-visible{outline:2px solid #4338CA;outline-offset:2px}"
     },
     {
-      "name": "Masthead Nav",
-      "kind": "nav",
-      "refersTo": "button-primary-nav",
-      "description": "Ruled sticky masthead: wordmark left, account links right.",
-      "html": "<header class=\"ds-nav\"><span class=\"ds-nav-mark\">Catalyst</span><nav><a class=\"ds-nav-link\" href=\"#\">Log in</a><a class=\"ds-nav-btn\" href=\"#\">Sign up</a></nav></header>",
-      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; background: #F8F7FC; border-bottom: 1px solid rgba(17,16,31,0.1); } .ds-nav-mark { font-family: 'Bodoni Moda', Georgia, serif; font-size: 1.7rem; line-height: 1; color: #11101F; letter-spacing: -0.03em; } .ds-nav nav { display: flex; align-items: center; gap: 12px; } .ds-nav-link { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; color: rgba(17,16,31,0.8); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; } .ds-nav-link:hover { color: #11101F; } .ds-nav-btn { min-height: 44px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 2px; background: #D4381C; color: #F8F7FC; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; } .ds-nav-btn:hover { filter: brightness(0.92); } .ds-nav-btn:focus-visible, .ds-nav-link:focus-visible { outline: 2px solid #11101F; outline-offset: 2px; }"
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segment-on",
+      "description": "Period selector: ink-tinted track, raised white active pill.",
+      "html": "<div class=\"ds-seg\"><button>Week</button><button class=\"on\">Month</button><button>Year</button></div>",
+      "css": ".ds-seg{display:inline-flex;gap:2px;padding:4px;border-radius:14px;background:rgb(18 20 28/.06)}.ds-seg button{min-height:32px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:rgb(18 20 28/.72);font:500 14px/1 'Hind Siliguri',system-ui,sans-serif;cursor:pointer;transition:color .15s}.ds-seg button:hover{color:#12141C}.ds-seg button.on{background:#fff;color:#12141C;box-shadow:0 0 0 1px rgb(18 20 28/.06),0 1px 3px rgb(18 20 28/.12)}.ds-seg button:focus-visible{outline:2px solid #4338CA;outline-offset:2px}"
     },
     {
-      "name": "Contents Row",
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "44px field; area-focus edge with a 28% accent halo and focus-colour caret.",
+      "html": "<label class=\"ds-field\"><span>Amount</span><input placeholder=\"৳0\" /></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font-family:'Hind Siliguri',system-ui,sans-serif}.ds-field span{font-size:13px;font-weight:500;line-height:1.3;color:rgb(18 20 28/.62)}.ds-field input{min-height:44px;padding:0 12px;border:1px solid rgba(18,20,28,.09);border-radius:14px;background:#fff;color:#12141C;font:400 14px 'Hind Siliguri',system-ui,sans-serif;caret-color:#4338CA;outline:none;transition:border-color .15s,box-shadow .15s}.ds-field input:focus{border-color:#4338CA;box-shadow:0 0 0 3px rgb(91 84 245/.28)}"
+    },
+    {
+      "name": "Card",
       "kind": "card",
-      "refersTo": "title",
-      "description": "A ruled row: Didone name over one plain grotesk line. Replaces cards.",
-      "html": "<dl class=\"ds-rows\"><div><dt>Wallets</dt><dd>Cash, bKash, Nagad and Bank. Transfers never count as spending.</dd></div></dl>",
-      "css": ".ds-rows div { border-top: 1px solid rgba(17,16,31,0.1); padding: 16px 0; } .ds-rows dt { font-family: 'Bodoni Moda', Georgia, serif; font-size: 1.75rem; line-height: 0.96; letter-spacing: -0.03em; color: #11101F; } .ds-rows dd { margin: 4px 0 0; max-width: 28rem; font-size: 15px; line-height: 1.625; color: rgba(17,16,31,0.75); }"
+      "refersTo": "card",
+      "description": "White card on the cool ground, ring plus soft depth.",
+      "html": "<div class=\"ds-card\"><h3>Spent <span>by category</span></h3><p>Food leads this month at ৳6,240.</p></div>",
+      "css": ".ds-card{padding:24px;border-radius:20px;background:#fff;color:#12141C;box-shadow:0 0 0 1px rgb(18 20 28/.05),0 1px 2px rgb(18 20 28/.05),0 10px 24px -16px rgb(18 20 28/.28);font-family:'Hind Siliguri',system-ui,sans-serif}.ds-card h3{margin:0 0 12px;font:600 20px/1.3 'Anek Bangla','Hind Siliguri',sans-serif}.ds-card h3 span{font-weight:400;color:rgb(18 20 28/.7)}.ds-card p{margin:0;font-size:14px;color:rgb(18 20 28/.75)}"
     },
     {
-      "name": "Mood Calendar Cell",
+      "name": "Balance Panel",
       "kind": "custom",
-      "refersTo": "mood-low",
-      "description": "A day tinted by its mood at 30% alpha; a clay ring marks a low mood with a big spend.",
-      "html": "<div class=\"ds-day\"><span>14</span><i class=\"ds-ring\"></i></div>",
-      "css": ".ds-day { position: relative; width: 84px; aspect-ratio: 1 / 0.9; padding: 8px; background: rgb(var(--mood-2) / 0.3); } .ds-day span { font-family: 'Bodoni Moda', Georgia, serif; font-size: 1.15rem; line-height: 1; color: #11101F; } .ds-ring { position: absolute; inset: 4px; border: 1.5px solid #D4381C; border-radius: 9999px; }"
+      "refersTo": "balance-panel",
+      "description": "Ink-indigo panel: month net as the figure, a green money-in chip, a money-out chip, today's mood chip.",
+      "html": "<section class=\"ds-slate\"><div class=\"cap\">December so far</div><div class=\"fig\">+৳42,860</div><div class=\"chips\"><div class=\"chip\"><i class=\"in\"></i><div class=\"cap\">Money in</div><b>৳53,000</b></div><div class=\"chip\"><i class=\"out\"></i><div class=\"cap\">Money out</div><b>৳10,140</b></div><div class=\"sky\"><b>Today feels great</b><div>Spent ৳410 so far</div></div></div></section>",
+      "css": ".ds-slate{padding:28px;border-radius:24px;background:#15183B;color:#ECEEFA;font-family:'Hind Siliguri',system-ui,sans-serif}.ds-slate .cap{font-size:14px;color:rgb(236 238 250/.75)}.ds-slate .fig{margin-top:4px;font:600 52px/1 'Anek Bangla',sans-serif;font-stretch:92%;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.ds-slate .chips{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:12px;margin-top:20px}.ds-slate .chip,.ds-slate .sky{padding:12px 16px;border-radius:20px;background:rgb(255 255 255/.08)}.ds-slate .chip i{display:block;width:24px;height:24px;border-radius:8px;margin-bottom:8px}.ds-slate .chip i.in{background:#22C55E}.ds-slate .chip i.out{background:#FF5C39}.ds-slate .chip b{display:block;margin-top:4px;font:600 20px 'Anek Bangla',sans-serif;font-variant-numeric:tabular-nums}.ds-slate .sky{background:color-mix(in oklab,#22C55E 58%,white);color:#12141C;font-size:14px}.ds-slate .sky b{font-size:16px}"
     },
     {
-      "name": "Spend Table Row",
+      "name": "Day Sky Tiles",
       "kind": "custom",
-      "refersTo": "title",
-      "description": "Day, mood, and the spend as a clay Bodoni figure with a taka sign.",
-      "html": "<table class=\"ds-table\"><tr><th>Thursday 14</th><td>Low</td><td class=\"ds-fig\">৳2,400</td></tr></table>",
-      "css": ".ds-table { width: 100%; border-collapse: collapse; } .ds-table tr { border-top: 1px solid rgba(17,16,31,0.1); } .ds-table th { padding: 12px 12px 12px 0; text-align: left; font-size: 15px; font-weight: 500; color: #11101F; } .ds-table td { padding: 12px 12px 12px 0; font-size: 15px; color: rgba(17,16,31,0.8); } .ds-table .ds-fig { text-align: right; font-family: 'Bodoni Moda', 'Noto Serif Bengali', Georgia, serif; font-size: 1.5rem; color: #D4381C; }"
+      "refersTo": "today-badge",
+      "description": "Days as skies: mood at sky strength, face in the mood's ink shade, spend meter, storm ring, area-hue today badge.",
+      "html": "<div class=\"ds-week\"><button class=\"t storm\" style=\"--m:225 29 72\"><span class=\"d\">Sun</span><b>1</b><span class=\"amt\">−৳2,480</span><i style=\"--w:1\"></i></button><button class=\"t\" style=\"--m:249 115 22\"><span class=\"d\">Mon</span><b>2</b><span class=\"amt\">−৳1,560</span><i style=\"--w:.6\"></i></button><button class=\"t\" style=\"--m:56 189 248\"><span class=\"d\">Tue</span><b class=\"today\">3</b><span class=\"amt in\">+৳8,500</span></button><button class=\"t none\"><span class=\"d\">Wed</span><b>4</b><span class=\"amt\">–</span></button></div>",
+      "css": ".ds-week{display:grid;grid-template-columns:repeat(4,88px);gap:8px;font-family:'Hind Siliguri',system-ui,sans-serif}.ds-week .t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:96px;padding:12px;border:0;border-radius:20px;background:rgb(var(--m)/.3);color:#12141C;text-align:left;cursor:pointer;transition:box-shadow .15s,transform .15s}.ds-week .t:hover{box-shadow:0 0 0 2px rgb(18 20 28/.25)}.ds-week .t:active{transform:scale(.97)}.ds-week .t.none{background:#fff;box-shadow:0 0 0 1px rgb(18 20 28/.05),0 10px 24px -16px rgb(18 20 28/.28)}.ds-week .t.storm{box-shadow:inset 0 0 0 2px #DC2626}.ds-week .d{font-size:12px;color:rgb(18 20 28/.72)}.ds-week b{font:600 18px/1.2 'Anek Bangla',sans-serif}.ds-week b.today{display:flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:999px;background:#5B54F5;color:#fff;font-size:14px}.ds-week .amt{margin-top:auto;font:500 14px 'Anek Bangla',sans-serif;font-variant-numeric:tabular-nums}.ds-week .amt.in{color:#0E642D;font-weight:600}.ds-week i{display:block;width:100%;height:4px;border-radius:999px;background:linear-gradient(#DC2626,#DC2626) left/calc(var(--w)*100%) 100% no-repeat,rgb(18 20 28/.08)}"
     },
     {
-      "name": "Footer Legal Links",
+      "name": "Page Mark",
+      "kind": "custom",
+      "refersTo": "page-mark",
+      "description": "Solid area-hue chip beside every page title (Money shown).",
+      "html": "<h1 class=\"ds-h1\"><span class=\"ds-mark\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/></svg></span>Wallets</h1>",
+      "css": ".ds-h1{display:flex;align-items:center;gap:12px;margin:0;font:600 36px/1.1 'Anek Bangla',sans-serif;letter-spacing:-.025em;color:#12141C}.ds-mark{display:flex;width:44px;height:44px;flex:none;align-items:center;justify-content:center;border-radius:14px;background:#0D9488;color:#fff}"
+    },
+    {
+      "name": "Desktop Rail",
       "kind": "nav",
-      "refersTo": "toggle-word",
-      "description": "Footer rule with wordmark at left, data-safety line and a Legal nav (Privacy, Terms) at right; links use the accent underline.",
-      "html": "<footer class=\"ds-foot\"><span class=\"ds-foot-mark\">Catalyst</span><nav aria-label=\"Legal\"><a href=\"#\">Privacy</a><a href=\"#\">Terms</a></nav></footer>",
-      "css": ".ds-foot { display: flex; align-items: center; justify-content: space-between; padding: 32px 24px; border-top: 1px solid rgba(17,16,31,0.1); } .ds-foot-mark { font-family: 'Bodoni Moda', Georgia, serif; font-size: 1.4rem; line-height: 1; letter-spacing: -0.03em; color: #11101F; } .ds-foot nav { display: flex; gap: 24px; font-size: 14px; } .ds-foot a { color: #11101F; text-decoration: none; padding-bottom: 4px; background: linear-gradient(#D4381C, #D4381C) left bottom / 100% 1.5px no-repeat; transition: background-size 0.25s cubic-bezier(0.22,1,0.36,1); } .ds-foot a:hover { background-size: 100% 3px; } .ds-foot a:focus-visible { outline: 2px solid #11101F; outline-offset: 3px; }"
+      "refersTo": "rail-item-active",
+      "description": "White rail: each group in its own hue (label, icons, 15% active wash).",
+      "html": "<nav class=\"ds-rail\"><div class=\"grp daily\"><span class=\"g\">Daily</span><a class=\"on\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/></svg>Dashboard</a><a><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\"/></svg>Transactions</a></div><div class=\"grp money\"><span class=\"g\">Money</span><a><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M2 10h20\"/></svg>Wallets</a></div></nav>",
+      "css": ".ds-rail{display:flex;flex-direction:column;gap:14px;width:232px;padding:16px 12px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(18,20,28,.09);font-family:'Hind Siliguri',system-ui,sans-serif}.ds-rail .grp{display:flex;flex-direction:column;gap:2px;--a:91 84 245;--ai:67 56 202}.ds-rail .grp.money{--a:13 148 136;--ai:15 118 110}.ds-rail .g{padding:0 12px 4px;font-size:13px;font-weight:600;color:rgb(var(--ai))}.ds-rail a{display:flex;align-items:center;gap:12px;min-height:36px;padding:0 12px;border-radius:14px;font-size:15px;color:rgb(18 20 28/.75);cursor:pointer;transition:background .15s,color .15s}.ds-rail a svg{color:rgb(var(--a))}.ds-rail a:hover{background:rgb(18 20 28/.05);color:#12141C}.ds-rail a.on{background:rgb(var(--a)/.15);color:#12141C;font-weight:600}"
+    },
+    {
+      "name": "Phone Bottom Bar",
+      "kind": "nav",
+      "refersTo": "bottom-nav-plus",
+      "description": "Blurred card bar; area-hue pill on the active tab; 52px coral + in the centre.",
+      "html": "<nav class=\"ds-bnav\"><a class=\"on\"><span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg></span>Calendar</a><a><span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/></svg></span>Dashboard</a><button class=\"plus\" aria-label=\"Add\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg></button><a><span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\"/></svg></span>Ledger</a><a><span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><circle cx=\"5\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"19\" cy=\"12\" r=\"1.6\"/></svg></span>More</a></nav>",
+      "css": ".ds-bnav{display:flex;align-items:center;width:380px;height:72px;padding:0 8px;border-top:1px solid rgba(18,20,28,.09);background:rgb(255 255 255/.95);backdrop-filter:blur(16px);font-family:'Hind Siliguri',system-ui,sans-serif}.ds-bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:500;color:rgb(18 20 28/.7);cursor:pointer}.ds-bnav a span{display:flex;width:48px;height:28px;align-items:center;justify-content:center;border-radius:999px;transition:background .15s}.ds-bnav a.on{color:#12141C;font-weight:600}.ds-bnav a.on span{background:rgb(91 84 245/.2)}.ds-bnav .plus{display:flex;width:52px;height:52px;margin:0 8px;align-items:center;justify-content:center;border:0;border-radius:20px;background:#FF5C39;color:#12141C;box-shadow:0 1px 2px rgb(18 20 28/.14),0 6px 14px -8px rgb(18 20 28/.32);cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}.ds-bnav .plus:active{transform:scale(.97)}.ds-bnav .plus:focus-visible{outline:2px solid #4338CA;outline-offset:2px}"
+    },
+    {
+      "name": "Landing Pastel Tile",
+      "kind": "card",
+      "refersTo": "landing-tile",
+      "description": "A feature tile: pastel hue, ink text, a white-at-70% inset showing a sample of the product (Teal shown).",
+      "html": "<div class=\"ds-tile\"><h3>Dhar and baki</h3><p>Who owes whom, and a nudge when a payback is late.</p><div class=\"row\"><span>You owe Nusrat</span><b class=\"late\">৳1,500 late</b></div><div class=\"row\"><span>Rafi owes you</span><b>৳2,000</b></div></div>",
+      "css": ".ds-tile{display:flex;flex-direction:column;gap:6px;max-width:300px;padding:24px;border-radius:24px;background:#BDEFE7;color:#12141C;font-family:'Hind Siliguri',system-ui,sans-serif;transition:transform .25s cubic-bezier(.22,1,.36,1)}.ds-tile:hover{transform:translateY(-2px)}.ds-tile h3{margin:0;font:600 24px/1.2 'Anek Bangla',sans-serif;letter-spacing:-.015em}.ds-tile p{margin:0 0 18px;font-size:16px;opacity:.8}.ds-tile .row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:12px;background:rgb(255 255 255/.7);font-size:14px}.ds-tile .row span{font-weight:500}.ds-tile .row b{font:600 14px 'Anek Bangla',sans-serif;font-variant-numeric:tabular-nums}.ds-tile .row b.late{color:#B42318}"
     }
   ],
   "narrative": {
-    "northStar": "The Month as a Magazine Spread",
-    "overview": "The month is laid out like a two-page magazine spread: the mood curve poses on the left page and the money answers on the right. It refuses the card-grid SaaS landing and the dark glass dashboard. The ground is airy lavender-white paper by day and true black by night; display type is a hairline Didone; one accent (vivid coral by day, clay by night) is held back for the live element.\n\nThe colours are not new. The landing reads the app's own theme tokens (paper, ink, accent, line) in both themes, plus the app's five mood colours as data, read through the app's `--mood-1..5` variables (vivid in the light theme, earthy printed-ink in the dark one). What is new is type and layout: Bodoni Moda over Hanken Grotesk, and a grid of two facing pages on a seam, each spread mirroring the last. This system covers the public landing only; the signed-in app and auth pages keep their own system in src/app/globals.css.",
+    "northStar": "The Prism Ledger",
+    "overview": "A prism does not have a brand colour; it splits one light into many that sit side by side without fighting. Catalyst works the same way. The ground is a cool near-white, the ink is near-black, and a deep ink-indigo carries the money at panel scale. Over that neutral frame sit several hues that each have a job: one coral for the action you take, a different accent for each area of the app (indigo for Daily, teal for Money, magenta for Plans, grey for Settings), a fixed set of data colours, and the five mood colours from rose to green. No single hue owns the screen, and no hue is used for two jobs. The user rejected the earlier all-green Emerald direction as too much of one colour; this system answers with synergy and contrast between hues rather than a bigger dose of one.\n\nMood is still the weather over the money. A day that carries a mood is painted as its sky, flat and full-tile, on a five-step ramp from rose (awful) through orange, yellow and sky blue to green (great), and a day where a low mood met a big spend is marked as a storm with a red inset ring, never a red fill. The layout and the mood-as-sky concept descend from the earlier Borsha direction, whose colours were replaced twice.\n\nThe system covers the whole web: the signed-in app (rail, top bar, bottom bar, calendar, dashboard, every section page), the sign-in pages and the landing, which is a Persuade surface built from the same tokens: a floating pill nav, a hero with a bento of three hues, and pastel tiles. Both themes ship; dark is the server default and light is opt-in, set on `<html>` before first paint. It refuses the grey fintech card grid with one blue accent, and the editorial paper before it (serif display, terracotta on bone, grain, glows). The logo mark (public/brand/mark-*.png) is a brand commitment and is kept unchanged.",
     "keyCharacteristics": [
-      "Two-page spreads on a 1920px maximum measure (120rem), gutters 64px from lg and 96px from 2xl, split 50/50 from the large breakpoint, stacked on phones.",
-      "Hairline rules (1px, ink at 10% by day, white at 16% by night) and the accent used sparingly instead of cards, glass, glow, gradients or bevels.",
-      "Didone display with optical sizing, one italic accent phrase per headline.",
-      "Square-cornered (2px) enamel button; no rounded pills.",
-      "One authored motion moment on load; nothing moves on scroll.",
-      "Demo data is always labelled \"Sample\"."
+      "A neutral frame (cool ground, white cards, near-black ink, deep ink-indigo panels) that lets several hues share a screen.",
+      "One coral action colour, used only on the primary button and the + and Add.",
+      "An accent hue per area (indigo, teal, magenta, grey), swapped by `data-sec`, shown in the sidebar group, active pill, page-title chip, today badge, rings and focus.",
+      "Mood as sky: whole tiles and whole chart columns tinted by the day's mood, always with the mood's face beside it.",
+      "One fixed data language: green in, red out, blue saved, violet for the mood line.",
+      "Anek Bangla for numbers and headings, Hind Siliguri for the interface; Bangla and Latin in one voice.",
+      "Soft corners (10 to 24px) and ring-plus-depth shadows; no grain, no glow."
     ],
     "rules": [
       {
-        "name": "The One Live Thing Rule",
-        "body": "The accent (coral by day, clay by night) appears only on: the money line and its rings on the chart, the short 2px by 56px rule under a headline, the primary action, the selected toggle word's underline, the table's spend figures, and the selected-choice marks in the entry mock. If it is not the money, the way in, or the current selection, it is ink. The day accent is vivid, so restraint matters more there.",
+        "name": "The Coral Is a Verb Rule",
+        "body": "Coral fills the primary action and nothing else. It never decorates, fills a card or colours data. (The build also puts a small coral icon square on the balance panel's Money out chip; that is a carried exception, not a precedent, and it should be the expense red.)",
         "section": "colors"
       },
       {
-        "name": "The Original Palette Rule",
-        "body": "Do not introduce a landing-only colour. New colour needs come from the app's existing tokens or the `--mood-1..5` variables, read from the theme and not copied as hex.",
+        "name": "The Hue Per Area Rule",
+        "body": "An area owns one accent hue and uses it everywhere that area appears: sidebar group, page mark, active pill, today, rings, focus. Hues are not mixed within a page's chrome, and no page turns every element the same colour.",
         "section": "colors"
       },
       {
-        "name": "The Hairline Rule",
-        "body": "Display type stays at weight 400 with tight tracking (-0.03em) and no text shadow. Optical sizing stays on so the hairlines thin as the size grows.",
+        "name": "The Weather Over the Money Rule",
+        "body": "Mood is shown as sky at the scale of a whole tile or a whole chart column, flat, never as a gradient. Money sits on top of the sky in ink, green or red. In dark, tiles become pastel islands with light-theme ink inside, and chart mood columns drop to 16% fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Ledger Rule",
+        "body": "Green is in, red is out, blue is saved, violet is mood, in every chart, tile, tooltip and legend. No chart picks its own palette for these four meanings, and no area accent stands in for them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never by Hue Alone Rule",
+        "body": "Every sky carries its mood's face icon, every storm carries a ring plus a legend entry, every income figure carries a +. Colour confirms; shape and sign inform.",
+        "section": "colors"
+      },
+      {
+        "name": "The Figures Are Anek Rule",
+        "body": "Every number is set in Anek Bangla with tabular figures; Hind Siliguri never sets a figure in a data context.",
         "section": "typography"
       },
       {
-        "name": "The One Italic Rule",
-        "body": "Italics exist only as one accent phrase inside a Didone headline. No italic body copy.",
+        "name": "The Bangla Leading Rule",
+        "body": "In Bangla, headings and display text drop all letter-spacing and open to line-height 1.3; nothing is italicised, in either language.",
         "section": "typography"
       },
       {
-        "name": "The Label Is Furniture Rule",
-        "body": "Tracked caps label navigation, table heads and the toggle. They never sit above a headline as an eyebrow or kicker.",
+        "name": "The Sentence Case Rule",
+        "body": "Labels, weekday heads, group names and tabs are sentence case with no tracking. No uppercase tracked labels anywhere.",
         "section": "typography"
       },
       {
-        "name": "The Flat Page Rule",
-        "body": "A surface never lifts. Separate regions with a hairline or with the seam.",
+        "name": "The Ring Plus Depth Rule",
+        "body": "Shadows are a hairline ring plus a short, negative-spread offset; never a hard offset, never a coloured glow. In dark, the ring alone.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do build each new section as a spread: two pages on the seam, mirrored against the one before it.",
-      "Do draw the money in clay and the mood in ink, and label any demo data \"Sample\".",
-      "Do keep chart and caption text at 13px or more on screen.",
-      "Do set the taka sign in the display stack so it falls back to light Noto Serif Bengali.",
-      "Do keep touch targets at 44px or taller."
+      "**Do** read every colour from the theme channels so light and dark both follow, and design both themes for every surface; dark is the default.",
+      "**Do** keep coral to the primary action fill with ink text on it, and give each area its own hue through `data-sec`, using the fill shade for fills and rings and the ink shade for any text or line icon.",
+      "**Do** put several hues on one landing screen as pastel tiles, one hue per idea, always light with ink text in both themes.",
+      "**Do** paint mood as a flat whole-tile or whole-column sky (30% in light, a 52% pastel island in dark, 16% chart columns in dark), and pair every sky with its mood face drawn in the mood's ink shade.",
+      "**Do** mark a storm day with the 2px inset expense ring and explain the ring in a legend or caption.",
+      "**Do** keep green in, red out, blue saved and violet mood fixed across every chart, tile and legend.",
+      "**Do** set every amount in Anek Bangla with tabular figures; signed: −spend, +income.",
+      "**Do** use the ink-indigo field at panel scale (balance panel, landing balance tile, features tile, close band) and white cards on the cool ground for everything else.",
+      "**Do** keep labels sentence case and untracked, and give Bangla headings line-height 1.3 with no tracking.",
+      "**Do** keep the logo mark exactly as supplied, and label every illustrative figure on the landing and auth pages as sample data."
     ],
     "donts": [
-      "Don't use cards, glass, glow, gradients, bevels or hard shadows. The page is flat and ruled.",
-      "Don't spend clay on decoration; it marks the money, the way in, or the current selection.",
-      "Don't add a colour outside the app's tokens and mood scale.",
-      "Don't put a tracked-caps label above a headline as an eyebrow.",
-      "Don't let this system reach the signed-in app or the auth pages."
+      "**Don't** build a grey card grid with one blue accent, or flood a screen with one hue; colour belongs at panel and tile scale and rotates by area.",
+      "**Don't** bring back the editorial paper: no serif display, no terracotta or clay, no paper grain, no glows.",
+      "**Don't** use coral for data, decoration or card fills, and don't put white text on coral.",
+      "**Don't** use an area accent for data (in, out, saved or mood), or set text in an accent's fill shade.",
+      "**Don't** set text in a mood's fill shade, or lay dim mood tints straight onto the dark ground; use the ink shade and the pastel island.",
+      "**Don't** show mood by hue alone, or fill a storm day red; the ring is the mark.",
+      "**Don't** use hard offset shadows, coloured glows or gradients on surfaces or skies.",
+      "**Don't** add uppercase tracked labels, kickers or eyebrows above headings.",
+      "**Don't** italicise or letter-space Bangla, or let a figure fall back to the interface face.",
+      "**Don't** invent figures, testimonials or user counts for marketing surfaces."
     ]
   }
 }

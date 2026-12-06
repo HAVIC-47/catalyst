@@ -60,7 +60,7 @@ export function DayList({ dateKey }: { dateKey: string }) {
               <CategoryIcon name={t.categoryName} icon={cat?.icon ?? null} color={cat?.color ?? "#7A746A"} />
               <div className="min-w-0 flex-1">
                 <div className="truncate text-sm text-ink/85">{t.note || tr(t.categoryName)}</div>
-                <div className="truncate text-[11px] text-ink/40">
+                <div className="truncate text-xs text-ink/40">
                   {tr(t.categoryName)}
                   {showWallets && t.kind !== "saving" && ` · ${walletName(t.walletId)}`}
                   {t.place && ` · ${t.place}`}
@@ -101,7 +101,7 @@ export function DayList({ dateKey }: { dateKey: string }) {
           />
         ))}
       </ul>
-      {moves.length > 0 && <p className="text-[11px] text-ink/40">{tr("Dhar money in is counted with the day's income, money out with its expenses.")}</p>}
+      {moves.length > 0 && <p className="text-xs text-ink/40">{tr("Dhar money in is counted with the day's income, money out with its expenses.")}</p>}
       <TransactionEditor tx={editing} onClose={closeEditor} />
       <DharEditor move={editingDhar} onClose={closeDharEditor} />
     </div>

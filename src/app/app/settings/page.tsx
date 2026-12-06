@@ -3,8 +3,9 @@
 // Settings: a short list, each row leading to its own page — language and
 // currency, notifications, dashboard sections, categories, About the app, account.
 // Each row says how it's set right now.
+import { PageMark } from "@/components/layout/page-mark";
 import { useEffect, useState } from "react";
-import { BellRing, Info, Languages, LayoutGrid, Tags, UserRound } from "lucide-react";
+import { BellRing, Info, Languages, LayoutGrid, Tags, UserRound, Settings } from "lucide-react";
 import { useAppData } from "@/hooks/use-app-data";
 import { DASHBOARD_SECTIONS } from "@/lib/dashboard-sections";
 import { currencyOf } from "@/lib/currency";
@@ -31,13 +32,10 @@ export default function SettingsPage() {
   const shown = DASHBOARD_SECTIONS.filter((s) => !hidden.includes(s.id)).length;
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mx-auto max-w-3xl">
         <div className="mb-6">
-          <div className="label mb-2">{tr("Settings")}</div>
-          <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-            {tr("Make it")}{" "}<span className="serif-italic text-amber/90">{tr("yours.")}</span>
-          </h1>
+          <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={Settings} />{tr("Settings")}</h1>
         </div>
 
         <SettingsCard>

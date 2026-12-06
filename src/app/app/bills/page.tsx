@@ -1,5 +1,6 @@
 "use client";
 
+import { PageMark } from "@/components/layout/page-mark";
 import { useState } from "react";
 import { differenceInCalendarDays, parseISO } from "date-fns";
 import { Plus, Trash2, Check, Bell, Pencil, X } from "lucide-react";
@@ -91,12 +92,10 @@ export default function BillsPage() {
   const upcomingTotal = bills.filter((b) => !b.isPaid).reduce((s, b) => s + b.amount, 0);
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mb-6">
-        <div className="label mb-2">{tr("Bills · {n} unpaid", { n: bills.filter((b) => !b.isPaid).length })}</div>
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-          {tr("Upcoming")}{" "}<span className="serif-italic text-amber/90">{tr("dues.")}</span>
-        </h1>
+        <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={Bell} />{tr("Bills")}</h1>
+        <p className="mt-1 text-sm text-ink/60">{tr("{n} unpaid", { n: bills.filter((b) => !b.isPaid).length })}</p>
         {upcomingTotal > 0 && (
           <p className="mt-3 font-mono text-sm text-ink/45">{tr("{amount} outstanding", { amount: formatCurrency(upcomingTotal) })}</p>
         )}
@@ -238,7 +237,7 @@ function BillRow({
       </button>
       <div className="min-w-0 flex-1">
         <div className={cn("truncate text-sm", b.isPaid ? "text-ink/40 line-through" : "text-ink/85")}>{b.name}</div>
-        <div className="flex flex-wrap items-center gap-x-1.5 font-mono text-[11px] text-ink/40">
+        <div className="flex flex-wrap items-center gap-x-1.5 font-mono text-xs text-ink/40">
           <span>{tr(b.recurrence[0].toUpperCase() + b.recurrence.slice(1))}</span>
           <span>·</span>
           <span className={soon ? "text-expense" : ""}>

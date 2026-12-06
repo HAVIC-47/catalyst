@@ -86,7 +86,7 @@ export function DebtForm({ debt, date: day, onDone }: { debt?: Debt; date?: stri
             )}
           >
             {o.label}
-            <span className="text-[10px] font-normal text-ink/40">{o.hint}</span>
+            <span className="text-xs font-normal text-ink/40">{o.hint}</span>
           </button>
         ))}
       </div>

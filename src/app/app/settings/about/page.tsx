@@ -2,46 +2,9 @@
 
 // About the app (Settings → About the app): everything Catalyst does on the web.
 // The Android app lists its own features, with what's new after each update.
+import { PageMark } from "@/components/layout/page-mark";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Bell,
-  BellRing,
-  CalendarCheck,
-  CalendarDays,
-  Flame,
-  HandHeart,
-  LineChart,
-  Repeat,
-  ShoppingCart,
-  ClipboardPaste,
-  Coins,
-  Eraser,
-  HandCoins,
-  KeyRound,
-  Languages,
-  LayoutGrid,
-  ListTodo,
-  MonitorSmartphone,
-  NotebookPen,
-  PiggyBank,
-  Plus,
-  Receipt,
-  RefreshCw,
-  ScanLine,
-  ScanText,
-  Shapes,
-  ShieldCheck,
-  SlidersHorizontal,
-  Smile,
-  Sparkles,
-  SunMoon,
-  Target,
-  UserX,
-  Vault,
-  Wallet,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowLeft, Bell, BellRing, CalendarCheck, CalendarDays, Flame, HandHeart, LineChart, Repeat, ShoppingCart, ClipboardPaste, Coins, Eraser, HandCoins, KeyRound, Languages, LayoutGrid, ListTodo, MonitorSmartphone, NotebookPen, PiggyBank, Plus, Receipt, RefreshCw, ScanLine, ScanText, Shapes, ShieldCheck, SlidersHorizontal, Smile, Sparkles, SunMoon, Target, UserX, Vault, Wallet, type LucideIcon, Info } from "lucide-react";
 import { useAppData } from "@/hooks/use-app-data";
 import { Logo } from "@/components/ui/logo";
 import { tr } from "@/lib/i18n";
@@ -234,7 +197,7 @@ function groups(): Group[] {
 export default function AboutPage() {
   useAppData(); // follow the language
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <Link
         href="/app/settings"
         className="mb-5 inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border border-line px-3 text-sm text-ink/60 transition-colors hover:text-ink"
@@ -244,10 +207,7 @@ export default function AboutPage() {
       </Link>
 
       <div className="mb-6">
-        <div className="label mb-2">{tr("About the app")}</div>
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-          {tr("Everything it")}{" "}<span className="serif-italic text-amber/90">{tr("does.")}</span>
-        </h1>
+        <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={Info} />{tr("About the app")}</h1>
       </div>
 
       <section className="card mb-6 flex items-center gap-4 p-5 sm:p-6">
@@ -264,7 +224,7 @@ export default function AboutPage() {
         {groups().map((g) => (
           <section key={g.title + g.accent} className="card p-5 sm:p-6">
             <h2 className="mb-4 font-display text-xl font-semibold text-ink">
-              {g.title}{" "}<span className="serif-italic text-amber/90">{g.accent}</span>
+              {g.title}{" "}<span className="font-normal text-ink/55">{g.accent}</span>
             </h2>
             <ul className="space-y-3.5">
               {g.features.map(({ icon: Icon, title, body }) => (

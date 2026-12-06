@@ -97,15 +97,16 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="card relative z-10 max-h-[92dvh] w-full overflow-y-auto rounded-b-none rounded-t-2xl p-5"
+            className="relative z-10 max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-card p-5 shadow-card"
             style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 1rem)" }}
           >
+            <div className="mx-auto -mt-1 mb-3 h-1 w-10 rounded-full bg-ink/15" aria-hidden />
             <div className="mb-4 flex items-center justify-between">
-              <span className="label">{tr("More")}</span>
+              <span className="font-display text-xl font-semibold">{tr("More")}</span>
               <button
                 onClick={onClose}
                 aria-label={tr("Close")}
-                className="cursor-pointer rounded-lg p-1 text-ink/45 transition-colors hover:bg-ink/[0.05] hover:text-ink"
+                className="flex h-10 w-10 items-center justify-center rounded-xl text-ink/55 transition-colors hover:bg-ink/[0.05] hover:text-ink"
               >
                 <X className="h-5 w-5" aria-hidden />
               </button>
@@ -121,13 +122,11 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
                     href={href}
                     onClick={onClose}
                     className={cn(
-                      "flex min-h-[72px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border text-[11px] font-medium transition-colors duration-200",
-                      active
-                        ? "border-amber/40 bg-amber/[0.08] text-amber"
-                        : "border-line text-ink/60 hover:bg-ink/[0.04] hover:text-ink",
+                      "flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-2xl px-1 text-center text-xs font-medium transition-colors duration-150",
+                      active ? "bg-amber/25 text-ink" : "bg-paper text-ink/75 hover:bg-ink/[0.06] hover:text-ink",
                     )}
                   >
-                    <Icon className="h-5 w-5" aria-hidden />
+                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
                     {tr(label)}
                   </Link>
                 );
@@ -141,7 +140,7 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
                   onClose();
                   openEntry();
                 }}
-                className="entry-btn flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl text-sm font-semibold shadow-entry active:scale-[0.98]"
+                className="entry-btn flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl text-[0.9375rem] font-semibold shadow-entry"
               >
                 <Plus className="h-4 w-4" aria-hidden strokeWidth={2.5} />
                 {tr("New entry")}
@@ -158,7 +157,7 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
             <div className="mt-3">
               <button
                 onClick={signOut}
-                className="flex min-h-[48px] w-full cursor-pointer items-center gap-3 rounded-xl border border-line px-4 text-sm text-ink/80 transition-colors hover:border-expense/40 hover:text-expense"
+                className="flex min-h-12 w-full items-center gap-3 rounded-2xl bg-paper px-4 text-sm text-ink/80 transition-colors hover:text-expense"
               >
                 <LogOut className="h-4 w-4" aria-hidden />
                 {tr("Sign out")}

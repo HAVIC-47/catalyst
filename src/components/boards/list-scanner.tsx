@@ -269,7 +269,7 @@ function ScanFlow({ kind, onClose }: { kind: BoardKind; onClose: () => void }) {
                   <PriorityIcon priority={t.priority} />
                   <span className={cn("min-w-0 flex-1 truncate text-ink/85", done && "text-ink/45 line-through")}>{t.title}</span>
                   {t.amount !== null && <span className="font-mono text-xs tabular text-ink/60">{formatCurrency(t.amount)}</span>}
-                  {done && <span className="label text-[10px]">{kind === "shopping" ? tr("bought") : tr("done")}</span>}
+                  {done && <span className="label text-xs">{kind === "shopping" ? tr("bought") : tr("done")}</span>}
                 </li>
               );
             })}

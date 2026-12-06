@@ -208,7 +208,7 @@ function TicketForm({ ticket, onClose }: { ticket: Ticket; onClose: () => void }
                 <button
                   type="button"
                   onClick={() => setDueOn("")}
-                  className="shrink-0 cursor-pointer font-mono text-[11px] uppercase tracking-widest text-amber/80 hover:text-amber"
+                  className="shrink-0 cursor-pointer font-mono text-xs text-amber/80 hover:text-amber"
                 >
                   {tr("Clear")}
                 </button>

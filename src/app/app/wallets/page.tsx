@@ -3,15 +3,16 @@
 // Wallets — where the money sits (cash, bKash, Nagad, a bank account…), what's in
 // each, and transfers between them. A transfer never counts as spending or
 // income; a fee on one (a bKash cash-out, say) is logged as an expense.
+import { PageMark } from "@/components/layout/page-mark";
 import { useMemo, useState } from "react";
 import { parseISO } from "date-fns";
-import { Archive, ArchiveRestore, ArrowRight, Check, Pencil, Plus, Trash2, X } from "lucide-react";
+import { Archive, ArchiveRestore, ArrowRight, Check, Pencil, Plus, Trash2, X, Wallet as WalletIcon } from "lucide-react";
 import { useAppData } from "@/hooks/use-app-data";
 import { WALLET_KINDS, type Wallet, type WalletKind } from "@/types";
 import { cn, combineDateTime, currencySymbol, formatCurrency, nowTime, toDateKey, fmt } from "@/lib/utils";
 import { defaultWallet, walletBalances } from "@/lib/money";
 import { LIMITS } from "@/lib/limits";
-import { tr } from "@/lib/i18n";
+import { tr, trn } from "@/lib/i18n";
 
 const COLORS = ["#2E8159", "#E2136E", "#F26522", "#3D80BC", "#7A4E86", "#B59A3C", "#CB453B", "#4C5B82", "#2F6F6B", "#7A746A"];
 
@@ -33,12 +34,10 @@ export default function WalletsPage() {
   const total = live.reduce((s, w) => s + (balances.get(w.id) ?? 0), 0);
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mb-6">
-        <div className="label mb-2">{tr("Wallets · {n}", { n: live.length })}</div>
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-          {tr("Where it")}{" "}<span className="serif-italic text-amber/90">{tr("sits.")}</span>
-        </h1>
+        <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={WalletIcon} />{tr("Wallets")}</h1>
+        <p className="mt-1 text-sm text-ink/60">{trn(live.length, "{n} wallet", "{n} wallets")}</p>
         {walletsReady && live.length > 0 && <p className="mt-3 font-mono text-sm text-ink/45">{tr("{amount} across your wallets", { amount: formatCurrency(total) })}</p>}
       </div>
 
@@ -108,7 +107,7 @@ function WalletCard({ wallet: w, balance, isDefault }: { wallet: Wallet; balance
         <span className="label">{isDefault ? tr("{kind} · default", { kind }) : kind}</span>
       </div>
       <div className={cn("font-mono text-3xl font-semibold tabular", balance < 0 ? "text-expense" : "text-ink")}>{formatCurrency(balance)}</div>
-      <div className="font-mono text-[11px] text-ink/40">
+      <div className="font-mono text-xs text-ink/40">
         {tr("This month:")}{" "}<span className="text-income">{tr("in {amount}", { amount: formatCurrency(monthIn) })}</span> · <span className="text-expense">{tr("out {amount}", { amount: formatCurrency(monthOut) })}</span>
       </div>
       {error && (
@@ -389,7 +388,7 @@ function TransferForm() {
   return (
     <section className="card mb-6 p-5" aria-label={tr("Move money")}>
       <h2 className="mb-4 font-display text-2xl font-semibold text-ink">
-        {tr("Move")}{" "}<span className="serif-italic text-amber/90">{tr("money.")}</span>
+        {tr("Move")}{" "}<span className="font-normal text-ink/55">{tr("money.")}</span>
       </h2>
       <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
         <label className="block">
@@ -458,7 +457,7 @@ function TransferForm() {
         </p>
       )}
       <div className="mt-4 flex items-center justify-between gap-3">
-        <p className="text-[11px] text-ink/40">{tr("A fee is added to your ledger as an expense from the first wallet.")}</p>
+        <p className="text-xs text-ink/40">{tr("A fee is added to your ledger as an expense from the first wallet.")}</p>
         <button
           onClick={() => void move()}
           disabled={!valid || saving}
@@ -483,7 +482,7 @@ function TransferList() {
       <ul className="divide-y divide-line">
         {transfers.slice(0, 30).map((t) => (
           <li key={t.id} className="group flex items-center gap-3 px-5 py-3 text-sm">
-            <span className="w-20 shrink-0 font-mono text-[11px] text-ink/40">{fmt(parseISO(t.occurredOn), "MMM d")}</span>
+            <span className="w-20 shrink-0 font-mono text-xs text-ink/40">{fmt(parseISO(t.occurredOn), "MMM d")}</span>
             <span className="min-w-0 flex-1 truncate text-ink/80">
               {name(t.fromWallet)} <ArrowRight className="inline h-3.5 w-3.5 text-ink/30" aria-hidden /> {name(t.toWallet)}
               {t.note && <span className="text-ink/40"> · {t.note}</span>}

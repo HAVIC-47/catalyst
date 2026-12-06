@@ -38,7 +38,7 @@ export function TicketCard({
       <p className={cn("break-words text-sm leading-snug text-ink/90", done && "text-ink/50 line-through decoration-ink/30")}>
         {ticket.title}
       </p>
-      <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-ink/45">
+      <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-ink/45">
         <PriorityIcon priority={ticket.priority} />
         <span>#{ticket.number}</span>
         {ticket.dueOn && (

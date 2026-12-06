@@ -32,7 +32,7 @@ export function HabitsStrip({ className }: { className?: string }) {
         <Flame className={cn("h-5 w-5", streak.current ? "text-amber" : "text-ink/30")} aria-hidden />
         <span>
           <span className="block font-mono text-base font-semibold text-ink">{trn(streak.current, "{n}-day streak", "{n}-day streak")}</span>
-          <span className="block text-[11px] text-ink/45">
+          <span className="block text-xs text-ink/45">
             {streak.todayDone || streak.current === 0 ? tr("Best: {n} days", { n: streak.best }) : tr("Log something today to keep it.")}
           </span>
         </span>
@@ -43,7 +43,7 @@ export function HabitsStrip({ className }: { className?: string }) {
           <span className="block truncate text-sm text-ink/80">
             {first ? challengeTitle(first.c, tr, formatCurrency) : tr("No challenge going")}
           </span>
-          <span className="block text-[11px] text-ink/45">
+          <span className="block text-xs text-ink/45">
             {first
               ? going.length > 1
                 ? tr("{n} days left · {more} more going", { n: first.p.daysLeft, more: going.length - 1 })

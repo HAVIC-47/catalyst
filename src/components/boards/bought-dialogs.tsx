@@ -140,7 +140,7 @@ function PriceDialog() {
             <li key={t.id} className="flex items-center gap-3 px-5 py-3">
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm text-ink/85">{t.note || tr(t.categoryName)}</span>
-                <span className="block text-[11px] text-ink/45">
+                <span className="block text-xs text-ink/45">
                   {fmt(parseISO(t.occurredOn), "MMM d")} · {tr(t.categoryName)}
                 </span>
               </span>

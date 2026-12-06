@@ -1,8 +1,9 @@
 "use client";
 
+import { PageMark } from "@/components/layout/page-mark";
 import { useCallback, useMemo, useState } from "react";
 import { format, parseISO } from "date-fns";
-import { ArrowUpRight, ArrowDownLeft, Pencil, Trash2, MapPin, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowUpRight, ArrowDownLeft, Pencil, Trash2, MapPin, Search, SlidersHorizontal, X, Plus, Receipt } from "lucide-react";
 import { useAppData } from "@/hooks/use-app-data";
 import { useDebounce } from "@/hooks/use-debounce";
 import type { Kind, Transaction } from "@/types";
@@ -226,19 +227,18 @@ export default function TransactionsPage() {
   }, [filtered, dharByDay]);
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mb-6 flex items-end justify-between gap-4">
         <div>
-          <div className="label mb-2">{tr("Ledger · {n} total", { n: transactions.length + debts.length + debtPayments.length })}</div>
-          <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-            {tr("Trans")}<span className="serif-italic text-amber/90">{tr("actions.")}</span>
-          </h1>
+          <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={Receipt} />{tr("Transactions")}</h1>
+          <p className="mt-1 text-sm text-ink/60">{tr("{n} in total", { n: transactions.length + debts.length + debtPayments.length })}</p>
         </div>
         <button
           onClick={() => openEntry({ tab: "money" })}
-          className="entry-btn min-h-[42px] cursor-pointer rounded-xl px-4 text-sm font-semibold text-paper shadow-entry"
+          className="entry-btn inline-flex min-h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold shadow-entry"
         >
-          {tr("+ Add")}
+          <Plus className="h-4 w-4" aria-hidden strokeWidth={2.5} />
+          {tr("Add")}
         </button>
       </div>
 
@@ -285,7 +285,7 @@ export default function TransactionsPage() {
           <SlidersHorizontal className="h-4 w-4" aria-hidden />
           <span className="hidden sm:inline">{tr("Filters")}</span>
           {activeFilters > 0 && (
-            <span className="entry-btn rounded-full px-1.5 font-mono text-[10px] leading-4">{activeFilters}</span>
+            <span className="entry-btn rounded-full px-1.5 font-mono text-xs leading-4">{activeFilters}</span>
           )}
         </button>
       </div>
@@ -377,7 +377,7 @@ export default function TransactionsPage() {
             <div className="flex justify-end border-t border-line pt-3">
               <button
                 onClick={resetFilters}
-                className="cursor-pointer font-mono text-[11px] uppercase tracking-widest text-amber/80 transition-colors hover:text-amber"
+                className="cursor-pointer font-mono text-xs text-amber/80 transition-colors hover:text-amber"
               >
                 {tr("Reset filters")}
               </button>
@@ -396,7 +396,7 @@ export default function TransactionsPage() {
           <span className={cn(totals.net >= 0 ? "text-income" : "text-expense")}>{tr("Net {amount}", { amount: formatCurrency(totals.net, { sign: true }) })}</span>
           <button
             onClick={clearAll}
-            className="ml-auto cursor-pointer uppercase tracking-widest text-amber/80 transition-colors hover:text-amber"
+            className="ml-auto cursor-pointer text-amber/80 transition-colors hover:text-amber"
           >
             {tr("Clear")}
           </button>
@@ -405,7 +405,7 @@ export default function TransactionsPage() {
 
       {!loading && transactions.length === 0 && dhar.length === 0 && (
         <div className="card px-6 py-16 text-center text-sm text-ink/40">
-          {tr("No transactions yet. Hit")}{" "}<span className="text-ink/70">{tr("+ Add")}</span>{" "}{tr("or click a calendar day.")}
+          {tr("No transactions yet. Hit")}{" "}<span className="text-ink/70">{tr("Add")}</span>{" "}{tr("or click a calendar day.")}
         </div>
       )}
 
@@ -428,7 +428,7 @@ export default function TransactionsPage() {
           return (
             <div key={date} className="card overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line px-5 py-3">
-                <span className="font-mono text-xs uppercase tracking-widest text-ink/45">
+                <span className="font-mono text-xs text-ink/45">
                   {fmt(parseISO(date), "EEE · MMM d, yyyy")}
                 </span>
                 <div className="flex items-center gap-3 font-mono text-xs tabular">
@@ -456,7 +456,7 @@ export default function TransactionsPage() {
                         <div className="truncate text-sm text-ink/85">
                           {t.note || tr(t.categoryName)}
                         </div>
-                        <div className="flex items-center gap-1.5 text-[11px] text-ink/40">
+                        <div className="flex items-center gap-1.5 text-xs text-ink/40">
                           <span>{tr(t.categoryName)}</span>
                           {showWallets && t.kind !== "saving" && <span className="shrink-0">· {tr(walletOf(t)?.name ?? "")}</span>}
                           {t.place && (
@@ -471,7 +471,7 @@ export default function TransactionsPage() {
                         <button
                           type="button"
                           onClick={openPrices}
-                          className="shrink-0 cursor-pointer rounded-lg border border-amber/40 bg-amber/[0.08] px-2 py-1 font-mono text-[11px] uppercase tracking-widest text-amber transition-colors hover:bg-amber/15"
+                          className="shrink-0 cursor-pointer rounded-lg border border-amber/40 bg-amber/[0.08] px-2 py-1 font-mono text-xs text-amber transition-colors hover:bg-amber/15"
                         >
                           {tr("Add price")}
                         </button>

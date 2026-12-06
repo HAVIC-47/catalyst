@@ -1,8 +1,9 @@
 "use client";
 
+import { PageMark } from "@/components/layout/page-mark";
 import { useMemo, useState } from "react";
 import { isSameMonth } from "date-fns";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, PiggyBank } from "lucide-react";
 import { useAppData } from "@/hooks/use-app-data";
 import { currencySymbol, cn, formatCurrency, vivid } from "@/lib/utils";
 import { CategoryIcon } from "@/components/ui/category-icon";
@@ -42,12 +43,10 @@ export default function BudgetsPage() {
   const totalSpent = budgets.reduce((s, b) => s + (spentByCat.get(b.categoryName) ?? 0), 0);
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mb-6">
-        <div className="label mb-2">{tr("Budgets · this month")}</div>
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-          {tr("Spend")}{" "}<span className="serif-italic text-amber/90">{tr("limits.")}</span>
-        </h1>
+        <h1 className="flex items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><PageMark icon={PiggyBank} />{tr("Budgets")}</h1>
+        <p className="mt-1 text-sm text-ink/60">{tr("This month")}</p>
         {budgets.length > 0 && (
           <p className="mt-3 font-mono text-sm text-ink/45">{tr("{amount} of {amount2} used", { amount: formatCurrency(totalSpent), amount2: formatCurrency(totalBudget) })}</p>
         )}
@@ -150,7 +149,7 @@ export default function BudgetsPage() {
                   />
                 </span>
               </div>
-              {over && <p className="mt-1 font-mono text-[11px] text-expense">{tr("Over by {amount}", { amount: formatCurrency(spent - b.amount) })}</p>}
+              {over && <p className="mt-1 font-mono text-xs text-expense">{tr("Over by {amount}", { amount: formatCurrency(spent - b.amount) })}</p>}
             </div>
           );
         })}

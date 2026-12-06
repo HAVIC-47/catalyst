@@ -379,7 +379,7 @@ function ColumnView({
                 setRenaming(false);
                 if (v && v !== column.name) run(renameColumn(column.id, v));
               }}
-              className="font-mono text-[11px] uppercase tracking-[0.16em]"
+              className="font-mono text-xs"
             />
             <ColumnStats count={items.length} total={total} />
           </>
@@ -394,7 +394,7 @@ function ColumnView({
             title={tr("Drag to move this column")}
             className="-my-1 -ml-1 flex min-h-[38px] min-w-0 flex-1 cursor-grab touch-manipulation select-none items-center gap-2 rounded-md pl-1 [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:outline-offset-2 active:cursor-grabbing"
           >
-            <h3 className="min-w-0 truncate font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink/70">
+            <h3 className="min-w-0 truncate font-mono text-xs font-medium text-ink/70">
               {column.name}
             </h3>
             <ColumnStats count={items.length} total={total} />
@@ -482,8 +482,8 @@ function SortableTicket({
 function ColumnStats({ count, total }: { count: number; total: number }) {
   return (
     <>
-      <span className="shrink-0 rounded-full bg-ink/[0.06] px-1.5 font-mono text-[10px] leading-4 text-ink/55">{count}</span>
-      {total > 0 && <span className="shrink-0 font-mono text-[11px] tabular text-ink/55">{formatCurrency(total)}</span>}
+      <span className="shrink-0 rounded-full bg-ink/[0.06] px-1.5 font-mono text-xs leading-4 text-ink/55">{count}</span>
+      {total > 0 && <span className="shrink-0 font-mono text-xs tabular text-ink/55">{formatCurrency(total)}</span>}
     </>
   );
 }
@@ -499,7 +499,7 @@ function ColumnPreview({ column, items, kind }: { column: BoardColumn; items: Ti
       )}
     >
       <header className="flex min-h-[46px] items-center gap-2 py-1.5 pl-3 pr-3">
-        <h3 className="min-w-0 truncate font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink/70">
+        <h3 className="min-w-0 truncate font-mono text-xs font-medium text-ink/70">
           {column.name}
         </h3>
         <ColumnStats count={items.length} total={total} />
@@ -656,7 +656,7 @@ function AddColumn({ boardId }: { boardId: string }) {
           {error}
         </p>
       )}
-      <p className="mt-2 text-[11px] text-ink/40">{tr("Enter to add · Esc to cancel")}</p>
+      <p className="mt-2 text-xs text-ink/40">{tr("Enter to add · Esc to cancel")}</p>
     </div>
   );
 }

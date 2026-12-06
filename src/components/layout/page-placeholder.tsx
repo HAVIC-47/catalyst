@@ -15,11 +15,11 @@ export function PagePlaceholder({
   icon: LucideIcon;
 }) {
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-4 sm:px-6 lg:px-8 lg:pt-7">
       <div className="mb-6">
         <div className="label mb-2">{kicker}</div>
         <h1 className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-          {title} <span className="serif-italic text-amber/90">{accent}</span>
+          {title} <span className="font-normal text-ink/55">{accent}</span>
         </h1>
       </div>
       <div className="card flex flex-col items-center justify-center px-6 py-20 text-center">

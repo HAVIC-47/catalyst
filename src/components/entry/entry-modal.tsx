@@ -98,13 +98,10 @@ export function EntryModal() {
 
             {/* Header */}
             <div className="flex shrink-0 items-start justify-between border-b border-line p-5 pb-4 sm:p-6 sm:pb-5">
-              <div>
-                <div className="label">{fmt(parseISO(entryDate), "EEEE")}</div>
-                <h2 className="mt-1 font-display text-3xl font-semibold text-ink">
-                  {fmt(parseISO(entryDate), "MMM d")}{" "}
-                  <span className="text-ink/35">{fmt(parseISO(entryDate), "yyyy")}</span>
-                </h2>
-              </div>
+              <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
+                {fmt(parseISO(entryDate), "EEEE, MMM d")}
+                <span className="font-normal text-ink/50">, {fmt(parseISO(entryDate), "yyyy")}</span>
+              </h2>
               <button
                 onClick={closeEntry}
                 aria-label={tr("Close")}
@@ -383,7 +380,7 @@ export function CategoryTile({
       aria-pressed={active}
       className={cn(
         "flex cursor-pointer flex-col items-center gap-2 rounded-xl border p-3 transition-colors duration-200",
-        active ? "border-ink/30 bg-ink/[0.06]" : "border-line hover:bg-ink/[0.03]",
+        active ? "border-amber bg-amber/15 ring-1 ring-amber" : "border-line hover:bg-ink/[0.03]",
       )}
     >
       <CategoryIcon name={cat.name} icon={cat.icon} color={cat.color} />
@@ -620,7 +617,7 @@ function MoodForm({ dateKey }: { dateKey: string }) {
                 }
               >
                 <MoodIcon mood={m.value} muted={!on} className="h-7 w-7" strokeWidth={1.75} />
-                <span className="text-[10px] font-medium">{moodName(m)}</span>
+                <span className="text-xs font-medium">{moodName(m)}</span>
               </button>
             );
           })}
@@ -681,7 +678,7 @@ function MoodForm({ dateKey }: { dateKey: string }) {
               </span>
             ))}
           </div>
-          <p className="mt-1.5 text-[11px] text-ink/35">
+          <p className="mt-1.5 text-xs text-ink/35">
             {tr("Multiple moods per day are kept — the day shows their average.")}{" "}
             <Link href="/app/moods" onClick={closeEntry} className="text-amber underline-offset-2 hover:underline">
               {tr("Edit or delete them in Mood log →")}
@@ -774,7 +771,7 @@ function SavingForm({ dateKey }: { dateKey: string }) {
       <div className="rounded-2xl border border-line bg-ink/[0.02] p-5 text-center">
         <div className="label">{tr("Total savings")}</div>
         <div className="mt-1 font-mono text-3xl font-semibold tabular text-saving">{formatCurrency(total)}</div>
-        <div className="mt-2 font-mono text-[11px] text-ink/40">{tr("{amount} added · {amount2} broken", { amount: formatCurrency(added), amount2: formatCurrency(broken) })}</div>
+        <div className="mt-2 font-mono text-xs text-ink/40">{tr("{amount} added · {amount2} broken", { amount: formatCurrency(added), amount2: formatCurrency(broken) })}</div>
       </div>
 
       {/* Amount */}
@@ -808,7 +805,7 @@ function SavingForm({ dateKey }: { dateKey: string }) {
         />
       </div>
 
-      <p className="rounded-xl border border-line bg-ink/[0.02] px-3 py-2 text-[11px] text-ink/45">
+      <p className="rounded-xl border border-line bg-ink/[0.02] px-3 py-2 text-xs text-ink/45">
         {tr("Tip: pick the ")}
         <span className="text-saving">{tr("Break saving")}</span>
         {tr(" category on the Money tab to pull from this pool.")}

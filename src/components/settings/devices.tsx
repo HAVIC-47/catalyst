@@ -71,7 +71,7 @@ export function Devices() {
     <div className="mt-5 rounded-xl border border-line p-4">
       <div className="text-sm text-ink/75">
         {tr("Signed-in devices")}
-        <span className="block text-[11px] text-ink/45">
+        <span className="block text-xs text-ink/45">
           {tr("Everywhere your account is signed in. If you don't recognise one, remove it and change your password.")}
         </span>
       </div>
@@ -96,10 +96,10 @@ export function Devices() {
                   <span className="flex flex-wrap items-center gap-x-2 text-sm text-ink/85">
                     <span className="min-w-0 truncate">{deviceName(d)}</span>
                     {d.current && (
-                      <span className="shrink-0 rounded-full bg-amber/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber">{tr("This device")}</span>
+                      <span className="shrink-0 rounded-full bg-amber/10 px-2 py-0.5 font-mono text-xs text-amber">{tr("This device")}</span>
                     )}
                   </span>
-                  <span className="block text-[11px] text-ink/45">
+                  <span className="block text-xs text-ink/45">
                     {d.current ? tr("Active now") : tr("Last active {date}", { date: fmt(new Date(d.lastSeen), "MMM d, h:mm a") })}
                     {" · "}
                     {tr("Signed in {date}", { date: fmt(new Date(d.signedInAt), "MMM d, yyyy") })}

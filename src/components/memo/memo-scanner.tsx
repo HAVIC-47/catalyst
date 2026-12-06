@@ -580,7 +580,7 @@ function MemoFlow({ onClose }: { onClose: () => void }) {
                           disabled={e.saved}
                           onClick={() => patchEntry(e.key, { type: t })}
                           className={cn(
-                            "min-h-[28px] cursor-pointer rounded-md px-2 text-[11px] font-medium capitalize transition-colors",
+                            "min-h-[28px] cursor-pointer rounded-md px-2 text-xs font-medium capitalize transition-colors",
                             e.type === t
                               ? t === "income"
                                 ? "bg-income/15 text-income"
@@ -617,7 +617,7 @@ function MemoFlow({ onClose }: { onClose: () => void }) {
                       aria-label={tr("Date of {name}", { name: e.name })}
                       className="min-h-[32px] rounded-lg border border-line bg-card px-2 text-xs text-ink/80 outline-hidden focus:border-amber/50"
                     />
-                    {e.saved && <span className="label text-[10px]">{tr("added")}</span>}
+                    {e.saved && <span className="label text-xs">{tr("added")}</span>}
                   </div>
                 </li>
               );
@@ -954,5 +954,5 @@ function DetectedWallet({ id, chosen }: { id: string | null; chosen: string | nu
   const { wallets } = useAppData();
   const w = id && id === chosen ? wallets.find((x) => x.id === id) : null;
   if (!w) return null;
-  return <p className="mt-1.5 text-[11px] text-ink/50">{tr("Paid with {name} — picked from the image.", { name: tr(w.name) })}</p>;
+  return <p className="mt-1.5 text-xs text-ink/50">{tr("Paid with {name} — picked from the image.", { name: tr(w.name) })}</p>;
 }

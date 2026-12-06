@@ -160,3 +160,22 @@ export function dharMoves(debts: Debt[], payments: DebtPayment[]): DharMove[] {
   }
   return out;
 }
+
+/**
+ * Money in and out per day, the one source for every daily total (calendar,
+ * dashboard): incomes and expenses, plus dhar (money in counts as income, money
+ * out as expense). Moves into savings are neither.
+ */
+export function dayFlows(transactions: Transaction[], debts: Debt[], payments: DebtPayment[]): Map<string, { income: number; expense: number }> {
+  const map = new Map<string, { income: number; expense: number }>();
+  const get = (k: string) => map.get(k) ?? map.set(k, { income: 0, expense: 0 }).get(k)!;
+  for (const t of transactions) {
+    if (t.kind === "income") get(t.occurredOn).income += t.amount;
+    else if (t.kind === "expense") get(t.occurredOn).expense += t.amount;
+  }
+  for (const d of dharMoves(debts, payments)) {
+    if (d.amount > 0) get(d.date).income += d.amount;
+    else get(d.date).expense -= d.amount;
+  }
+  return map;
+}

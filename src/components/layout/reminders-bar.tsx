@@ -133,21 +133,28 @@ export function RemindersBar() {
   };
 
   return (
-    <div className="space-y-2 px-4 pt-3 sm:px-6 lg:px-8" role="region" aria-label={tr("Reminders")}>
+    <div className="mx-auto max-w-[90rem] space-y-2 px-4 pt-3 sm:px-6 lg:px-8 lg:pt-5" role="region" aria-label={tr("Reminders")}>
       {visible.slice(0, 3).map((i) => (
         <div
           key={i.key}
           className={
-            "flex items-center gap-3 rounded-xl border px-3 py-2 text-sm " +
-            (i.tone === "late" ? "border-expense/35 bg-expense/[0.06]" : i.tone === "due" ? "border-amber/35 bg-amber/[0.06]" : "border-line bg-ink/[0.02]")
+            "flex min-h-12 items-center gap-3 rounded-2xl bg-card py-1.5 pl-1.5 pr-2 text-sm shadow-card " +
+            (i.tone === "late" ? "ring-1 ring-expense/40" : "")
           }
         >
-          <i.icon className={i.tone === "late" ? "h-4 w-4 shrink-0 text-expense" : "h-4 w-4 shrink-0 text-amber"} aria-hidden />
-          <span className="min-w-0 flex-1 truncate text-ink/80">{i.text}</span>
+          <span
+            className={
+              "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl " +
+              (i.tone === "late" ? "bg-expense/12 text-expense" : i.tone === "due" ? "bg-amber/20 text-amber" : "bg-ink/[0.06] text-ink/70")
+            }
+          >
+            <i.icon className="h-4 w-4" aria-hidden />
+          </span>
+          <span className="line-clamp-2 min-w-0 flex-1 text-ink sm:line-clamp-1">{i.text}</span>
           {i.action?.href ? (
             <Link
               href={i.action.href}
-              className="shrink-0 rounded-lg px-2 py-1 font-mono text-[11px] uppercase tracking-widest text-amber transition-colors hover:bg-amber/10"
+              className="flex min-h-9 shrink-0 items-center rounded-xl bg-ink/[0.05] px-3 text-sm font-medium text-ink transition-colors hover:bg-ink/10"
             >
               {i.action.label}
             </Link>
@@ -158,7 +165,7 @@ export function RemindersBar() {
                 i.action!.run!();
                 if (!i.action!.stays) dismiss(i.key);
               }}
-              className="shrink-0 cursor-pointer rounded-lg px-2 py-1 font-mono text-[11px] uppercase tracking-widest text-amber transition-colors hover:bg-amber/10"
+              className="flex min-h-9 shrink-0 items-center rounded-xl bg-ink/[0.05] px-3 text-sm font-medium text-ink transition-colors hover:bg-ink/10"
             >
               {i.action.label}
             </button>
@@ -167,13 +174,13 @@ export function RemindersBar() {
             type="button"
             onClick={() => dismiss(i.key)}
             aria-label={tr("Dismiss for today")}
-            className="shrink-0 cursor-pointer rounded-lg p-1 text-ink/35 transition-colors hover:bg-ink/5 hover:text-ink"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-ink/55 transition-colors hover:bg-ink/5 hover:text-ink"
           >
             <X className="h-4 w-4" aria-hidden />
           </button>
         </div>
       ))}
-      {visible.length > 3 && <p className="px-1 font-mono text-[11px] text-ink/40">{tr("+{x} more reminders", { x: visible.length - 3 })}</p>}
+      {visible.length > 3 && <p className="px-1 text-xs text-ink/60">{tr("+{x} more reminders", { x: visible.length - 3 })}</p>}
     </div>
   );
 }
