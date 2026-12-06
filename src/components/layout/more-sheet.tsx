@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import { PopFrame } from "@/components/ui/pop-frame";
 import {
   PiggyBank,
   Target,
@@ -81,22 +82,11 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
   return createPortal(
     <AnimatePresence>
       {open && (
-        <motion.div
-          className="fixed inset-0 z-50 flex items-end lg:hidden"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
-        >
-          <div className="absolute inset-0 bg-ink/40 backdrop-blur-xs" onClick={onClose} aria-hidden />
-          <motion.div
+        <PopFrame onClose={onClose} variant="sheet" className="items-end lg:hidden">
+          <div
             role="dialog"
             aria-modal="true"
             aria-label={tr("More sections")}
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-card p-5 shadow-card"
             style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 1rem)" }}
           >
@@ -164,8 +154,8 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
                 {email && <span className="ml-auto truncate text-xs text-ink/40">{email}</span>}
               </button>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </PopFrame>
       )}
     </AnimatePresence>,
     document.body,

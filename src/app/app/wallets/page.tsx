@@ -14,7 +14,7 @@ import { defaultWallet, walletBalances } from "@/lib/money";
 import { LIMITS } from "@/lib/limits";
 import { tr, trn } from "@/lib/i18n";
 
-const COLORS = ["#2E8159", "#E2136E", "#F26522", "#3D80BC", "#7A4E86", "#B59A3C", "#CB453B", "#4C5B82", "#2F6F6B", "#7A746A"];
+const COLORS = ["#2E8159", "#E2136E", "#F26522", "#3D80BC", "#7A4E86", "#B0527E", "#CB453B", "#4C5B82", "#2F6F6B", "#7A746A"];
 
 const field =
   "min-h-[44px] w-full rounded-xl border border-line bg-ink/[0.02] px-3 text-sm text-ink outline-hidden focus:border-amber/50";

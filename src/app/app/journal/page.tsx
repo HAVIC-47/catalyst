@@ -12,7 +12,7 @@ import { LIMITS } from "@/lib/limits";
 import { AiInsights } from "@/components/ai/ai-insights";
 import { tr } from "@/lib/i18n";
 
-const ACT_COLORS = ["#3D80BC", "#2E8159", "#7A4E86", "#C06A33", "#CB453B", "#8E5B6E", "#B59A3C"];
+const ACT_COLORS = ["#3D80BC", "#2E8159", "#7A4E86", "#C06A33", "#CB453B", "#8E5B6E", "#B0527E"];
 
 export default function JournalPage() {
   const {

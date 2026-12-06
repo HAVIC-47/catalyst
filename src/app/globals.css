@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
-/* Catalyst, Prism: a cool neutral ground and near-black ink, a deep ink-indigo for
-   panels, one coral action colour (the logo's), and a different accent hue for each
-   area of the app (indigo, teal, magenta), over data colours that never change:
-   green in, red out, blue saved, moods from rose to green. */
+/* Catalyst, Prism Light: the light theme sits on a light sky blue ground under white
+   cards, near-black panels and the coral of the logo; each area of the app has its own
+   accent (Daily coral, Money teal, Plans magenta) that marks selections. The dark
+   theme is neutral charcoal, no blue, and keeps the same accents. No yellow anywhere.
+   Data colours never change: green in, red out, blue saved, moods rose, orange,
+   lavender, sky, green. */
 
 /* Class-based dark mode: the `dark` class on <html> (set before first paint). */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -90,38 +92,39 @@
 
 /* Palette as RGB channels so alpha modifiers work, flipped on .dark. */
 :root {
-  --c-paper: 244 245 249; /* #F4F5F9 cool ground */
-  --c-panel: 255 255 255; /* the desktop rail */
-  --c-slate: 21 24 59; /* #15183B deep ink-indigo: the balance panel and dark bands */
+  /* The ground and the rail: light sky blue. */
+  --c-paper: 224 241 252; /* #E0F1FC */
+  --c-panel: 224 241 252;
+  --c-slate: 31 31 31; /* #1F1F1F near-black: the balance panel and dark bands */
   --c-card: 255 255 255;
   --c-ink: 18 20 28; /* #12141C, 17:1 on white */
   --c-accent: 255 92 57; /* #FF5C39 coral: the primary button fill (the logo's colour) */
   --c-on-accent: 18 20 28; /* ink on coral, 6:1 */
-  /* The area accent: selections, rings, today, active nav. Blue-indigo by default;
+  /* The area accent: selections, rings, today, active nav. Daily's coral by default;
      [data-sec] below swaps it per area. -ink is the same hue as text, -2 as a fill. */
-  --c-accent-2: 91 84 245; /* #5B54F5 indigo, 5.2:1 on white */
-  --c-on-accent-2: 255 255 255; /* text on a solid area-accent fill (today badges) */
-  --c-accent-ink: 67 56 202; /* #4338CA, 7.7:1 */
-  --c-focus: 67 56 202;
-  --c-on-slate: 236 238 250;
+  --c-accent-2: 232 83 47; /* #E8532F coral, 3.7:1 on white */
+  --c-on-accent-2: 18 20 28; /* ink on a solid coral fill, 5:1 */
+  --c-accent-ink: 185 56 21; /* #B93815, 5.8:1 on white, 4.8:1 on the sky ground */
+  --c-focus: 185 56 21;
+  --c-on-slate: 242 242 242;
   /* Text on a mood chip (a mood colour mixed toward white): dark in both themes. */
   --c-on-sky: 18 20 28;
   --c-line: rgba(18, 20, 28, 0.09);
-  --c-income: 21 128 61; /* #15803D, 5:1 */
-  --c-expense: 220 38 38; /* #DC2626, 4.8:1 */
+  --c-income: 19 115 54; /* #137336, 6:1 on white, 5:1 on the tinted grounds */
+  --c-expense: 200 30 30; /* #C81E1E, 5.7:1 on white, 4.8:1 on the grounds */
   --c-saving: 37 99 235; /* #2563EB, 5.2:1 */
   --c-violet: 124 58 237; /* #7C3AED the mood line */
   --c-violet-text: 109 40 217;
-  /* Moods, awful to great: rose, orange, yellow, sky, green. These fill the day tiles;
+  /* Moods, awful to great: rose, orange, lavender, sky, green. These fill the day tiles;
      the -ink shades draw the faces and mood text (3:1+ on white). */
   --mood-1: 225 29 72;
   --mood-2: 249 115 22;
-  --mood-3: 250 204 21;
+  --mood-3: 139 92 246;
   --mood-4: 56 189 248;
   --mood-5: 34 197 94;
   --mood-1-ink: 190 18 60;
   --mood-2-ink: 194 65 12;
-  --mood-3-ink: 161 98 7;
+  --mood-3-ink: 109 40 217;
   --mood-4-ink: 3 105 161;
   --mood-5-ink: 21 128 61;
   /* Stored colours (categories, tags) get more chroma on white; see vivid() in lib/utils. */
@@ -145,21 +148,23 @@
   --bottomnav-h: calc(4.5rem + env(safe-area-inset-bottom));
 }
 
+/* Dark: neutral charcoal, no blue. Ground and rail #181818, cards #1F1F1F, the
+   balance panel #272727. */
 .dark {
-  --c-paper: 13 15 22; /* #0D0F16 */
-  --c-panel: 16 18 27; /* #10121B the rail */
-  --c-slate: 29 34 82; /* #1D2252 the balance panel, a step above the cards */
-  --c-card: 21 24 36; /* #151824 */
-  --c-ink: 237 238 245;
+  --c-paper: 24 24 24; /* #181818 */
+  --c-panel: 24 24 24;
+  --c-slate: 39 39 39; /* #272727 the balance panel, a step above the cards */
+  --c-card: 31 31 31; /* #1F1F1F */
+  --c-ink: 237 237 237;
   --c-accent: 255 107 71;
   --c-on-accent: 18 20 28;
-  --c-accent-2: 129 140 248; /* #818CF8 */
+  --c-accent-2: 255 122 87; /* #FF7A57 coral */
   --c-on-accent-2: 18 20 28;
-  --c-accent-ink: 165 180 252;
-  --c-focus: 165 180 252;
-  --c-on-slate: 236 238 250;
+  --c-accent-ink: 255 159 133; /* #FF9F85 */
+  --c-focus: 255 159 133;
+  --c-on-slate: 242 242 242;
   --c-on-sky: 18 20 28;
-  --c-line: rgba(237, 238, 245, 0.1);
+  --c-line: rgba(255, 255, 255, 0.09);
   --c-income: 74 222 128;
   --c-expense: 248 113 113;
   --c-saving: 96 165 250;
@@ -167,12 +172,12 @@
   --c-violet-text: 216 180 254;
   --mood-1: 251 113 133;
   --mood-2: 251 146 60;
-  --mood-3: 250 204 21;
+  --mood-3: 167 139 250;
   --mood-4: 56 189 248;
   --mood-5: 74 222 128;
   --mood-1-ink: 251 113 133;
   --mood-2-ink: 251 146 60;
-  --mood-3-ink: 250 204 21;
+  --mood-3-ink: 167 139 250;
   --mood-4-ink: 56 189 248;
   --mood-5-ink: 74 222 128;
   --vivid-l: 1;
@@ -182,60 +187,78 @@
   --tint-k: 1;
   --tint-mood-k: 1;
   --tint-text: 100%;
-  /* Subtle tints on the dark ground (stronger turns yellow and orange muddy); the
+  /* Subtle tints on the dark ground (stronger turns orange muddy); the
      bright faces carry the mood. */
   --sky-a: 0.2;
   --yr-mood: 0.45;
   --yr-floor: 0.42;
   --yr-span: 0.45;
-  --shadow-card: 0 0 0 1px rgb(237 238 245 / 0.07);
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.07);
   --shadow-entry: 0 0 0 1px rgb(255 255 255 / 0.1);
   color-scheme: dark;
 }
 
-/* Area accents: every part of the app has its own hue, set by data-sec on a wrapper
-   (the app shell sets it from the route; the sidebar sets it per group). Every
-   selection, ring, active tab, today badge and `amber` utility reads it, so one
-   page never turns everything the same colour. Daily is the default (indigo). */
+/* Areas: every part of the app has its own hue, set by data-sec (the app shell puts
+   it on <html> and on its wrapper from the route; the sidebar sets it per group). It
+   sets the accent that every selection, ring, active tab, today badge and `amber`
+   utility reads, so one page never turns everything the same colour. Each rule also
+   matches <html> itself (`.dark[data-sec]`), so popups follow. */
 [data-sec="daily"] {
-  --c-accent-2: 91 84 245; /* #5B54F5 indigo */
-  --c-accent-ink: 67 56 202;
-  --c-focus: 67 56 202;
+  --c-accent-2: 232 83 47; /* #E8532F coral */
+  --c-on-accent-2: 18 20 28;
+  --c-accent-ink: 185 56 21; /* #B93815 */
+  --c-focus: 185 56 21;
 }
 [data-sec="money"] {
   --c-accent-2: 13 148 136; /* #0D9488 teal, 3.7:1 */
-  --c-accent-ink: 15 118 110; /* #0F766E, 5.5:1 */
+  --c-on-accent-2: 255 255 255;
+  --c-accent-ink: 15 118 110; /* #0F766E, 5.5:1 on white */
   --c-focus: 15 118 110;
 }
 [data-sec="plans"] {
   --c-accent-2: 214 64 159; /* #D6409F magenta, 4.1:1 */
-  --c-accent-ink: 166 30 117; /* #A61E75, 6.9:1 */
-  --c-focus: 166 30 117;
+  --c-on-accent-2: 255 255 255;
+  --c-accent-ink: 157 23 108; /* #9D176C, 7.6:1 on white */
+  --c-focus: 157 23 108;
 }
 [data-sec="settings"] {
   --c-accent-2: 91 97 120; /* #5B6178 */
+  --c-on-accent-2: 255 255 255;
   --c-accent-ink: 55 59 78;
   --c-focus: 55 59 78;
 }
-.dark [data-sec="daily"] {
-  --c-accent-2: 129 140 248; /* #818CF8 */
-  --c-accent-ink: 165 180 252;
-  --c-focus: 165 180 252;
+:is(.dark[data-sec], .dark [data-sec]) {
+  --c-on-accent-2: 18 20 28;
 }
-.dark [data-sec="money"] {
+:is(.dark[data-sec="daily"], .dark [data-sec="daily"]) {
+  --c-accent-2: 255 122 87; /* #FF7A57 */
+  --c-accent-ink: 255 159 133;
+  --c-focus: 255 159 133;
+}
+:is(.dark[data-sec="money"], .dark [data-sec="money"]) {
   --c-accent-2: 45 212 191; /* #2DD4BF */
   --c-accent-ink: 94 234 212;
   --c-focus: 94 234 212;
 }
-.dark [data-sec="plans"] {
+:is(.dark[data-sec="plans"], .dark [data-sec="plans"]) {
   --c-accent-2: 244 114 182; /* #F472B6 */
   --c-accent-ink: 249 168 212;
   --c-focus: 249 168 212;
 }
-.dark [data-sec="settings"] {
-  --c-accent-2: 167 171 189;
-  --c-accent-ink: 203 206 219;
-  --c-focus: 203 206 219;
+:is(.dark[data-sec="settings"], .dark [data-sec="settings"]) {
+  --c-accent-2: 168 168 176;
+  --c-accent-ink: 208 208 214;
+  --c-focus: 208 208 214;
+}
+
+/* The band at the top of the entry window: the day's own colour. A day with a mood
+   takes its sky (.sky-tile, like its calendar tile); a day without one takes the
+   ground (light sky blue) in the light theme and a raised step in the dark. */
+.day-band {
+  background-color: rgb(var(--c-paper));
+}
+.dark .day-band {
+  background-color: rgb(var(--c-slate));
 }
 
 /* Pastel tiles (landing, sign-in): one hue each, always light with dark ink inside,
@@ -248,23 +271,21 @@
   --c-violet: 124 58 237;
   --mood-1: 225 29 72;
   --mood-2: 249 115 22;
-  --mood-3: 250 204 21;
+  --mood-3: 139 92 246;
   --mood-4: 56 189 248;
   --mood-5: 34 197 94;
   --mood-1-ink: 190 18 60;
   --mood-2-ink: 194 65 12;
-  --mood-3-ink: 161 98 7;
+  --mood-3-ink: 109 40 217;
   --mood-4-ink: 3 105 161;
   --mood-5-ink: 21 128 61;
   color: rgb(18 20 28);
 }
-.tile-indigo { background-color: #DDDCFF; }
 .tile-teal { background-color: #BDEFE7; }
 .tile-magenta { background-color: #FAD3E9; }
 .tile-coral { background-color: #FFD6CB; }
-.tile-yellow { background-color: #FCEB9D; }
-.tile-sky { background-color: #CDEBFF; }
-.tile-lime { background-color: #DDF5A6; }
+.tile-sky { background-color: #BCE0F8; }
+.tile-green { background-color: #CBEFD5; }
 
 html {
   -webkit-font-smoothing: antialiased;
@@ -377,7 +398,24 @@ body {
   :where(:root:not(.dark)) .text-ink\/65 { color: rgb(var(--c-ink) / 0.75); }
   :where(:root:not(.dark)) .text-ink\/70 { color: rgb(var(--c-ink) / 0.78); }
   :where(:root:not(.dark)) .placeholder\:text-ink\/30::placeholder { color: rgb(var(--c-ink) / 0.5); }
-  /* Gold as text reads its deep ink in both themes. */
+  /* The same lift on a light island in the dark theme (a mood tile, a pastel tile). */
+  .dark :is(.sky-tile, .tile) .text-ink\/40 { color: rgb(var(--c-ink) / 0.62); }
+  .dark :is(.sky-tile, .tile) .text-ink\/45 { color: rgb(var(--c-ink) / 0.65); }
+  .dark :is(.sky-tile, .tile) .text-ink\/50 { color: rgb(var(--c-ink) / 0.68); }
+  .dark :is(.sky-tile, .tile) .text-ink\/55 { color: rgb(var(--c-ink) / 0.7); }
+  .dark :is(.sky-tile, .tile) .text-ink\/60 { color: rgb(var(--c-ink) / 0.74); }
+  .dark :is(.sky-tile, .tile) .text-ink\/65 { color: rgb(var(--c-ink) / 0.76); }
+  .dark :is(.sky-tile, .tile) .text-ink\/70 { color: rgb(var(--c-ink) / 0.78); }
+  /* Dark: the charcoal ground and cards are lighter than a black, so the faint ink
+     steps rise to hold 4.5:1 on #1F1F1F and #272727. */
+  .dark .text-ink\/25 { color: rgb(var(--c-ink) / 0.45); }
+  .dark .text-ink\/30 { color: rgb(var(--c-ink) / 0.54); }
+  .dark .text-ink\/35 { color: rgb(var(--c-ink) / 0.55); }
+  .dark .text-ink\/40 { color: rgb(var(--c-ink) / 0.56); }
+  .dark .text-ink\/45 { color: rgb(var(--c-ink) / 0.58); }
+  .dark .text-ink\/50 { color: rgb(var(--c-ink) / 0.6); }
+  .dark .placeholder\:text-ink\/30::placeholder { color: rgb(var(--c-ink) / 0.5); }
+  /* The area accent as text reads its deep ink in both themes. */
   .text-amber { color: rgb(var(--c-accent-ink)); }
   .text-amber\/90 { color: rgb(var(--c-accent-ink) / 0.95); }
   .text-amber\/80 { color: rgb(var(--c-accent-ink) / 0.92); }
@@ -385,6 +423,17 @@ body {
   @media (hover: hover) {
     .hover\:text-amber:hover { color: rgb(var(--c-accent-ink)); }
     .hover\:text-amber\/80:hover { color: rgb(var(--c-accent-ink) / 0.92); }
+  }
+  /* Dark Daily: coral at a low alpha on charcoal reads as rust, so its quiet tints
+     become a neutral lift; the ring, the icon and the text still carry the coral. */
+  :is(.dark[data-sec="daily"], .dark [data-sec="daily"]) .bg-amber\/\[0\.04\] { background-color: rgb(255 255 255 / 0.04); }
+  :is(.dark[data-sec="daily"], .dark [data-sec="daily"]) .bg-amber\/\[0\.08\] { background-color: rgb(255 255 255 / 0.06); }
+  :is(.dark[data-sec="daily"], .dark [data-sec="daily"]) :is(.bg-amber\/10, .bg-amber\/\[0\.1\]) { background-color: rgb(255 255 255 / 0.07); }
+  :is(.dark[data-sec="daily"], .dark [data-sec="daily"]) .bg-amber\/15 { background-color: rgb(255 255 255 / 0.08); }
+  :is(.dark[data-sec="daily"], .dark [data-sec="daily"]) .bg-amber\/20 { background-color: rgb(255 255 255 / 0.1); }
+  :is(.dark[data-sec="daily"], .dark [data-sec="daily"]) .bg-amber\/25 { background-color: rgb(255 255 255 / 0.12); }
+  @media (hover: hover) {
+    :is(.dark[data-sec="daily"], .dark [data-sec="daily"]) :is(.hover\:bg-amber\/10, .hover\:bg-amber\/15):hover { background-color: rgb(255 255 255 / 0.07); }
   }
   /* Figures: Anek Bangla at tabular widths, so changing values never shift. */
   .font-mono {
@@ -497,7 +546,7 @@ dialog {
   }
 }
 
-/* Fields: a visible gold focus edge with a soft halo (the project's inputs carry
+/* Fields: a visible area-accent focus edge with a soft halo (the project's inputs carry
    focus:border-amber/50 and outline-hidden), and 16px text on phones so iOS
    Safari never zooms the page when a field takes focus. */
 @layer utilities {
@@ -515,22 +564,24 @@ dialog {
   }
 }
 
-/* A day tile coloured by its mood. Light: the mood colour over the ground. Dark: a
-   tinted mood over a dark ground turns muddy (yellow becomes olive), so the
-   tile becomes a light pastel island instead, with the light theme's ink inside. */
+/* A day tile coloured by its mood. Light: the mood colour mixed toward white, a
+   solid pastel strong enough that a sky-blue "Good" day still stands off the sky
+   ground. Dark: a tinted
+   mood over a dark ground turns muddy (orange becomes brown), so the tile becomes a
+   light pastel island instead, with the light theme's ink inside. */
 .sky-tile {
-  background-color: rgb(var(--tile-mood) / var(--sky-a));
-  --c-income: 14 100 45; /* income text holds 4.5:1 on a mood tint */
+  background-color: color-mix(in oklab, rgb(var(--tile-mood)) 46%, white);
+  --c-income: 11 90 40; /* income text holds 4.5:1 on every mood tint, lavender included */
 }
 .dark .sky-tile {
-  background-color: color-mix(in oklab, rgb(var(--tile-mood)) 52%, rgb(240 241 248));
+  background-color: color-mix(in oklab, rgb(var(--tile-mood)) 52%, rgb(244 244 242));
   --c-ink: 18 20 28;
-  --c-income: 14 100 45;
+  --c-income: 11 90 40; /* 4.5:1+ on every mood island, lavender included */
   --c-expense: 185 28 28;
   color: rgb(18 20 28);
   --mood-1-ink: 190 18 60;
   --mood-2-ink: 194 65 12;
-  --mood-3-ink: 161 98 7;
+  --mood-3-ink: 109 40 217;
   --mood-4-ink: 3 105 161;
   --mood-5-ink: 21 128 61;
 }

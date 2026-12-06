@@ -22,7 +22,7 @@ import { tr } from "@/lib/i18n";
 import { Devices } from "@/components/settings/devices";
 
 const SWATCHES = [
-  "#C06A33", "#2E8159", "#3D80BC", "#7A4E86", "#B59A3C", "#CB453B",
+  "#C06A33", "#2E8159", "#3D80BC", "#7A4E86", "#B0527E", "#CB453B",
   "#4C5B82", "#8E5B6E", "#A6694A", "#2F6F6B", "#7A746A",
 ];
 

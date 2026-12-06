@@ -59,6 +59,24 @@ export function vivid(color: string): string {
   return /^#[0-9a-f]{6}$/i.test(color) ? `oklch(from ${color} calc(l * var(--vivid-l, 1)) calc(c * var(--vivid-c, 1)) h)` : color;
 }
 
+/**
+ * The app shows no yellow. A stored colour in the yellow band (the old mustard
+ * swatch, or any yellow picked before) is shown as berry instead; greys, oranges and
+ * greens keep theirs. Applied where rows are read, so the whole app sees one colour.
+ */
+export const NO_YELLOW = "#B0527E";
+export function noYellow(color: string): string {
+  const m = /^#([0-9a-f]{6})$/i.exec(color);
+  if (!m) return color;
+  const n = parseInt(m[1], 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  if (max - min < 40 || max !== r && max !== g) return color; // greys and blue-led colours
+  const d = max - min;
+  const h = max === r ? 60 * (((g - b) / d + 6) % 6) : 60 * ((b - r) / d + 2);
+  return h >= 38 && h <= 72 ? NO_YELLOW : color;
+}
+
 /** Any color (hex, rgb(var(--x)), vivid()) at an alpha — for washes and borders. */
 export function withAlpha(color: string, alpha: number): string {
   return `color-mix(in srgb, ${color} ${Math.round(alpha * 100)}%, transparent)`;

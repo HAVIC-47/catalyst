@@ -5,7 +5,8 @@
 // Deleting a line lives on the line itself (useDharDelete).
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import { PopFrame } from "@/components/ui/pop-frame";
 import { parseISO } from "date-fns";
 import { X } from "lucide-react";
 import { useAppData } from "@/hooks/use-app-data";
@@ -62,22 +63,11 @@ export function DharEditor({ move, onClose }: { move: DharMove | null; onClose: 
   return createPortal(
     <AnimatePresence>
       {move && (
-        <motion.div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:pt-[8vh]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
-        >
-          <div className="absolute inset-0 bg-ink/40 backdrop-blur-xs" onClick={onClose} aria-hidden />
-          <motion.div
+        <PopFrame onClose={onClose}>
+          <div
             role="dialog"
             aria-modal="true"
             aria-label={tr("Edit dhar")}
-            initial={{ opacity: 0, y: -10, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.99 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="card relative my-auto w-full max-w-xl overflow-hidden"
           >
             <div className="flex items-start justify-between border-b border-line p-6 pb-5">
@@ -96,8 +86,8 @@ export function DharEditor({ move, onClose }: { move: DharMove | null; onClose: 
             <div className="max-h-[70vh] overflow-y-auto p-6">
               <EditBody key={move.id} move={move} onClose={onClose} />
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </PopFrame>
       )}
     </AnimatePresence>,
     document.body,

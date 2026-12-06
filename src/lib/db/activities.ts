@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/client";
+import { noYellow } from "@/lib/utils";
 import type { Activity, ActivityLog, NewActivity } from "@/types";
 
 interface ARow {
@@ -7,7 +8,7 @@ interface ARow {
   color: string;
   sort: number;
 }
-const toActivity = (r: ARow): Activity => ({ id: r.id, name: r.name, color: r.color, sort: r.sort });
+const toActivity = (r: ARow): Activity => ({ id: r.id, name: r.name, color: noYellow(r.color), sort: r.sort });
 
 interface LRow {
   id: string;

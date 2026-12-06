@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/client";
+import { noYellow } from "@/lib/utils";
 import {
   DEFAULT_EXPENSE_CATEGORIES,
   DEFAULT_INCOME_CATEGORIES,
@@ -18,7 +19,7 @@ const toCategory = (r: Row): Category => ({
   id: r.id,
   name: r.name,
   kind: r.kind,
-  color: r.color,
+  color: noYellow(r.color),
   sort: r.sort,
   icon: r.icon ?? null,
 });

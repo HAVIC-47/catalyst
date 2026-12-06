@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ChangeEvent } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import { PopFrame } from "@/components/ui/pop-frame";
 import { parseISO } from "date-fns";
 import { X, ArrowUpRight, ArrowDownLeft, MapPin, Camera, ImageUp, Plus, Check } from "lucide-react";
 import { useAppData, type EntryTab } from "@/hooks/use-app-data";
-import { MOOD_PRESETS, MOOD_TAGS, type Category, type Kind, moodName } from "@/types";
+import { MOOD_PRESETS, MOOD_TAGS, type Category, type Kind, moodName, moodPreset } from "@/types";
 import { currencySymbol, cn, combineDateTime, formatCurrency, nowTime, tintText, fmt, vivid, withAlpha } from "@/lib/utils";
 import { CategoryIcon } from "@/components/ui/category-icon";
 import { MoodIcon } from "@/components/ui/mood-icon";
@@ -48,8 +49,14 @@ function useIsPhone() {
 }
 
 export function EntryModal() {
-  const { entryOpen, entryTab, entryDate, closeEntry, setEntryTab } = useAppData();
+  const { entryOpen, entryTab, entryDate, closeEntry, setEntryTab, moods } = useAppData();
   const [mounted, setMounted] = useState(false);
+  // The day's mood, worked out the way its calendar tile is (the rounded average), so
+  // the window's band wears the same colour as the tile that was clicked.
+  const dayMood = useMemo(() => {
+    const day = moods.filter((m) => m.loggedOn === entryDate);
+    return day.length ? moodPreset(Math.round(day.reduce((sum, m) => sum + m.mood, 0) / day.length)) : null;
+  }, [moods, entryDate]);
   const isPhone = useIsPhone();
   useEffect(() => setMounted(true), []);
 
@@ -65,24 +72,17 @@ export function EntryModal() {
   return createPortal(
     <AnimatePresence>
       {entryOpen && (
-        <motion.div
+        <PopFrame
           // Phone: a sheet that rises from the bottom edge, like the More menu and the app.
-          // From `sm` up: a centred window.
-          className="fixed inset-0 z-50 flex items-end justify-center sm:items-start sm:overflow-y-auto sm:p-4 sm:pt-[8vh]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
+          // From `sm` up: a window that opens out of the button that was pressed.
+          onClose={closeEntry}
+          variant={isPhone ? "sheet" : "window"}
+          className="items-end sm:items-start sm:p-4 sm:pt-[8vh]"
         >
-          <div className="absolute inset-0 bg-ink/40 backdrop-blur-xs" onClick={closeEntry} aria-hidden />
-          <motion.div
+          <div
             role="dialog"
             aria-modal="true"
             aria-label={tr("New entry")}
-            initial={isPhone ? { y: "100%" } : { opacity: 0, y: -10, scale: 0.99 }}
-            animate={isPhone ? { y: 0 } : { opacity: 1, y: 0, scale: 1 }}
-            exit={isPhone ? { y: "100%" } : { opacity: 0, y: -8, scale: 0.99 }}
-            transition={isPhone ? { duration: 0.26, ease: [0.22, 1, 0.36, 1] } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             // The Money tab gets a wide two-column window on a computer (Category on the right);
             // the other tabs stay narrow. max-width eases between the two when the tab changes.
             className={cn(
@@ -91,24 +91,34 @@ export function EntryModal() {
               entryTab === "money" && "lg:max-w-4xl",
             )}
           >
-            {/* Sheet handle (phone only) */}
-            <div className="flex shrink-0 justify-center pt-2.5 sm:hidden" aria-hidden>
-              <span className="h-1 w-10 rounded-full bg-ink/20" />
-            </div>
+            {/* The band: the sheet handle and the date, in the day's own colour (its mood's
+                sky, like its calendar tile, or the area's light when it has no mood). */}
+            <div
+              className={cn("shrink-0 border-b border-line", dayMood ? "sky-tile" : "day-band")}
+              style={dayMood ? ({ "--tile-mood": dayMood.rgb } as CSSProperties) : undefined}
+            >
+              {/* Sheet handle (phone only) */}
+              <div className="flex justify-center pt-2.5 sm:hidden" aria-hidden>
+                <span className="h-1 w-10 rounded-full bg-ink/20" />
+              </div>
 
-            {/* Header */}
-            <div className="flex shrink-0 items-start justify-between border-b border-line p-5 pb-4 sm:p-6 sm:pb-5">
-              <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
-                {fmt(parseISO(entryDate), "EEEE, MMM d")}
-                <span className="font-normal text-ink/50">, {fmt(parseISO(entryDate), "yyyy")}</span>
-              </h2>
-              <button
-                onClick={closeEntry}
-                aria-label={tr("Close")}
-                className="cursor-pointer rounded-lg p-1 text-ink/40 transition-colors hover:bg-ink/5 hover:text-ink"
-              >
-                <X className="h-5 w-5" aria-hidden />
-              </button>
+              <div className="flex items-start justify-between gap-3 p-5 pb-4 sm:p-6 sm:pb-5">
+                <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
+                  {fmt(parseISO(entryDate), "EEEE, MMM d")}
+                  <span className="font-normal text-ink/50">, {fmt(parseISO(entryDate), "yyyy")}</span>
+                  {dayMood && <span className="sr-only">, {moodName(dayMood)}</span>}
+                </h2>
+                <div className="flex shrink-0 items-center gap-2">
+                  {dayMood && <MoodIcon mood={dayMood.value} className="h-6 w-6 text-ink/75" strokeWidth={2} aria-hidden />}
+                  <button
+                    onClick={closeEntry}
+                    aria-label={tr("Close")}
+                    className="cursor-pointer rounded-lg p-1 text-ink/40 transition-colors hover:bg-ink/5 hover:text-ink"
+                  >
+                    <X className="h-5 w-5" aria-hidden />
+                  </button>
+                </div>
+              </div>
             </div>
 
             {/* Tabs */}
@@ -142,8 +152,8 @@ export function EntryModal() {
               {entryTab === "dhar" && <DebtForm key={entryDate} date={entryDate} onDone={closeEntry} />}
               {entryTab === "day" && <DayList dateKey={entryDate} />}
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </PopFrame>
       )}
     </AnimatePresence>,
     document.body,
@@ -428,7 +438,7 @@ function MemoShortcut({ dateKey }: { dateKey: string }) {
 }
 
 // Colors a category made from the entry window can take (the first Settings swatches).
-const NEW_CATEGORY_COLORS = ["#C06A33", "#2E8159", "#3D80BC", "#7A4E86", "#B59A3C", "#CB453B"];
+const NEW_CATEGORY_COLORS = ["#C06A33", "#2E8159", "#3D80BC", "#7A4E86", "#B0527E", "#CB453B"];
 
 /* The last tile of a category grid: make a new category without leaving the entry. */
 export function AddCategoryTile({ kind, onAdded }: { kind: "expense" | "income"; onAdded: (id: string) => void }) {

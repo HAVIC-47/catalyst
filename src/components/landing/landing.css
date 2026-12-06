@@ -1,6 +1,6 @@
-/* Hallmark · v2.0.0 · world: Prism, custom (tokens in src/app/globals.css) · genre: modern-minimal · job: sign up · signature: a mood control you can try in the hero */
+/* Hallmark · v2.0.0 · world: Prism, custom (tokens in src/app/globals.css) · genre: modern-minimal · job: sign up · signature: a face you can change in the hero */
 /* Hallmark · waive 26b · the landing has no control that can be disabled · every link and button is always live */
-/* critique: one idea per screen; the hero's product is a live bento in different hues, not one colour; sample figures are labelled; one scroll reveal (the tagline), one load entrance (the hero) */
+/* critique: one idea per screen; the hero is type, one action and a phone with one face to change, with no sample figures, charts or calendar; one scroll reveal (the tagline), one load entrance (the hero) */
 
 /* The landing's own rules are few: the page reads the app's tokens and type. */
 
@@ -44,6 +44,68 @@ button:focus-visible {
   }
 }
 
+/* The headline reveals line by line: each line slides up out of its own mask. The mask
+   has a little padding either side so tall and hanging letters are not clipped. */
+.lp-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.05em 0 0.14em;
+  margin: -0.05em 0 -0.14em;
+}
+.lp-line > span {
+  display: block;
+  animation: lp-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes lp-line {
+  from {
+    transform: translateY(108%);
+  }
+}
+
+/* The phone's mood: a wash behind it follows the face (the mood mixed into the page
+   ground), and the faces lift, press and ring when chosen. */
+.lp-halo {
+  --halo-k: 55%;
+  transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:is(.dark) .lp-halo {
+  --halo-k: 34%;
+}
+.lp-screen {
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lp-mood {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 0 1px rgb(var(--c-ink) / 0.14);
+}
+@media (hover: hover) {
+  .lp-mood:hover {
+    transform: translateY(-3px) scale(1.06);
+  }
+}
+.lp-mood:active {
+  transform: scale(0.94);
+}
+.lp-mood[aria-pressed="true"] {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 3px rgb(var(--c-on-sky));
+}
+
+/* The feature chips pop in once, after the phone. backwards, so hover still works. */
+.lp-pop {
+  animation: lp-pop 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes lp-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
+  }
+}
+
 .lp-tagline [data-w] {
   color: rgb(var(--c-ink) / 0.28);
   transition: color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -53,8 +115,15 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-rise {
+  .lp-rise,
+  .lp-line > span,
+  .lp-pop {
     animation: none;
+  }
+  .lp-halo,
+  .lp-screen,
+  .lp-mood {
+    transition: none;
   }
   .lp-lift {
     transition: none;

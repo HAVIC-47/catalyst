@@ -12,7 +12,7 @@ import { vivid } from "@/lib/utils";
 const TAG_COLORS = [
   "#3D80BC", "#7A4E86", "#C06A33", "#2E8159", "#CB453B",
   "#3D80BC", "#A6694A", "#7A4E86", "#6E8C46", "#8E5B6E",
-  "#B59A3C", "#2F6F6B",
+  "#B0527E", "#2F6F6B",
 ];
 
 export function MoodTagBars({ moods, range, offset }: { moods: MoodLog[]; range: Range; offset: number }) {

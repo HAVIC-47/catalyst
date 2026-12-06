@@ -35,14 +35,14 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0D0F16",
+  themeColor: "#181818",
 };
 
 // Dark ships by default in the server-rendered HTML (class="dark"); this runs
 // before paint and only removes it when the user explicitly chose light. It also
 // points the browser-chrome color (theme-color meta) at the active theme; the
 // colors match THEME_COLOR in theme-toggle.tsx.
-const themeInit = `(function(){try{var light=localStorage.getItem('theme')==='light';if(light){document.documentElement.classList.remove('dark')}var set=function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',light?'#F4F5F9':'#0D0F16')};set();document.addEventListener('DOMContentLoaded',set)}catch(e){}})();`;
+const themeInit = `(function(){try{var light=localStorage.getItem('theme')==='light';if(light){document.documentElement.classList.remove('dark')}var set=function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',light?'#EEE8F8':'#181818')};set();document.addEventListener('DOMContentLoaded',set)}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -6,7 +6,7 @@ import { tr } from "@/lib/i18n";
 
 const PRIORITY: Record<TicketPriority, { icon: typeof ChevronsUp; color: string; label: string }> = {
   high: { icon: ChevronsUp, color: "rgb(var(--c-expense))", label: "High priority" },
-  medium: { icon: Equal, color: "#B59A3C", label: "Medium priority" },
+  medium: { icon: Equal, color: "#C06A33", label: "Medium priority" },
   low: { icon: ChevronsDown, color: "rgb(var(--c-saving))", label: "Low priority" },
 };
 

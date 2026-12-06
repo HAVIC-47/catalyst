@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/client";
+import { noYellow } from "@/lib/utils";
 import { DEFAULT_WALLETS, type NewTransfer, type NewWallet, type Transfer, type Wallet, type WalletKind } from "@/types";
 
 const num = (v: number | string) => (typeof v === "string" ? parseFloat(v) : v);
@@ -16,7 +17,7 @@ const toWallet = (r: WalletRow): Wallet => ({
   id: r.id,
   name: r.name,
   kind: r.kind,
-  color: r.color,
+  color: noYellow(r.color),
   openingBalance: num(r.opening_balance),
   sort: r.sort,
   archived: r.archived,

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Camera, Check } from "lucide-react";
 import "@/components/landing/landing.css";
 import { LandingNav } from "@/components/landing/landing-nav";
-import { HeroBento } from "@/components/landing/hero-bento";
+import { HeroPhone } from "@/components/landing/hero-phone";
 import { SampleTrend } from "@/components/landing/sample-month";
 import { TaglineReveal } from "@/components/landing/tagline-reveal";
 import { MoodIcon } from "@/components/ui/mood-icon";
@@ -17,19 +17,22 @@ export default function LandingPage() {
     <div className="min-h-dvh">
       <LandingNav />
       <main>
-        {/* Hero: the promise on the left, the product to try on the right. */}
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-12 sm:px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:pb-28 lg:pt-20">
+        {/* Hero: the promise and one action on the left, the app's one daily moment on a
+            phone on the right. No sample figures, no charts, no calendar. */}
+        <section className="mx-auto grid min-h-[calc(100dvh-5rem)] max-w-7xl items-center gap-12 px-4 pb-20 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:pb-24 lg:pt-6 xl:px-10">
           <div>
-            <h1
-              className="lp-head lp-rise font-display text-[clamp(3.25rem,7.4vw,5.75rem)] font-semibold leading-[0.96] tracking-[-0.02em] text-ink [font-stretch:90%]"
-              style={rise(0)}
-            >
-              Your money has moods.
+            <h1 className="lp-head font-display text-[clamp(3.75rem,8.6vw,8.5rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-ink [font-stretch:88%]">
+              <span className="lp-line">
+                <span style={rise(0)}>Your money</span>
+              </span>{" "}
+              <span className="lp-line">
+                <span style={rise(110)}>has moods.</span>
+              </span>
             </h1>
-            <p className="lp-rise mt-6 max-w-sm text-xl text-ink/70" style={rise(80)}>
+            <p className="lp-rise mt-8 max-w-md text-xl text-ink/70 sm:text-2xl" style={rise(260)}>
               Log every taka with the mood behind it.
             </p>
-            <div className="lp-rise mt-9 flex flex-wrap items-center gap-3" style={rise(160)}>
+            <div className="lp-rise mt-9 flex flex-wrap items-center gap-3" style={rise(340)}>
               <Link href="/signup?from=landing" className="entry-btn inline-flex min-h-13 items-center gap-2 rounded-full px-7 text-base font-semibold">
                 Start free
                 <ArrowRight className="h-4 w-4" aria-hidden />
@@ -41,8 +44,18 @@ export default function LandingPage() {
                 Log in
               </Link>
             </div>
+            <ul className="lp-rise mt-10 flex flex-wrap gap-x-6 gap-y-2 text-base text-ink/70" style={rise(420)}>
+              <li className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-income" aria-hidden strokeWidth={2.5} />
+                English and বাংলা
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-income" aria-hidden strokeWidth={2.5} />
+                Web and Android
+              </li>
+            </ul>
           </div>
-          <HeroBento />
+          <HeroPhone />
         </section>
 
         {/* How it works: a real sequence, three hues. */}
@@ -62,7 +75,7 @@ export default function LandingPage() {
                 <span className="font-display text-2xl font-semibold">৳460</span>
               </div>
             </li>
-            <li className="tile tile-yellow lp-lift flex min-h-64 flex-col justify-between rounded-3xl p-6">
+            <li className="tile tile-magenta lp-lift flex min-h-64 flex-col justify-between rounded-3xl p-6">
               <div>
                 <div className="font-display text-sm font-semibold opacity-70">2</div>
                 <h3 className="mt-1 font-display text-2xl font-semibold tracking-[-0.015em]">Tap how it felt</h3>
@@ -80,7 +93,7 @@ export default function LandingPage() {
                 ))}
               </div>
             </li>
-            <li className="tile tile-indigo lp-lift flex min-h-64 flex-col justify-between rounded-3xl p-6">
+            <li className="tile tile-teal lp-lift flex min-h-64 flex-col justify-between rounded-3xl p-6">
               <div>
                 <div className="font-display text-sm font-semibold opacity-70">3</div>
                 <h3 className="mt-1 font-display text-2xl font-semibold tracking-[-0.015em]">See the pattern</h3>
@@ -133,7 +146,7 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="tile tile-yellow lp-lift flex flex-col justify-between rounded-3xl p-6 lg:col-span-2">
+            <div className="tile tile-coral lp-lift flex flex-col justify-between rounded-3xl p-6 lg:col-span-2">
               <div>
                 <h3 className="font-display text-2xl font-semibold tracking-[-0.015em]">Scan a memo</h3>
                 <p className="mt-1 text-base opacity-80">Photograph a receipt or your notes. Check, then save.</p>
@@ -173,7 +186,7 @@ export default function LandingPage() {
               <div className="mt-6 font-display text-5xl font-semibold leading-none">৳ বাংলা</div>
             </div>
 
-            <div className="tile tile-lime lp-lift flex flex-col justify-between rounded-3xl p-6 lg:col-span-2">
+            <div className="tile tile-green lp-lift flex flex-col justify-between rounded-3xl p-6 lg:col-span-2">
               <div>
                 <h3 className="font-display text-2xl font-semibold tracking-[-0.015em]">Web and Android</h3>
                 <p className="mt-1 text-base opacity-80">One account on both, so an entry on your phone is here too.</p>

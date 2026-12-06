@@ -6,7 +6,8 @@
 // so they all follow the saved values straight away.
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import { PopFrame } from "@/components/ui/pop-frame";
 import { parseISO } from "date-fns";
 import { ArrowDownLeft, ArrowUpRight, LoaderCircle, MapPin, PiggyBank, Trash2, X } from "lucide-react";
 import { useAppData } from "@/hooks/use-app-data";
@@ -34,22 +35,11 @@ export function TransactionEditor({ tx, onClose }: { tx: Transaction | null; onC
   return createPortal(
     <AnimatePresence>
       {tx && (
-        <motion.div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:pt-[8vh]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
-        >
-          <div className="absolute inset-0 bg-ink/40 backdrop-blur-xs" onClick={onClose} aria-hidden />
-          <motion.div
+        <PopFrame onClose={onClose}>
+          <div
             role="dialog"
             aria-modal="true"
             aria-label={tr("Edit transaction")}
-            initial={{ opacity: 0, y: -10, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.99 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="card relative my-auto w-full max-w-xl overflow-hidden"
           >
             <div className="flex items-start justify-between border-b border-line p-6 pb-5">
@@ -66,8 +56,8 @@ export function TransactionEditor({ tx, onClose }: { tx: Transaction | null; onC
               </button>
             </div>
             <EditForm key={tx.id} tx={tx} onClose={onClose} />
-          </motion.div>
-        </motion.div>
+          </div>
+        </PopFrame>
       )}
     </AnimatePresence>,
     document.body,

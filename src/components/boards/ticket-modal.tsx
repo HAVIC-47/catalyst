@@ -5,7 +5,8 @@
 // column, just like dragging it there.
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import { PopFrame } from "@/components/ui/pop-frame";
 import { LoaderCircle, Trash2, X } from "lucide-react";
 import { useAppData } from "@/hooks/use-app-data";
 import { TICKET_PRIORITIES, type Ticket } from "@/types";
@@ -34,27 +35,16 @@ export function TicketModal({ ticketId, onClose }: { ticketId: string | null; on
   return createPortal(
     <AnimatePresence>
       {ticket && (
-        <motion.div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:pt-[8vh]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
-        >
-          <div className="absolute inset-0 bg-ink/40 backdrop-blur-xs" onClick={onClose} aria-hidden />
-          <motion.div
+        <PopFrame onClose={onClose}>
+          <div
             role="dialog"
             aria-modal="true"
             aria-label={tr("Edit {title}", { title: ticket.title })}
-            initial={{ opacity: 0, y: -10, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.99 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="card relative my-auto w-full max-w-lg overflow-hidden"
           >
             <TicketForm key={ticket.id} ticket={ticket} onClose={onClose} />
-          </motion.div>
-        </motion.div>
+          </div>
+        </PopFrame>
       )}
     </AnimatePresence>,
     document.body,

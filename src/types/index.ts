@@ -75,7 +75,7 @@ export interface MoodPreset {
   rgb: string; // its channels, for rgb(… / alpha)
 }
 
-// Mood scale, low -> high (globals.css): rose, orange, yellow, sky and green. `rgb`
+// Mood scale, low -> high (globals.css): rose, orange, lavender, sky and green. `rgb`
 // fills the day tiles; `color` is the deeper -ink shade for faces and mood text.
 export const MOOD_PRESETS: MoodPreset[] = [1, 2, 3, 4, 5].map((value) => ({
   value,
@@ -313,7 +313,7 @@ export const DEFAULT_EXPENSE_CATEGORIES: { name: string; color: string }[] = [
   { name: "Groceries", color: "#2E8159" },
   { name: "Transport", color: "#3D80BC" },
   { name: "Rent", color: "#7A4E86" },
-  { name: "Utilities", color: "#B59A3C" },
+  { name: "Utilities", color: "#B0527E" },
   { name: "Internet", color: "#3D80BC" },
   { name: "Health", color: "#CB453B" },
   { name: "Education", color: "#4C5B82" },
@@ -324,7 +324,7 @@ export const DEFAULT_EXPENSE_CATEGORIES: { name: string; color: string }[] = [
   { name: "Gifts", color: "#8E5B6E" },
   { name: "Fitness", color: "#6E8C46" },
   { name: "Personal Care", color: "#7A4E86" },
-  { name: "Pets", color: "#B59A3C" },
+  { name: "Pets", color: "#B0527E" },
   { name: BREAK_SAVING, color: "#3D80BC" }, // pulls from savings pool when used
   { name: "Other", color: "#7A746A" },
 ];
