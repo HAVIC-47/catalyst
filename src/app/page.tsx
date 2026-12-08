@@ -268,7 +268,7 @@ export default function LandingPage() {
           <div className="slate flex flex-col items-start gap-8 rounded-[2rem] p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="lp-head font-display text-4xl font-semibold tracking-[-0.015em] sm:text-6xl">Start with today.</h2>
-              <p className="mt-3 text-lg text-[rgb(var(--c-on-slate)/0.78)]">Free to use. Your entries stay in your own account.</p>
+              <p className="mt-3 text-lg text-[rgb(var(--c-on-slate)/0.78)]">Catalyst Hishab is free to use. Your entries stay in your own account.</p>
             </div>
             <Link href="/signup?from=landing" className="entry-btn inline-flex min-h-14 shrink-0 items-center gap-2 rounded-full px-8 text-lg font-semibold">
               Start free
@@ -280,10 +280,13 @@ export default function LandingPage() {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <Logo size={26} />
-            <span className="font-display text-lg font-semibold tracking-[-0.015em] text-ink">Catalyst</span>
-          </Link>
+          <div>
+            <Link href="/" className="flex items-center gap-2.5">
+              <Logo size={26} />
+              <span className="font-display text-lg font-semibold tracking-[-0.015em] text-ink">Catalyst</span>
+            </Link>
+            <p className="mt-2 max-w-sm text-sm text-ink/65">Catalyst Hishab: a free money and mood tracker for the web and Android, in English and বাংলা.</p>
+          </div>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink/65">
             <Link href="/privacy" className="hover:text-ink">Privacy</Link>
             <Link href="/terms" className="hover:text-ink">Terms</Link>
