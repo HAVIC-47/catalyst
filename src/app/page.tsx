@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Camera, Check } from "lucide-react";
+import { ArrowRight, Camera, Check, ChevronDown } from "lucide-react";
 import "@/components/landing/landing.css";
 import { LandingNav } from "@/components/landing/landing-nav";
 import { HeroPhone } from "@/components/landing/hero-phone";
 import { SampleTrend } from "@/components/landing/sample-month";
 import { TaglineReveal } from "@/components/landing/tagline-reveal";
+import { FAQ } from "@/components/landing/faq-data";
 import { MoodIcon } from "@/components/ui/mood-icon";
 import { Logo } from "@/components/ui/logo";
 import { SITE_ALT_NAMES, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
@@ -54,6 +55,11 @@ const jsonLd = {
       inLanguage: ["en", "bn"],
       offers: { "@type": "Offer", price: "0", priceCurrency: "BDT" },
       publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: FAQ.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
     },
   ],
 };
@@ -264,6 +270,36 @@ export default function LandingPage() {
         </section>
 
         {/* Close. */}
+        {/* Questions people ask before they start, in plain words. Native <details>, so
+            it works without script; the answers are in the page for search engines too. */}
+        <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-4 pt-20 sm:px-6 lg:pt-28">
+          <h2 className="lp-head font-display text-4xl font-semibold leading-tight tracking-[-0.015em] text-ink sm:text-5xl">
+            Questions about Catalyst
+          </h2>
+          <div className="mt-10 divide-y divide-line rounded-3xl bg-card shadow-card">
+            {FAQ.map(({ q, a, link }) => (
+              <details key={q} className="lp-faq px-5 sm:px-7">
+                <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-4 py-4 font-display text-lg font-semibold text-ink sm:text-xl">
+                  {q}
+                  <ChevronDown className="lp-chev h-5 w-5 shrink-0 text-ink/60" aria-hidden />
+                </summary>
+                <p className="pb-5 text-base leading-relaxed text-ink/75 sm:text-lg">
+                  {a}
+                  {link && (
+                    <>
+                      {" "}
+                      <Link href={link.href} className="font-medium text-ink underline">
+                        {link.label}
+                      </Link>
+                      .
+                    </>
+                  )}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
           <div className="slate flex flex-col items-start gap-8 rounded-[2rem] p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
             <div>

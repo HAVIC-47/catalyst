@@ -5,7 +5,8 @@
 /* The landing's own rules are few: the page reads the app's tokens and type. */
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: 2px solid rgb(var(--c-focus));
   outline-offset: 3px;
 }
@@ -106,6 +107,20 @@ button:focus-visible {
   }
 }
 
+/* FAQ: native details without the default marker; the chevron turns when open. */
+.lp-faq summary {
+  list-style: none;
+}
+.lp-faq summary::-webkit-details-marker {
+  display: none;
+}
+.lp-faq .lp-chev {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lp-faq[open] .lp-chev {
+  transform: rotate(180deg);
+}
+
 .lp-tagline [data-w] {
   color: rgb(var(--c-ink) / 0.28);
   transition: color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -122,7 +137,8 @@ button:focus-visible {
   }
   .lp-halo,
   .lp-screen,
-  .lp-mood {
+  .lp-mood,
+  .lp-faq .lp-chev {
     transition: none;
   }
   .lp-lift {

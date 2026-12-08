@@ -18,6 +18,9 @@ export function LandingNav() {
           <a href="#features" className="rounded-full px-3.5 py-2 transition-colors hover:bg-ink/[0.05] hover:text-ink">
             Features
           </a>
+          <a href="#faq" className="rounded-full px-3.5 py-2 transition-colors hover:bg-ink/[0.05] hover:text-ink">
+            FAQ
+          </a>
         </nav>
         <div className="flex items-center gap-1">
           <ThemeToggle />

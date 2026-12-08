@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Anek_Bangla, Hind_Siliguri } from "next/font/google";
 import { Heartbeat } from "@/components/system/heartbeat";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Anek Bangla: numbers and headings (variable weight and width). Hind Siliguri:
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: `%s — ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: ["Catalyst", "Catalyst Hishab", "hishab app", "money tracker", "mood tracker", "expense tracker Bangladesh", "bKash", "Nagad", "dhar", "বাংলা"],
+  keywords: SITE_KEYWORDS,
   category: "finance",
   openGraph: {
     type: "website",
