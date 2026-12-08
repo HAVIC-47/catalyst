@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Camera, Check } from "lucide-react";
 import "@/components/landing/landing.css";
@@ -7,14 +8,60 @@ import { SampleTrend } from "@/components/landing/sample-month";
 import { TaglineReveal } from "@/components/landing/tagline-reveal";
 import { MoodIcon } from "@/components/ui/mood-icon";
 import { Logo } from "@/components/ui/logo";
+import { SITE_ALT_NAMES, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 // Public landing: the proxy allows it for anyone, signed in or not. One hue per idea:
 // deep indigo for the money, coral for the action, pastel tiles for each feature.
 const rise = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
+export const metadata: Metadata = {
+  title: { absolute: SITE_TITLE },
+  alternates: { canonical: "/" },
+  openGraph: { url: "/", title: SITE_TITLE, description: SITE_DESCRIPTION },
+};
+
+// Structured data: tells search engines the site is called Catalyst (and what else
+// people call it), that it is a free finance app for the web and Android, and which
+// logo is its own. The site name Google shows comes from the WebSite entry.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: SITE_NAME,
+      alternateName: SITE_ALT_NAMES,
+      description: SITE_DESCRIPTION,
+      inLanguage: ["en", "bn"],
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/brand/mark-light.png`,
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: SITE_NAME,
+      alternateName: SITE_ALT_NAMES[0],
+      url: `${SITE_URL}/`,
+      description: SITE_DESCRIPTION,
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Web, Android",
+      inLanguage: ["en", "bn"],
+      offers: { "@type": "Offer", price: "0", priceCurrency: "BDT" },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
+
 export default function LandingPage() {
   return (
     <div className="min-h-dvh">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <LandingNav />
       <main>
         {/* Hero: the promise and one action on the left, the app's one daily moment on a

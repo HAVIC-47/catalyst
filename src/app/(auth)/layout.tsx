@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Logo } from "@/components/ui/logo";
@@ -5,6 +6,9 @@ import { SkyWeek } from "@/components/brand/sky-week";
 
 // Sign in, sign up and password pages: the deep-indigo panel with a sample week of
 // skies on computers, the form on its own on phones.
+// Sign-in pages stay out of search results; the landing page is the one to find.
+export const metadata: Metadata = { robots: { index: false, follow: true } };
+
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">

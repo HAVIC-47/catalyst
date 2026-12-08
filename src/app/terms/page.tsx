@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Contact, LegalPage, Section } from "@/components/landing/legal-page";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Catalyst",
+  title: "Terms of Service",
   description: "The terms for using Catalyst, the website and the Android app.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

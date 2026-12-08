@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Contact, LegalPage, List, PLAY_NAME, Section, linkClass } from "@/components/landing/legal-page";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Catalyst",
+  title: "Privacy Policy",
   description: "What Catalyst keeps, why, and the choices you have.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AppDataProvider } from "@/hooks/use-app-data";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
@@ -12,6 +13,8 @@ import { RemindersBar } from "@/components/layout/reminders-bar";
 import { SectionScope } from "@/components/layout/section-scope";
 
 // Authenticated area. Guarded by src/proxy.ts (no session → back to the landing page).
+// Private, so never in search results.
+export const metadata: Metadata = { title: "App", robots: { index: false, follow: false } };
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <AppDataProvider>

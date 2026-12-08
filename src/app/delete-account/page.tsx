@@ -3,8 +3,9 @@ import Link from "next/link";
 import { LegalPage, List, PLAY_NAME, SUPPORT_EMAIL, Section, SupportLink, linkClass } from "@/components/landing/legal-page";
 
 export const metadata: Metadata = {
-  title: "Delete your account — Catalyst",
+  title: "Delete your account",
   description: "How to delete your Catalyst account and everything in it, with or without the app.",
+  alternates: { canonical: "/delete-account" },
 };
 
 // Google Play's account deletion link: how to delete an account without the
