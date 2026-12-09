@@ -1,6 +1,5 @@
-/* Hallmark · v2.0.0 · world: Prism, custom (tokens in src/app/globals.css) · genre: modern-minimal · job: sign up · signature: a face you can change in the hero */
-/* Hallmark · waive 26b · the landing has no control that can be disabled · every link and button is always live */
-/* critique: one idea per screen; the hero is type, one action and a phone with one face to change, with no sample figures, charts or calendar; one scroll reveal (the tagline), one load entrance (the hero) */
+/* Hallmark · v2.0.0 · world: Prism, locked by DESIGN.md (tokens in src/app/globals.css) · genre: modern-minimal · job: sign up · signature: a day that takes its colour from the face you tap */
+/* critique: one idea per section; the hero stays free of sample figures, charts and calendars; user-triggered motion in the two demos, one load entrance (hero), one scroll reveal (tagline); no scroll fade-ins; no colour added to the theme */
 
 /* The landing's own rules are few: the page reads the app's tokens and type. */
 
@@ -94,6 +93,24 @@ summary:focus-visible {
   transform: scale(1.1);
   box-shadow: 0 0 0 3px rgb(var(--c-on-sky));
 }
+/* On a white surface the pressed ring reads against the surface, not the face. */
+.lp-mood-ring[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px rgb(var(--c-card)),
+    0 0 0 4px rgb(var(--c-ink));
+}
+
+/* The switch's knob. */
+.lp-knob {
+  box-shadow: 0 1px 3px rgb(var(--c-ink) / 0.35);
+}
+
+/* The replay button while a scan runs: it keeps its place and says it is busy. */
+button[aria-disabled="true"],
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
 
 /* The feature chips pop in once, after the phone. backwards, so hover still works. */
 .lp-pop {
@@ -105,6 +122,42 @@ summary:focus-visible {
     opacity: 0;
     transform: translateY(12px) scale(0.92);
   }
+}
+
+/* The demo day: the tile takes the mood's sky and, for a storm, the red inset ring. */
+.lp-day {
+  transition:
+    background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The demo's switch and chips: one press feel. */
+.lp-chip {
+  transition:
+    background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lp-chip:active {
+  transform: scale(0.97);
+}
+
+/* The memo scan: a band moves down the paper once when you press the button. */
+.lp-sweep {
+  animation: lp-sweep 1.5s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+@keyframes lp-sweep {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.lp-read {
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* FAQ: native details without the default marker; the chevron turns when open. */
@@ -132,12 +185,16 @@ summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .lp-rise,
   .lp-line > span,
-  .lp-pop {
+  .lp-pop,
+  .lp-sweep {
     animation: none;
   }
   .lp-halo,
   .lp-screen,
   .lp-mood,
+  .lp-day,
+  .lp-chip,
+  .lp-read,
   .lp-faq .lp-chev {
     transition: none;
   }

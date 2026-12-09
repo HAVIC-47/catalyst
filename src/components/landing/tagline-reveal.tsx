@@ -33,7 +33,8 @@ export function TaglineReveal({ text, className }: { text: string; className?: s
       window.removeEventListener("scroll", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+    // The words change with the language, so the reveal is set up again for the new text.
+  }, [text]);
 
   return (
     <p ref={ref} className={`lp-tagline ${className ?? ""}`}>

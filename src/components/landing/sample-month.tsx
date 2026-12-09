@@ -1,4 +1,5 @@
 import { MoodIcon } from "@/components/ui/mood-icon";
+import { tr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 // The landing's product picture: the app's home screen, built live with a sample
@@ -90,7 +91,7 @@ export function SampleTrend({ className }: { className?: string }) {
   const line = days.map((d, i) => `${i ? "L" : "M"}${(i + 0.5) * colW},${yMood(d.m)}`).join(" ");
   return (
     <figure className={cn("w-full", className)}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label="Sample chart: mood falls on the days spending rises">
+      <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={tr("Sample chart: mood falls on the days spending rises")}>
         {days.map((d, i) => (
           <rect key={`s${i}`} x={i * colW + 2} y={top - 8} width={colW - 4} height={H - top} rx={6} fill={`rgb(var(--mood-${d.m}))`} fillOpacity={0.3} />
         ))}
@@ -116,10 +117,10 @@ export function SampleTrend({ className }: { className?: string }) {
         ))}
       </svg>
       <figcaption className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink/60">
-        <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded bg-violet" aria-hidden />Mood</span>
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-expense" aria-hidden />Money out</span>
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-income" aria-hidden />Money in</span>
-        <span>Sample fortnight</span>
+        <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded bg-violet" aria-hidden />{tr("Mood")}</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-expense" aria-hidden />{tr("Money out")}</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-income" aria-hidden />{tr("Money in")}</span>
+        <span>{tr("Sample fortnight")}</span>
       </figcaption>
     </figure>
   );
