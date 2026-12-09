@@ -6,6 +6,8 @@ export interface Faq {
   q: string;
   a: string;
   link?: { href: string; label: string };
+  /** Set for a question written in another language than the page, e.g. "bn". */
+  lang?: string;
 }
 
 export const FAQ: Faq[] = [
@@ -18,6 +20,18 @@ export const FAQ: Faq[] = [
     a: "Both. Catalyst is an expense tracker, a budget app and a mood diary in one. Every day carries your money and your mood, so you can see whether low days cost you more.",
   },
   {
+    q: "Is Catalyst a daily expense tracker?",
+    a: "Yes. Catalyst works as a daily expense tracker and spending tracker: add an expense or income in a few taps, give it a category and a wallet, and see your spending by day, week, month or year.",
+  },
+  {
+    q: "Can Catalyst help with emotional spending?",
+    a: "That is what the mood tracking is for. Each day holds both what you spent and how you felt, so Catalyst shows whether you spend more on stressed or low days and helps you notice emotional spending and impulse buys.",
+  },
+  {
+    q: "Can I use Catalyst as a mood journal?",
+    a: "Yes. Tap one of five faces each day to keep a simple mood diary, and write notes in the journal. Over time you see your mood history next to your money.",
+  },
+  {
     q: "Is Catalyst free?",
     a: "Yes. Catalyst is free to use on the web and on Android, with one account for both.",
   },
@@ -28,6 +42,19 @@ export const FAQ: Faq[] = [
   {
     q: "Can I use Catalyst in Bangla?",
     a: "Yes. The whole app works in English and বাংলা, and you can switch language at any time in Settings.",
+  },
+  {
+    q: "Is Catalyst made for Bangladesh?",
+    a: "Yes. Catalyst is a budget app and personal finance tracker built for how money moves in Bangladesh: taka by default, bKash and Nagad wallets, dhar and baki, zakat, and the whole app in বাংলা.",
+  },
+  {
+    q: "Can Catalyst keep a hisab khata for dhar and baki?",
+    a: "Yes. Record money you lent or borrowed, see who owes whom at a glance, and get a nudge when a payback is late. It is a hisab khata that lives on your phone and the web.",
+  },
+  {
+    q: "ক্যাটালিস্ট হিসাব কী?",
+    a: "ক্যাটালিস্ট হিসাব একটি ফ্রি টাকার হিসাব আর মুড ট্র্যাকার অ্যাপ। প্রতিদিনের খরচ ও আয়, বিকাশ, নগদ আর ক্যাশের হিসাব, ধার-বাকি, আর দিনটা কেমন গেল, সব এক জায়গায় লিখে রাখুন। ওয়েবে আর অ্যান্ড্রয়েডে চলে, বাংলা ও ইংরেজিতে।",
+    lang: "bn",
   },
   {
     q: "What else can Catalyst keep track of?",

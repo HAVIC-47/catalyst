@@ -9,7 +9,7 @@ import { TaglineReveal } from "@/components/landing/tagline-reveal";
 import { FAQ } from "@/components/landing/faq-data";
 import { MoodIcon } from "@/components/ui/mood-icon";
 import { Logo } from "@/components/ui/logo";
-import { SITE_ALT_NAMES, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { SITE_ALT_NAMES, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 // Public landing: the proxy allows it for anyone, signed in or not. One hue per idea:
 // deep indigo for the money, coral for the action, pastel tiles for each feature.
@@ -53,6 +53,18 @@ const jsonLd = {
       applicationCategory: "FinanceApplication",
       operatingSystem: "Web, Android",
       inLanguage: ["en", "bn"],
+      featureList: [
+        "Money and mood tracker: log each day's spending with how the day felt",
+        "Daily expense and income tracker with categories",
+        "Wallets for cash, bKash, Nagad and bank",
+        "Dhar and baki (money lent and borrowed) with payback reminders",
+        "Budgets, savings goals, bills and recurring payments",
+        "Zakat calculator",
+        "Scan a memo or receipt to add entries",
+        "Mood journal",
+        "English and Bangla",
+      ],
+      keywords: SITE_KEYWORDS.join(", "),
       offers: { "@type": "Offer", price: "0", priceCurrency: "BDT" },
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
@@ -285,8 +297,8 @@ export default function LandingPage() {
             Questions about Catalyst
           </h2>
           <div className="mt-10 divide-y divide-line rounded-3xl bg-card shadow-card">
-            {FAQ.map(({ q, a, link }) => (
-              <details key={q} className="lp-faq px-5 sm:px-7">
+            {FAQ.map(({ q, a, link, lang }) => (
+              <details key={q} lang={lang} className="lp-faq px-5 sm:px-7">
                 <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-4 py-4 font-display text-lg font-semibold text-ink sm:text-xl">
                   {q}
                   <ChevronDown className="lp-chev h-5 w-5 shrink-0 text-ink/60" aria-hidden />
