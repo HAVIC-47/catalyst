@@ -75,6 +75,14 @@ export default function LandingPage() {
         <section className="mx-auto grid min-h-[calc(100dvh-5rem)] max-w-7xl items-center gap-12 px-4 pb-20 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:pb-24 lg:pt-6 xl:px-10">
           <div>
             <h1 className="lp-head font-display text-[clamp(3.75rem,8.6vw,8.5rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-ink [font-stretch:88%]">
+              {/* The brand and what it is, inside the h1 so search engines read the page as
+                  "Catalyst, money and mood tracker" and not only the slogan. */}
+              <span
+                className="lp-rise mb-6 block font-sans text-base font-semibold leading-normal tracking-normal text-ink/70 [font-stretch:100%] sm:text-lg"
+                style={rise(0)}
+              >
+                Catalyst · money and mood tracker
+              </span>
               <span className="lp-line">
                 <span style={rise(0)}>Your money</span>
               </span>{" "}
